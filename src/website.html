@@ -484,10 +484,33 @@ footer a:hover{color:var(--gold)}
   .drei{grid-template-columns:1fr 1fr}
   .pz{grid-template-columns:5.6rem 1fr}
 }
+
+/* ---------- Bildansicht (Lightbox) ---------- */
+#app img.gross,#app .wg img{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(18,20,20,.94);display:none;
+  align-items:center;justify-content:center;flex-direction:column;padding:3.2rem .8rem 1rem}
+#lb.auf{display:flex}
+#lb img{max-width:100%;max-height:calc(100vh - 7rem);object-fit:contain;cursor:default}
+#lb p{color:#E8E1D6;font-size:.92rem;margin:.8rem 0 0;text-align:center;max-width:40rem;min-height:1.4em}
+#lb button{position:absolute;background:none;border:0;color:#fff;font-size:2rem;line-height:1;
+  padding:.5rem .9rem;cursor:pointer;opacity:.85}
+#lb button:hover,#lb button:focus-visible{opacity:1}
+#lb .zu{top:.4rem;right:.4rem}
+#lb .vor{right:.2rem;top:50%;transform:translateY(-50%)}
+#lb .zur{left:.2rem;top:50%;transform:translateY(-50%)}
+#lb .nr{position:absolute;top:1rem;left:1rem;color:#AFA697;font-size:.8rem}
 </style>
 </head>
 <body class="clean">
 
+<div id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht">
+  <span class="nr"></span>
+  <button class="zu" type="button" aria-label="Schließen">×</button>
+  <button class="zur" type="button" aria-label="Vorheriges Bild">‹</button>
+  <img alt="">
+  <button class="vor" type="button" aria-label="Nächstes Bild">›</button>
+  <p></p>
+</div>
 <a class="sprung" href="#app">Zum Inhalt springen</a>
 <header>
   <div class="nav">
@@ -1688,6 +1711,40 @@ VIEWS['datenschutz'] = () => `
 
   <p style="color:var(--leise);font-size:.9rem;margin-top:2rem">Stand: Dezember 2026</p>
 </div></div></section>`;
+
+/* ---------- Bildansicht: Fotos in Beiträgen und Projekten antippen ---------- */
+(function(){
+  const lb=document.getElementById('lb'), bild=lb.querySelector('img'),
+        text=lb.querySelector('p'), nr=lb.querySelector('.nr');
+  let liste=[], i=0, x0=null;
+  function zeige(k){
+    i=(k+liste.length)%liste.length; const b=liste[i];
+    bild.src=b.src; bild.alt=b.alt; text.textContent=b.text; nr.textContent=liste.length>1?(i+1)+' / '+liste.length:'';
+    lb.querySelector('.vor').style.display=lb.querySelector('.zur').style.display=liste.length>1?'':'none';
+  }
+  function zu(){ lb.classList.remove('auf'); document.body.style.overflow=''; }
+  document.getElementById('app').addEventListener('click',e=>{
+    const t=e.target.closest('img.gross, .wg img'); if(!t) return;
+    const alle=[...document.querySelectorAll('#app img.gross, #app .wg img')];
+    liste=alle.map(im=>({src:im.currentSrc||im.src, alt:im.alt,
+      text:(im.closest('figure')?.querySelector('figcaption')?.textContent)||''}));
+    lb.classList.add('auf'); document.body.style.overflow='hidden'; zeige(alle.indexOf(t));
+    lb.querySelector('.zu').focus();
+  });
+  lb.addEventListener('click',e=>{
+    if(e.target.closest('.vor')) zeige(i+1);
+    else if(e.target.closest('.zur')) zeige(i-1);
+    else if(e.target===lb||e.target.closest('.zu')) zu();
+  });
+  document.addEventListener('keydown',e=>{
+    if(!lb.classList.contains('auf')) return;
+    if(e.key==='Escape') zu(); else if(e.key==='ArrowRight') zeige(i+1); else if(e.key==='ArrowLeft') zeige(i-1);
+  });
+  lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>40) zeige(i+(dx<0?1:-1)); });
+  window.addEventListener('hashchange',zu);
+})();
 
 /* ---------- Router ---------- */
 function waehle(el){
