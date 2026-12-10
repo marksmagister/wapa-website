@@ -18,7 +18,7 @@ import io, re, sys, os, shutil
 # Adresse, unter der die Seite ausgeliefert wird. Beim Umzug auf die eigene
 # Domain hier ändern — og:image muss absolut sein, sonst zeigen WhatsApp, Mail
 # und die sozialen Netze beim Teilen kein Vorschaubild.
-BASIS = "https://marksmagister.github.io/wapa-website-entwurf"
+BASIS = "https://gemeinsamfuerwapa.de"
 
 BREITE   = 1500   # längste Kante der Webfassung
 QUALITAET = 78
@@ -34,9 +34,6 @@ def html_bauen(quelle, hier):
     s = re.sub(r'<link rel="preconnect"[^>]*>\s*', "", s)
     s = re.sub(r'<link href="https://fonts\.googleapis\.com[^"]*" rel="stylesheet">',
                '<link rel="stylesheet" href="fonts.css">', s)
-    if "noindex" not in s:
-        s = s.replace('<meta name="viewport"',
-                      '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
 
     s = re.sub(r"N\('([^']+)'\)", lambda m: "'assets/fotos/%s.jpg'" % slug(m.group(1)), s)
     s = re.sub(r"const N = [^;]+;\s*", "", s)

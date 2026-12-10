@@ -1,9 +1,8 @@
 # Gemeinsam für Wapa — Website-Entwurf
 
-Gestaltungsentwurf für die neue Website von **Gemeinsam für Wapa e. V.**
-**Kein Livebetrieb, keine offizielle Vereinsseite.**
+Website von **Gemeinsam für Wapa e. V.**, gehostet über GitHub Pages.
 
-**Live:** <https://marksmagister.github.io/wapa-website-entwurf/>
+**Live:** <https://gemeinsamfuerwapa.de> (Domain bei Strato, DNS zeigt auf GitHub Pages; `CNAME`-Datei nicht löschen)
 
 ---
 
@@ -25,7 +24,7 @@ python3 build.py
 ```
 
 Das schreibt `index.html` neu: Google Fonts raus, lokale Schriften rein,
-Bildpfade auf `assets/`, `noindex` gesetzt, `og:image` absolut.
+Bildpfade auf `assets/`, `og:image` und `canonical` absolut auf `BASIS`.
 
 Wenn sich **Bilder** geändert haben, zusätzlich `--assets`. Dann werden die
 Webfassungen aus `src/originals/` erzeugt (längste Kante 1500 px, JPEG 78) und
