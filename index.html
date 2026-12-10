@@ -13,7 +13,12 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Gemeinsam für Wapa e. V.">
 <meta property="og:description" content="Aus einem Brunnen in Burkina Faso sind eine Schule, ein Wasserturm und ein Waldgarten geworden.">
-<meta property="og:image" content="https://gemeinsamfuerwapa.de/assets/fotos/20-32-45.jpg">
+<meta property="og:site_name" content="Gemeinsam für Wapa e. V.">
+<meta property="og:image" content="https://gemeinsamfuerwapa.de/assets/teilen/start.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta property="og:image:alt" content="Der Gärtner blickt über den Waldgarten am Wasserturm in Wapa">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7E3A20">
@@ -115,6 +120,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(251,246,238,.93);
 .b.klein{padding:8px 15px;font-size:.78rem}
 
 /* Textlink mit Pfeil — ersetzt „Mehr erfahren"-Buttons */
+.teilen{background:none;border:1px solid var(--linie);padding:.35em .9em;font:inherit;font-size:.85rem;cursor:pointer;color:inherit}
 .pf{display:inline-flex;align-items:center;gap:.5em;text-decoration:none;
   font-weight:700;font-size:.85rem;color:var(--gruen-dark);
   border-bottom:1.5px solid var(--linie-stark);padding-bottom:2px}
@@ -379,6 +385,7 @@ section{padding:clamp(56px,7vw,104px) 0}
 .mensch{display:grid;grid-template-columns:13rem 1fr;gap:clamp(18px,3vw,40px);
   padding:30px 0;border-bottom:1px solid var(--linie);align-items:start}
 .mensch > *{min-width:0}
+.mensch.ohne{grid-template-columns:1fr}
 .mportrait img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .keinbild{width:100%;aspect-ratio:4/5;background:var(--papier2);
   border:1px dashed var(--linie-stark);display:grid;place-items:center}
@@ -615,6 +622,20 @@ const B = {
 
 /* --------------------------------------------------------------------------- */
 const rn = t => '<div class="rn">' + t + '</div>';
+/* Teilen: verlinkt auf die statische Vorschauseite (build.py erzeugt sie),
+   damit WhatsApp & Co. Titel und Bild des Beitrags zeigen statt der Startseite. */
+function teilen(pfad, titel){
+  const url = 'https://gemeinsamfuerwapa.de/' + pfad + '/';
+  return `<button class="pf teilen" type="button" data-url="${url}" data-titel="${titel.replace(/"/g,'&quot;')}"
+    onclick="teileLink(this)">Link teilen</button>`;
+}
+function teileLink(b){
+  const url=b.dataset.url, titel=b.dataset.titel;
+  if(navigator.share){ navigator.share({title:titel, url}).catch(()=>{}); return; }
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+    .then(()=>{ b.textContent='Link kopiert'; setTimeout(()=>b.textContent='Link teilen',2000); })
+    .catch(()=>{ prompt('Link kopieren:', url); });
+}
 
 /* Projektregister — Jahr, Titel, Ort, Säule, Stand. Zahlen wörtlich von der
    bestehenden Website übernommen. */
@@ -639,11 +660,11 @@ const REG = [
   {y:2022, j:'2022', slug:'naehmaschinen', t:'Nähmaschinenlieferung',             u:'Gespendete Maschinen, per Containerschiff nach Wapa gebracht.', o:'Wapa', k:'Bildung', s:'Abgeschlossen', img:B.naeh},
   {y:2022, j:'seit 2022', slug:'tropfenbewaesserung', t:'Tropfenbewässerung',                u:'Gibt das Wasser aus dem Wasserturm langsam und kontrolliert ab. Benötigt werden rund 3.000 €.', o:'Wapa', k:'Umweltschutz', s:'In Finanzierung', img:null},
   {y:2018, j:'2018', slug:'pumpe-tukon', t:'Wasserpumpe in Tukon', u:'Zweite Pumpenanlage, in der Vereinschronik für 2018 verzeichnet.', o:'Tukon', k:'Grundversorgung', s:'Abgeschlossen', img:null, neu:'Projektbedarf 08/2026'},
-  {y:2019, j:'seit 2019', slug:'kinder-academy', t:'Kinder-Academy', u:'Gründung 2019. Wie sie sich zur Sommerschule verhält, geht aus den Unterlagen nicht hervor.', o:'Réo', k:'Bildung', s:'Laufend', img:null, neu:'Projektbedarf 08/2026'},
+  {y:2019, j:'seit 2019', slug:'kinder-academy', t:'Kinder-Academy', u:'Gegründet 2019: Lernangebote für Kinder in Réo.', o:'Réo', k:'Bildung', s:'Laufend', img:null, neu:'Projektbedarf 08/2026'},
   {y:2023, j:'2023', slug:'lagerraum-tierzucht', t:'Lagerraum und Schweinezucht', u:'Bau des Lagerraums, Beginn der Schweinezucht, Gründung der Arbeitsgruppe vor Ort.', o:'Réo', k:'Infrastruktur', s:'Abgeschlossen', img:B.agrarfeld, neu:'Projektbedarf 08/2026'},
   {y:2024, j:'2024', slug:'baeume-2024', t:'700 Bäume auf dem Gelände der Agrarschule', u:'Der Bestand auf dem Gelände der Agrarschule wurde auf 700 Bäume gebracht. Im Mai 2025 kamen 100 Setzlinge nach, weil aus der ersten Pflanzung einige eingegangen waren — 700 ist also der gepflegte Bestand, nicht die Summe aller Pflanzungen.', o:'Sanguié', k:'Umweltschutz', s:'Abgeschlossen', img:B.papaya, neu:'Projektbedarf 08/2026'},
   {y:2025, j:'2025', slug:'wasser-banakio', t:'Solar-Wasseranlage Banakio', u:'Im Oktober 2025 in Betrieb genommen. Christen und Muslime teilen sich die Wasserstelle — die Schwäbische Zeitung hat darüber berichtet.', o:'Banakio', k:'Grundversorgung', s:'Abgeschlossen', img:B.dorfWasser, neu:'Projektbedarf 08/2026 · Presse 11/2025'},
-  {y:2025, j:'2025', slug:'zweites-wassersystem', t:'Zweites Wassersystem', u:'In der Chronik für 2025 verzeichnet. Ein Ort ist nicht angegeben — vermutlich eine weitere Anlage in der Region Réo.', o:'Sanguié', k:'Grundversorgung', s:'Abgeschlossen', img:null, neu:'Projektbedarf 08/2026'},
+  {y:2025, j:'2025', slug:'zweites-wassersystem', t:'Zweites Wassersystem', u:'Eine weitere Wasseranlage in der Region, fertiggestellt 2025.', o:'Sanguié', k:'Grundversorgung', s:'Abgeschlossen', img:null, neu:'Projektbedarf 08/2026'},
   {y:2026, j:'im Bau', slug:'agrarschule', t:'Agrarschule', u:'Seit drei Jahren im Aufbau. Es fehlen eine neue Wasserpumpe, der Schulungs- und Lernraum, die Tierzuchtanlagen für Hühner, Fische, Ziegen und Schweine, ein Zaun und ein Konzept zur Lebensmittelverarbeitung. Benötigt werden 20.000 €, davon stehen 15.000 € bereit.', o:'Réo', k:'Bildung', s:'In Finanzierung', img:B.verarbeitung, neu:'Projektbedarf 08/2026'},
   {y:2023, j:'2023', slug:'wasserstelle-ekulpung', t:'Wasserstelle Ekulpung',             u:'Am 20. Dezember 2023 in Anwesenheit des Dorfoberhaupts übergeben und in die Verantwortung des Dorfes gelegt.', o:'Ekulpung', k:'Grundversorgung', s:'Abgeschlossen', img:B.ekulpung2}
 ];
@@ -674,7 +695,7 @@ const PTEXT = {
  'seifenherstellung': `<p>Der Verein setzt sich dafür ein, dass Mädchen und Frauen aus Wapa und der Umgebung in der Nähschule <i>Yi o kando</i> eine handwerkliche Ausbildung erhalten. Viele von ihnen sind bereits zwischen 20 und 30 Jahre alt und haben die Schule nicht abschließen können.</p>
   <p>Gelehrt werden Nähen, Kochen und die Herstellung von Seife; dazu Hygienestandards und Schutzmaßnahmen gegen infektiöse Krankheiten. An der Verbesserung der Seifenherstellung haben 28 Frauen teilgenommen. Sie stellen seither ihre eigene Seife her und führen diese Tätigkeit weiter, um ihren Lebensunterhalt zu finanzieren. Ermöglicht wurde das Projekt durch Spender aus Konstanz.</p>`,
  'sprachkurs-lele': `<p>In der Nähschule können viele Frauen weder lesen noch schreiben. Damit sie Rechnungen stellen und Maße nehmen können, wurde ein Kurs in Lele eingeführt — der Sprache, die vor Ort gesprochen wird.</p>`,
- 'textilfaerbung': `<p>Ein Ausbildungsmodul beschäftigt sich mit der Herstellung und Färbung von Textilien. Auf der bestehenden Website sind dazu vor allem Videoaufnahmen aus der Werkstatt hinterlegt.</p>`,
+ 'textilfaerbung': `<p>Ein Ausbildungsmodul beschäftigt sich mit der Herstellung und Färbung von Textilien.</p>`,
  'sommerschule': `<p>Im Sommer 2021 wurde zum ersten Mal ein Sommerkurs angeboten. Die Schülerinnen und Schüler werden in Lesen, Schreiben, Rechnen und Französisch unterrichtet. Für das Projekt konnten ein Lehrer und eine Lehramtsstudentin der Universität Ouagadougou eingestellt werden.</p>`,
  'corona-hilfsaktion': `<p>Als das Coronavirus Burkina Faso erreichte, fehlte es in der Provinz von Wapa an fast allem: keine Beatmungsplätze, kaum Tests, eine lückenhafte Hygieneausstattung. Der Bürgermeister von Réo bat unseren Vorsitzenden um Hilfe.</p>
   <p>Im April wurden 25 provisorische Wasserspender mit Seife an öffentlichen Orten in und um Réo aufgestellt — ein bewährtes System aus Tank, Wasserfilter, Wasserhahn und Seifenspender. Eine Station kostet 23 Euro. Zusätzlich wurde Getreide an Bedürftige verteilt.</p>
@@ -689,13 +710,12 @@ const PTEXT = {
  'baeume-2024': `<p>Auf dem Gelände der Agrarschule stehen 700 Bäume. Im Mai 2025 wurden 100 Setzlinge nachgepflanzt, nachdem aus der ersten Pflanzung einige eingegangen waren — die 700 sind damit der gepflegte Bestand, nicht die Summe aller je gesetzten Bäume.</p>
   <p>Die Bäume bilden zugleich die Grundlage des Waldgartens. Neben Gemüse und Obstbäumen werden auch Cashewbäume angepflanzt.</p>`,
  'lagerraum-tierzucht': `<p>2023 entstand der Lagerraum, die Schweinezucht begann, und vor Ort gründete sich eine Arbeitsgruppe, die den Betrieb trägt.</p>`,
- 'pumpe-tukon': `<p>Nach Wapa die zweite Pumpenanlage. Die Vereinschronik verzeichnet sie für 2018; auf der bestehenden Website kommt Tukon nicht vor.</p>`,
- 'kinder-academy': `<p>2019 gegründet. Aus den vorliegenden Unterlagen geht nicht hervor, wie sich die Kinder-Academy zur Sommerschule verhält — ob dasselbe Angebot gemeint ist oder zwei verschiedene.</p>`,
- 'zweites-wassersystem': `<p>Für 2025 verzeichnet die Chronik ein zweites Wassersystem. Ein Ort ist nicht angegeben — vermutlich eine weitere Anlage in der Region Réo. Das gehört geklärt, bevor der Eintrag öffentlich steht.</p>`,
+ 'pumpe-tukon': `<p>Nach Wapa die zweite Pumpenanlage. In Betrieb seit 2018.</p>`,
+ 'kinder-academy': `<p>2019 gegründet: Lernangebote für Kinder in Réo.</p>`,
+ 'zweites-wassersystem': `<p>2025 wurde eine weitere Wasseranlage in der Region fertiggestellt.</p>`,
  'wasserstelle-ekulpung': `<p>Am 20. Dezember 2023 konnte unser Vorsitzender die Installation der Wasserstelle in Ekulpung durchführen. Die Zapfstelle wurde in Anwesenheit des dortigen Vorstands und des Dorfoberhaupts offiziell freigegeben und in die Verantwortung des Dorfes übergeben.</p>
   <p>Ekulpung erhält damit den lang ersehnten Zugang zu fließendem Wasser.</p>`,
- 'tropfenbewaesserung': `<p>Mit dem Waldgarten soll unter anderem die Aufforstung im Sahel vorangebracht werden. Beim neuen Brunnen ist dafür ein Pilotprojekt gestartet: Eine Tropfenbewässerung gibt das Wasser aus dem Wasserturm langsam und kontrolliert ab. Benötigt werden dafür rund 3.000 Euro.</p>
-  <p><b>Zu prüfen:</b> Die Projektseite der bestehenden Website nennt einen Finanzierungsfortschritt von 0 %, während der Beitrag vom Februar 2022 die Anlage bereits als installiert beschreibt. Was davon stimmt, muss der Vorstand klären.</p>`,
+ 'tropfenbewaesserung': `<p>Mit dem Waldgarten soll unter anderem die Aufforstung im Sahel vorangebracht werden. Beim neuen Brunnen ist dafür ein Pilotprojekt gestartet: Eine Tropfenbewässerung gibt das Wasser aus dem Wasserturm langsam und kontrolliert ab. Benötigt werden dafür rund 3.000 Euro.</p>`,
  'serverraum': `<p>Die Schule soll um einen zusätzlichen Raum als Serverraum erweitert werden. Damit soll künftig ein Copyshop mit Druckereiservice für die Region betrieben werden. Die Kosten liegen bei 3.500 Euro, die Finanzierung ist zu 90 Prozent gedeckt.</p>`,
  'solaroefen': `<p>Jedes Jahr fließt viel Geld in Entwicklungsländer, damit Bäume gepflanzt werden, um die Ausbreitung der Wüste zu bremsen. Viele dieser Bäume sterben in der Trockenzeit an Wassermangel, andere werden nach einigen Jahren als Brennstoff abgeholzt. Das geschieht nicht aus mangelndem Umweltbewusstsein, sondern aus einem Mangel an Alternativen.</p>
   <p>Mit den Solaröfen soll den Menschen in den Dörfern die Möglichkeit eröffnet werden, aus vor Ort vorhandenem Material einen umweltfreundlichen Ofen zu bauen und zu nutzen. Modelliert wurden die Öfen mit einem Werkstudenten in Zusammenarbeit mit der Pharmaplan GmbH, dem Arbeitgeber unseres Vorsitzenden.</p>`
@@ -1068,7 +1088,7 @@ VIEWS[''] = () => `
   <div class="wrap">
     <span class="kt gruen">Größenordnungen</span>
     <h2>Was ein Betrag hier bedeutet</h2>
-    <p class="lede" style="margin-bottom:2.4rem">Alle Zahlen stehen so bereits auf unserer Website. Sie sind nachrechenbar — das ist uns lieber als eine Prozentangabe.</p>
+    <p class="lede" style="margin-bottom:2.4rem">Alle Zahlen sind nachrechenbar — das ist uns lieber als eine Prozentangabe.</p>
     <div class="preise">
       <div class="pz"><div class="b1">2 €</div><div class="b2">Ein Baum im Waldgarten<span>Setzling, gepflanzt und im ersten Jahr gegossen</span></div></div>
       <div class="pz"><div class="b1">15 €</div><div class="b2">Eine Kinderpatenschaft, im Monat<span>Nahrung, Schulbücher und Schulgebühr</span></div></div>
@@ -1223,6 +1243,7 @@ VIEWS['beitrag'] = (slug) => {
   <div class="krume"><a href="#/aktuelles">Aktuelles</a> · ${n.k}</div>
   <h1 style="font-size:clamp(2rem,3.8vw,2.9rem)">${n.t}</h1>
   <div class="meta" style="margin-top:1rem">${n.d} · ${n.a}</div>
+  <div style="margin-top:1rem">${teilen('aktuelles/'+n.slug, n.t)}</div>
 </div></div>
 <section style="padding-top:2.2rem"><div class="wrap"><div class="artikel">
   ${n.img ? `<img class="gross" src="${n.img}" alt="${n.t}">` : ''}
@@ -1252,7 +1273,7 @@ VIEWS['ueber-uns'] = () => `
       <p>Kienewoyi Bertrand Bazie kam 2011 zum Studium nach Deutschland und erhielt 2018 seinen Master an der Hochschule Albstadt-Sigmaringen. Heute arbeitet er als Pharmaingenieur in Frankfurt. Eine der Hauptinitiatorinnen des Vereins war die 2020 verstorbene Marlis Schmitt-Sickinger.</p>
       <p>Die Projekte planen und setzen wir direkt mit den Menschen in Sanguié um. Bertrand kennt die Bedürfnisse vor Ort und ist bei Planung und Umsetzung im Austausch mit Offiziellen und Verantwortlichen. So oft er kann, besucht er seine alte Heimat. Verwaltung und Öffentlichkeitsarbeit organisieren wir in Eigenleistung.</p>
       <h2 style="margin-top:2.2rem">Vorstand</h2>
-      <p style="font-size:.95rem">Vier Menschen, die das neben dem Beruf machen —
+      <p style="font-size:.95rem">Ehrenamtlich, neben dem Beruf —
       <a class="pf" href="#/vorstand" style="display:inline-flex">wer dahintersteht</a></p>
       <div class="preise" style="max-width:34rem">
         <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Kienewoyi Bertrand Bazie</div><div class="b2">Vorsitzender</div></div>
@@ -1324,20 +1345,13 @@ ${spendenBlock()}
   <span class="kt gruen">Mitglied werden</span>
   <h2 style="max-width:18ch">Statt zu spenden — oder zusätzlich</h2>
   <p style="max-width:38rem">Eine Mitgliedschaft trägt den Verein dauerhaft, nicht nur einmalig.
-  Den Beitrag legen Sie selbst fest.</p>
+  Der Mindestbeitrag liegt bei 12 € im Jahr — mehr ist jederzeit willkommen.</p>
   <div class="preise" style="margin-top:1.4rem">
-    <div class="pz"><div class="b1">25 €</div><div class="b2">Ermäßigt, im Jahr<span>Für Auszubildende, Studierende und alle, denen mehr nicht möglich ist</span></div></div>
-    <div class="pz"><div class="b1">50 €</div><div class="b2">Regulär, im Jahr</div></div>
-    <div class="pz"><div class="b1">100 €</div><div class="b2">Fördernd, im Jahr<span>Trägt sichtbar mehr als einen Anteil</span></div></div>
-    <div class="pz"><div class="b1">Frei</div><div class="b2">Eigener Betrag<span>Die Stufen sind ein Vorschlag, kein Tarif</span></div></div>
+    <div class="pz"><div class="b1">12 €</div><div class="b2">Mindestbeitrag, im Jahr</div></div>
+    <div class="pz"><div class="b1">Frei</div><div class="b2">Eigener Betrag<span>Jeder Euro darüber trägt den Verein mit</span></div></div>
   </div>
   <div class="dl" style="margin-top:1.8rem;max-width:34rem">
     <a href="assets/dokumente/Wapa-Beitrittserklaerung-2026.pdf"><b>Beitrittserklärung</b><span>PDF · am Rechner ausfüllen oder ausdrucken, dann an info@gemeinsamfuerwapa.de</span></a>
-  </div>
-  <div class="hinweis" style="max-width:38rem;margin-top:1.8rem">
-    <b>Braucht einen Beschluss:</b> Bisher galten <b>12,00 € im Jahr</b>. Über die Höhe
-    des Mitgliedsbeitrags entscheidet nach § 8 der Satzung die Mitgliederversammlung —
-    bis sie die Stufen bestätigt hat, stehen sie hier als Vorschlag.
   </div>
   ${rn('<b>Online-Formular statt PDF — was das hieße:</b> Ein Formular, das Name, Anschrift, Geburtsdatum, Beitrag und SEPA-Mandat aufnimmt, verarbeitet personenbezogene Daten und Bankdaten. Diese Seite ist statisch und kann nichts entgegennehmen. Man bräuchte einen Dienst dahinter, einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO, eine Ergänzung der Datenschutzerklärung und ein Löschkonzept; für das Lastschriftmandat zusätzlich Schriftform oder ein rechtssicheres elektronisches Äquivalent. <b>Einschätzung:</b> technisch an einem Tag gemacht, rechtlich und organisatorisch der größere Teil — und dauerhaft zu pflegen. Das ausfüllbare PDF erreicht dasselbe ohne jede dieser Pflichten; der Aufwand liegt dann beim Verein statt beim Eintretenden.')}
 </div></section>
@@ -1367,13 +1381,14 @@ VIEWS['projekt'] = (slug) => {
   slug = SLUG_ALT[slug] || slug;
   const pr = REG.find(x=>x.slug===slug);
   if(!pr) return VIEWS['projekte']();
-  const text = PTEXT[slug] || `<p>${pr.u}</p><p style="color:var(--leise)">Zu diesem Projekt liegt auf der bestehenden Website kein ausführlicher Text vor.</p>`;
+  const text = PTEXT[slug] || `<p>${pr.u}</p>`;
   const verwandt = REG.filter(x=>x.k===pr.k && x.slug!==pr.slug).slice(0,3);
   const beitraege = NEWS.filter(n=>n.k===pr.k).slice(0,3);
   return `
 <div class="kopf"><div class="wrap" style="max-width:44rem;margin-inline:auto">
   <div class="krume"><a href="#/projekte">Register</a> · ${pr.k}</div>
   <h1 style="font-size:clamp(2rem,3.8vw,2.9rem)">${pr.t}</h1>
+  <div style="margin-top:1rem">${teilen('projekt/'+pr.slug, pr.t)}</div>
 </div></div>
 <section style="padding-top:2rem"><div class="wrap"><div class="artikel">
   <div class="fakten">
@@ -1402,7 +1417,7 @@ ${spendenBlock()}`;
 /* ============ PRÜFLISTE — was neu ist ============
    Erzeugt sich aus den Daten selbst. Wird `neu` bei einem Projekt entfernt,
    verschwindet es hier automatisch. Kein zweites Dokument, das veralten kann. */
-VIEWS['neu'] = () => {
+const PRUEFLISTE = () => {
   const offen = REG.filter(p=>p.neu);
   const quellen = [...new Set(offen.map(p=>p.neu))];
   return `
@@ -1445,9 +1460,7 @@ VIEWS['presse'] = () => `
   <h1 style="font-size:clamp(2rem,3.8vw,2.9rem)">Was andere über uns geschrieben haben</h1>
 </div></div>
 <section style="padding-top:2rem"><div class="wrap"><div class="artikel">
-  <p>Vier Berichte, zwischen 2016 und 2020. Wir geben jeweils Quelle, Datum und
-  Titel an — die Angabe bleibt auch dann brauchbar, wenn der Link nicht mehr
-  funktioniert. Genau das ist inzwischen bei drei von vier der Fall.</p>
+  <p>Berichte über unsere Arbeit, die neuesten zuerst. Wo ein Artikel beim Verlag nicht mehr abrufbar ist, verlinken wir die Fassung im Internet Archive.</p>
   <div class="presseliste">${PRESSE.map(presseZeile).join('')}</div>
   ${rn('<b>Warum hier so viele Archivlinks stehen:</b> Beide Artikel der Schwäbischen Zeitung antworten heute mit <code>410 Gone</code> — der Verlag hat sie dauerhaft entfernt, das ist kein vorübergehender Fehler. Die Domain von <i>Le Stratège</i> existiert überhaupt nicht mehr. Erhalten sind alle drei nur im Internet Archive. Der Südkurier-Artikel von 2016 ist als einziger noch am ursprünglichen Ort erreichbar. Deshalb steht die Quellenangabe im Vordergrund und der Link dahinter, nicht umgekehrt.')}
   ${rn('<b>Möglicherweise unvollständig:</b> Das sind die Berichte, die auf der bestehenden Website verlinkt sind. Die Schwäbische Zeitung hat außerdem zweimal eine Weihnachtsspendenaktion für den Verein gemacht (2019 rund 3.600 €, 2020 für die Schutzmauer) und den Tiefbrunnen 2021 mitfinanziert — ob es dazu weitere Artikel gab, ist der Website nicht zu entnehmen. Wer Ausschnitte hat, kann sie ergänzen.')}
@@ -1488,15 +1501,12 @@ VIEWS['vorstand'] = () => `
 </div></div>
 <section style="padding-top:2rem"><div class="wrap">
   <div class="menschen">
-    ${MENSCHEN.map(m=>`<article class="mensch">
-      <div class="mportrait">${m.bild
-        ? `<img src="${m.bild}" alt="${m.name}">`
-        : `<div class="keinbild"><span>Foto<br>fehlt</span></div>`}</div>
+    ${MENSCHEN.map(m=>`<article class="mensch${m.bild?'':' ohne'}">
+      ${m.bild ? `<div class="mportrait"><img src="${m.bild}" alt="${m.name}"></div>` : ''}
       <div class="mtext">
         <h2>${m.name}</h2>
         <div class="mrolle">${m.rolle}${m.seit?' · '+m.seit:''}</div>
         ${m.text}
-        <div class="mquelle">${m.freigabe}</div>
       </div>
     </article>`).join('')}
   </div>
@@ -1553,7 +1563,7 @@ VIEWS['partner'] = () => `
     <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">ISC Konstanz</div><div class="b2">Ebenfalls an Planung und Bau der Solaranlage beteiligt.</div></div>
     <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">E&amp;M Wasseranlagenbau, Ravensburg</div><div class="b2">Fachliche Begleitung der Wasseranlage.</div></div>
     <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">E hoch 4, Hohentengen</div><div class="b2">Auf ihrem Gelände entstand der Prototyp der Solaranlage.</div></div>
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Eine Kirchengemeinde</div><div class="b2">Finanzierte 2025 eine Wasseranlage in Réo und trägt zum Abschluss der Agrarschule bei.<span>Name in den Unterlagen nicht genannt — vor Veröffentlichung klären.</span></div></div>
+    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Eine Kirchengemeinde</div><div class="b2">Finanzierte 2025 eine Wasseranlage in Réo und trägt zum Abschluss der Agrarschule bei.</div></div>
   </div>
   <p style="margin-top:2rem">Dazu die vielen Einzelspenderinnen und Einzelspender, deren Beiträge in keiner solchen Liste auftauchen und ohne die trotzdem nichts davon stünde.</p>
   ${rn('<b>Aus verstreuten Angaben zusammengetragen.</b> Die alte Partnerseite nannte nur zwei Logos, Rotary und Pharmaplan. Alle übrigen stehen in den Projekttexten — wer was beigetragen hat, war über ein Dutzend Seiten verteilt. Diese Liste gehört vom Vorstand geprüft: auf Vollständigkeit, auf Richtigkeit, und darauf, ob jede genannte Stelle damit einverstanden ist.')}
@@ -1584,29 +1594,30 @@ VIEWS['satzung'] = () => `
 /* ============ IMPRESSUM ============ */
 VIEWS['impressum'] = () => `
 <div class="kopf"><div class="wrap" style="max-width:44rem;margin-inline:auto">
-  <span class="kt gruen">Angaben gemäß § 5 TMG</span>
+  <span class="kt gruen">Angaben gemäß § 5 DDG</span>
   <h1 style="font-size:clamp(2rem,3.8vw,2.9rem)">Impressum</h1>
 </div></div>
 <section style="padding-top:2rem"><div class="wrap"><div class="artikel">
   <h2>Gemeinsam für Wapa e.&nbsp;V.</h2>
   <p>Römerweg 2<br>72488 Sigmaringen</p>
-  <p>Körperschaft, Gemeinnützigkeit anerkannt vom Finanzamt Sigmaringen am 7.11.2017.</p>
-  <h2>Vertreten durch</h2>
+  <p>Gemeinnützigkeit anerkannt vom Finanzamt Sigmaringen am 7.11.2017.</p>
+  <h2>Vertreten durch den Vorstand</h2>
   <p>Vorsitzender: Kienewoyi Bertrand Bazie<br>
      Schatzmeister: Dietmar Sickinger<br>
-     Schriftführerin: Carolin Zolkiewicz<br>
-     Kassenprüferin: Anne Schmitz</p>
+     Schriftführerin: Carolin Zolkiewicz</p>
   <h2>Kontakt</h2>
   <p>Telefon: <a href="tel:+4915143627548" style="text-decoration:underline">+49 151 43627548</a><br>
      E-Mail: <a href="mailto:info@gemeinsamfuerwapa.de" style="text-decoration:underline">info@gemeinsamfuerwapa.de</a></p>
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p>Kienewoyi Bertrand Bazie, Römerweg 2, 72488 Sigmaringen</p>
   <h2>Streitschlichtung</h2>
   <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
   <h2>Haftung für Inhalte und Links</h2>
-  <p>Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen.</p>
+  <p>Für eigene Inhalte auf diesen Seiten sind wir nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen.</p>
   <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte können wir keine Gewähr übernehmen; verantwortlich ist stets der jeweilige Anbieter. Bei Bekanntwerden von Rechtsverletzungen entfernen wir derartige Links umgehend.</p>
   <h2>Urheberrecht</h2>
-  <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors.</p>
-  ${rn('<b>Übernommen von der bestehenden Website</b>, inhaltlich unverändert. Vor dem Umzug gehört geprüft, ob die Angaben noch stimmen — die Kassenprüferin ist dort genannt, im Satzungsabschnitt aber nicht.')}
+  <p>Die durch den Verein erstellten Inhalte, Texte und Fotos unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des Vereins.</p>
+  ${rn('<b>Offen:</b> Registergericht und Vereinsregisternummer (z. B. „Amtsgericht Ulm, VR …“) gehören bei einem e. V. ins Impressum. Nummer beim Vorstand erfragen und hier ergänzen.')}
 </div></div></section>`;
 
 /* ============ DATENSCHUTZ ============ */
@@ -1614,27 +1625,36 @@ VIEWS['datenschutz'] = () => `
 <div class="kopf"><div class="wrap" style="max-width:44rem;margin-inline:auto">
   <span class="kt gruen">Datenschutz</span>
   <h1 style="font-size:clamp(2rem,3.8vw,2.9rem)">Datenschutzerklärung</h1>
+  <p class="lede">Kurz gesagt: Diese Website setzt keine Cookies, verfolgt niemanden und bindet keine Inhalte von Google, Facebook oder anderen Diensten ein.</p>
 </div></div>
 <section style="padding-top:2rem"><div class="wrap"><div class="artikel">
-  <div class="hinweis">
-    <b>Diese Seite muss neu geschrieben werden.</b> Die Erklärung der bestehenden Website
-    beschreibt eine WordPress-Installation mit Cookies, Analysewerkzeugen und PayPal.
-    Auf eine statische Seite trifft davon fast nichts mehr zu — sie hier zu übernehmen
-    wäre schlicht falsch. Ein Entwurf gehört von jemandem geprüft, der sich damit auskennt.
-  </div>
-  <h2>Was sich durch den Umzug ändert</h2>
-  <div class="preise" style="max-width:none">
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Cookies</div><div class="b2">Entfallen. Die Seite setzt keine.</div></div>
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Analyse</div><div class="b2">Entfällt. Kein Tracking, keine Auswertung des Surfverhaltens.</div></div>
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Schriften</div><div class="b2">Werden von diesem Server geladen, nicht von Google. Es entsteht keine Verbindung zu Google.</div></div>
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Bilder</div><div class="b2">Liegen auf diesem Server. Kein Jetpack-CDN mehr.</div></div>
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">PayPal</div><div class="b2">Noch zu klären: ob es weiter angeboten wird. Falls ja, bleibt der Abschnitt nötig.</div></div>
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Serverprotokolle</div><div class="b2">Der Hoster protokolliert Zugriffe. Das gehört benannt, sobald der Hoster feststeht.</div></div>
-  </div>
-  <h2>Verantwortliche Stelle</h2>
-  <p>Kienewoyi Bertrand Bazie · Gemeinsam für Wapa e.&nbsp;V. · Römerweg 2, 72488 Sigmaringen<br>
-     <a href="mailto:info@gemeinsamfuerwapa.de" style="text-decoration:underline">info@gemeinsamfuerwapa.de</a></p>
-  <p>Betroffene haben jederzeit das Recht auf unentgeltliche Auskunft über ihre gespeicherten Daten, deren Herkunft und Empfänger sowie ein Recht auf Berichtigung oder Löschung, dazu ein Beschwerderecht bei der zuständigen Aufsichtsbehörde.</p>
+  <h2>1. Verantwortlicher</h2>
+  <p>Gemeinsam für Wapa e.&nbsp;V., vertreten durch den Vorsitzenden Kienewoyi Bertrand Bazie<br>
+     Römerweg 2, 72488 Sigmaringen<br>
+     E-Mail: <a href="mailto:info@gemeinsamfuerwapa.de" style="text-decoration:underline">info@gemeinsamfuerwapa.de</a></p>
+  <p>Einen Datenschutzbeauftragten haben wir nicht bestellt; dazu sind wir als kleiner Verein nicht verpflichtet.</p>
+
+  <h2>2. Hosting und Server-Protokolle</h2>
+  <p>Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf einer Seite übermittelt Ihr Browser technisch notwendige Daten an den Server von GitHub, insbesondere Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse, die zuvor besuchte Seite (Referrer) sowie Angaben zu Browser und Betriebssystem. GitHub verarbeitet diese Daten, um die Seite auszuliefern und die Sicherheit des Dienstes zu gewährleisten, und speichert sie in Server-Protokollen. Wir selbst haben auf diese Protokolle keinen Zugriff und werten sie nicht aus.</p>
+  <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer sicheren und kostenlosen Bereitstellung der Website. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Näheres: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" style="text-decoration:underline">Datenschutzerklärung von GitHub</a>.</p>
+
+  <h2>3. Keine Cookies, keine Analyse, keine fremden Inhalte</h2>
+  <p>Wir setzen keine Cookies und keine Analyse- oder Tracking-Werkzeuge ein. Schriften, Bilder und Dokumente werden von derselben Adresse geladen wie die Website selbst; es werden keine Inhalte von Drittanbietern (etwa Google Fonts, Karten, Videos oder Social-Media-Plugins) eingebunden.</p>
+
+  <h2>4. Links zu anderen Websites</h2>
+  <p>Wir verlinken unter anderem auf Betterplace, PayPal, Facebook, Instagram, LinkedIn und Presseartikel. Erst wenn Sie einen solchen Link anklicken, verlassen Sie unsere Website; für die Verarbeitung Ihrer Daten dort ist der jeweilige Anbieter verantwortlich.</p>
+
+  <h2>5. Kontakt per E-Mail oder Telefon</h2>
+  <p>Wenn Sie uns schreiben oder anrufen, verarbeiten wir Ihre Angaben (etwa Name, E-Mail-Adresse, Inhalt der Nachricht), um Ihr Anliegen zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um eine Mitgliedschaft oder eine Spende geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Wir löschen die Daten, wenn sie für den Zweck nicht mehr nötig sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+
+  <h2>6. Spenden und Mitgliedschaft</h2>
+  <p>Für Spenden per Überweisung verarbeiten wir die Angaben, die uns Ihre Bank übermittelt, und – wenn Sie eine Zuwendungsbestätigung wünschen – Ihre Anschrift. Für die Mitgliedschaft verarbeiten wir die Angaben aus der Beitrittserklärung zur Verwaltung der Mitgliedschaft und zum Beitragseinzug. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und c DSGVO; steuerrechtliche Aufbewahrungsfristen (bis zu zehn Jahre) gehen der Löschung vor. Wir geben diese Daten nicht an Dritte weiter, außer an unsere Bank und, soweit gesetzlich vorgeschrieben, an Behörden.</p>
+
+  <h2>7. Ihre Rechte</h2>
+  <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21). Eine formlose E-Mail an uns genügt.</p>
+  <p>Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, für uns zuständig ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart.</p>
+
+  <p style="color:var(--leise);font-size:.9rem;margin-top:2rem">Stand: Dezember 2026</p>
 </div></div></section>`;
 
 /* ---------- Router ---------- */

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seite nicht gefunden · Gemeinsam für Wapa e. V.</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+/* Alte WordPress-Adressen → neue Seiten. Erzeugt aus src/weiterleitungen.csv. */
+var KARTE = {
+"/home": "#/",
+"/ueber-uns": "#/ueber-uns",
+"/mitmachen": "#/spenden",
+"/spenden": "#/spenden",
+"/impressum": "#/impressum",
+"/datenschutzerklaerung": "#/datenschutz",
+"/satzung": "#/satzung",
+"/projekte": "#/projekte",
+"/bildung": "#/projekte/Bildung",
+"/grundversorgung": "#/projekte/Grundversorgung",
+"/infrastruktur": "#/projekte/Infrastruktur",
+"/umweltschutz": "#/projekte/Umweltschutz",
+"/patenschaft": "#/spenden",
+"/sommerschule": "#/projekt/sommerschule",
+"/ausbildungszentrum_bau": "#/projekt/ausbildungszentrum",
+"/partner": "#/partner",
+"/wapa-burkina-faso": "#/burkina-faso",
+"/danke": "#/spenden",
+"/projekte/bericht-von-sabine-und-martin-vatter": "#/aktuelles/bericht-vatter",
+"/1360-2": "#/aktuelles/corona-erste-erfolge",
+"/7369-2": "#/aktuelles/neujahr-2021",
+"/artikel-baumprojekt-dezember-2020": "#/aktuelles/bericht-baumprojekt-2020",
+"/brunnenbau": "#/aktuelles/brunnenbau-beginnt",
+"/brunnenbau2": "#/aktuelles/brunnenbau-fertiggestellt",
+"/corona-hilfskation-ende-der-aktuellen-phase": "#/aktuelles/corona-ende-der-phase",
+"/corona-spendenaktion": "#/aktuelles/corona-spendenaufruf",
+"/corona-spendenaktion-2": "#/aktuelles/corona-zwei-hilfsprojekte",
+"/mauer-fuer-die-schule": "#/aktuelles/mauer-fuer-die-schule",
+"/nachruf-mitgruenderin-marlis-schmitt-sickinger": "#/aktuelles/nachruf-marlis-schmitt-sickinger",
+"/naehmaschinenlieferung": "#/aktuelles/naehmaschinenlieferung",
+"/news_garten": "#/aktuelles/garten-am-wasserturm",
+"/pflanzaktion-februar-2022": "#/aktuelles/pflanzaktion-februar-2022",
+"/schulausbau": "#/aktuelles/schulausbau",
+"/schulbesuch": "#/aktuelles/schulbesuch-2020",
+"/schulprojekt": "#/aktuelles/schulprojekt-abschluss",
+"/unser-besuch-in-burkina-faso": "#/aktuelles/besuch-in-burkina-faso",
+"/waldgarten-waechst": "#/aktuelles/waldgarten-waechst",
+"/wasser-fuer-ekulpung": "#/aktuelles/wasser-fuer-ekulpung",
+"/portfolio-items/agrarexperten": "#/spenden",
+"/portfolio-items/ausbildungszentrum": "#/projekt/ausbildungszentrum",
+"/portfolio-items/baumprojekt": "#/projekt/baumprojekt",
+"/portfolio-items/garten-wasserturm": "#/projekt/waldgarten",
+"/portfolio-items/impressionen": "#/spenden",
+"/portfolio-items/marketing": "#/spenden",
+"/portfolio-items/neuer-brunnen-in-wapa": "#/projekt/tiefbrunnen",
+"/portfolio-items/rechtsberater": "#/spenden",
+"/portfolio-items/seife": "#/projekt/seifenherstellung",
+"/portfolio-items/serverraum": "#/projekt/serverraum",
+"/portfolio-items/solaranlage": "#/projekt/solaranlage",
+"/portfolio-items/solarofen": "#/projekt/solaroefen",
+"/portfolio-items/sprachkurs": "#/projekt/sprachkurs-lele",
+"/portfolio-items/textilfaerbung": "#/projekt/textilfaerbung",
+"/portfolio-items/tropfenbewaesserung": "#/projekt/tropfenbewaesserung",
+"/portfolio-items/wasser": "#/projekt/wasser-fuer-wapa",
+"/portfolio_category/all": "#/projekte",
+"/portfolio_category/baumprojekt": "#/projekte/Umweltschutz",
+"/portfolio_category/mithelfen": "#/spenden",
+"/portfolio_category/polytechnisches-ausbildungszentrum": "#/projekte/Bildung",
+"/portfolio_category/projekt-finanzieren": "#/spenden",
+"/portfolio_category/wasser-fuer-wapa": "#/projekte/Grundversorgung",
+"/tag/aufforstung": "#/projekt/baumprojekt",
+"/tag/waldgarten": "#/projekt/waldgarten",
+"/category/uncategorized": "#/aktuelles",
+"/author/bateaublanc": "#/aktuelles",
+"/author/caro": "#/aktuelles",
+"/author/thomas": "#/aktuelles",
+"/portfolio-items": "#/projekte",
+"/portfolio_category/solaranlage": "#/projekt/solaranlage",
+"/slide-page/burkina": "#/",
+"/slide-page/charity-blog-post-1": "#/",
+"/slide-page/charity-blog-post-5": "#/",
+"/slide-page/charity-blog-post-6": "#/",
+"/slide-page/charity-blog-post-7": "#/",
+"/slide-page/charity-dontate": "#/",
+"/slide-page/charity-fair-trade": "#/",
+"/slide-page/charity-farming": "#/",
+"/slide-page/charity-mission": "#/",
+"/slide-page/charity-shelter": "#/",
+"/slide-page/datenschutz": "#/",
+"/slide-page/gartenprojekt": "#/",
+"/slide-page/impressum": "#/",
+"/slide-page/patenschaft": "#/",
+"/slide-page/poly-ausbildungszentrum": "#/",
+"/slide-page/polytechnikum": "#/",
+"/slide-page/startseite": "#/",
+"/slide-page/waldgarten": "#/"
+};
+(function(){
+  var p = location.pathname.toLowerCase().replace(/\/(feed|amp|page\/\d+)\/?$/, "").replace(/\/+$/, "");
+  var ziel = KARTE[p];
+  if (!ziel && /^\/(wp-|\?|category|tag|author|portfolio)/.test(p)) ziel = "#/";
+  if (ziel !== undefined) { location.replace("/" + ziel); return; }
+  setTimeout(function(){ location.replace("/"); }, 6000);
+})();
+</script>
+</head><body style="font-family:Georgia,serif;padding:2rem;max-width:40rem;color:#1E2626">
+<h1>Diese Seite gibt es nicht mehr</h1>
+<p>Unsere Website ist umgezogen. Sie werden gleich zur Startseite weitergeleitet.</p>
+<p><a href="/">Zur Startseite</a> · <a href="/#/aktuelles">Aktuelles</a> · <a href="/#/projekte">Projekte</a> · <a href="/#/spenden">Spenden</a></p>
+</body></html>

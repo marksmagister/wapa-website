@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Baut die ausgelieferte Fassung aus der Quelle im selben Repo.
 
-    python3 build.py              # nur index.html
+    python3 build.py              # index.html, Teilen-Seiten, 404.html, sitemap.xml
     python3 build.py --assets     # zusätzlich die Bilder aus src/originals/
+
+Ablauf für neue Inhalte: docs/Veroeffentlichen.md
 
 Quelle ist `src/website.html`. Alles im Wurzelverzeichnis (`index.html`,
 `assets/*.jpg`) ist daraus **abgeleitet** und wird bei jedem Lauf überschrieben —
@@ -116,6 +118,20 @@ def bilder_bauen(quelle, hier):
                 gesamt += einpassen(os.path.join(d, f),
                                     os.path.join(hier, "assets", "archiv", name + ".jpg")); anzahl += 1
 
+    # Neue Beiträge: je Beitrag ein Ordner src/originals/beitraege/<slug>/
+    #   → assets/beitraege/<slug>/<name>.jpg   (Name klein, ohne Leerzeichen)
+    d = os.path.join(vault, "beitraege")
+    if os.path.isdir(d):
+        for b in sorted(os.listdir(d)):
+            bd = os.path.join(d, b)
+            if not os.path.isdir(bd):
+                continue
+            for f in sorted(os.listdir(bd)):
+                if f.lower().endswith((".jpg", ".jpeg", ".png", ".heic", ".webp")):
+                    name = slug(os.path.splitext(f)[0].lower())
+                    gesamt += einpassen(os.path.join(bd, f),
+                                        os.path.join(hier, "assets", "beitraege", b, name + ".jpg")); anzahl += 1
+
     print("Bilder erzeugt: %d Dateien, %.1f MB" % (anzahl - len(uebersprungen), gesamt / 1048576))
     if uebersprungen:
         print("  %d Originale nicht lesbar, vorhandene Webfassung behalten:" % len(uebersprungen))
@@ -140,16 +156,146 @@ def aufraeumen(hier, schonen=False):
         print("  Aufräumen übersprungen — es waren nicht alle Originale lesbar.")
         return
     weg = 0
-    for ordner in ("fotos", "fotos-2026", "archiv"):
+    for ordner in ("fotos", "fotos-2026", "archiv", "beitraege"):
         d = os.path.join(hier, "assets", ordner)
-        if not os.path.isdir(d):
-            continue
-        for f in sorted(os.listdir(d)):
-            rel = "assets/%s/%s" % (ordner, f)
-            if f.endswith(".jpg") and rel not in genutzt:
-                os.remove(os.path.join(hier, rel)); weg += 1
+        for wurzel, _, dateien in os.walk(d):
+            for f in sorted(dateien):
+                rel = os.path.relpath(os.path.join(wurzel, f), hier).replace(os.sep, "/")
+                if f.endswith(".jpg") and rel not in genutzt:
+                    os.remove(os.path.join(hier, rel)); weg += 1
     if weg:
         print("  %d ungenutzte Bilder entfernt" % weg)
+
+# ---------------------------------------------------------------------------
+# Teilen-Seiten, Weiterleitungen, Sitemap
+#
+# Die Seite selbst arbeitet mit Hash-Adressen (#/aktuelles/x). WhatsApp, Mail und
+# Suchmaschinen sehen davon nur die Startseite. Deshalb bekommt jeder Beitrag und
+# jedes Projekt eine kleine statische Seite unter /aktuelles/<slug>/ bzw.
+# /projekt/<slug>/ mit eigenem Titel, Text und Vorschaubild, die sofort zur
+# richtigen Stelle weiterleitet. Der „Link teilen"-Knopf verwendet diese Adressen.
+# Alles hier ist abgeleitet und wird bei jedem Lauf neu geschrieben.
+# ---------------------------------------------------------------------------
+import json, subprocess, csv, html as _html
+
+TEILEN = "assets/teilen"
+ICON = "assets/icon-180.png"
+
+TEILSEITE = """<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%(titel)s · Gemeinsam für Wapa e. V.</title>
+<meta name="description" content="%(text)s">
+<link rel="canonical" href="%(url)s">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Gemeinsam für Wapa e. V.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="%(url)s">
+<meta property="og:title" content="%(titel)s">
+<meta property="og:description" content="%(text)s">
+<meta property="og:image" content="%(bild)s">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0; url=/#/%(ziel)s">
+<script>location.replace("/#/%(ziel)s")</script>
+</head><body style="font-family:Georgia,serif;padding:2rem;max-width:40rem">
+<h1>%(titel)s</h1><p>%(text)s</p>
+<p><a href="/#/%(ziel)s">Weiter zur Seite</a></p>
+</body></html>
+"""
+
+def teilbild(hier, quelle, ziel):
+    """1200×630, unter 200 KB — WhatsApp zeigt größere Bilder (über ~300 KB) nicht an."""
+    from PIL import Image, ImageOps
+    src = os.path.join(hier, quelle); dst = os.path.join(hier, ziel)
+    if os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src):
+        return
+    im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+    im = ImageOps.fit(im, (1200, 630), Image.LANCZOS, centering=(0.5, 0.45))
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    for q in (82, 74, 66, 58):
+        im.save(dst, "JPEG", quality=q, optimize=True, progressive=True)
+        if os.path.getsize(dst) < 200_000:
+            break
+
+def seiten_bauen(hier):
+    try:
+        roh = subprocess.run(["node", os.path.join(hier, "werkzeug", "daten.mjs"),
+                              os.path.join(hier, "index.html")],
+                             capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError) as e:
+        print("  Teilen-Seiten übersprungen (node nicht verfügbar oder Fehler):", e)
+        return
+    daten = json.loads(roh)
+    teilbild(hier, "assets/fotos/20-32-45.jpg", TEILEN + "/start.jpg")
+
+    for ordner in ("aktuelles", "projekt"):
+        shutil.rmtree(os.path.join(hier, ordner), ignore_errors=True)
+    genutzt = {"start.jpg"}; urls = [BASIS + "/"]
+    for art, ordner, liste in (("beitrag", "aktuelles", daten["beitraege"]),
+                               ("projekt", "projekt", daten["projekte"])):
+        for e in liste:
+            if e["bild"] and os.path.exists(os.path.join(hier, e["bild"])):
+                name = "%s-%s.jpg" % (art, e["slug"])
+                teilbild(hier, e["bild"], TEILEN + "/" + name); genutzt.add(name)
+            else:
+                name = "start.jpg"
+            url = "%s/%s/%s/" % (BASIS, ordner, e["slug"])
+            werte = {k: _html.escape(v or "", quote=True) for k, v in e.items()}
+            werte.update(url=url, ziel="%s/%s" % (ordner, e["slug"]),
+                         bild="%s/%s/%s" % (BASIS, TEILEN, name))
+            d = os.path.join(hier, ordner, e["slug"]); os.makedirs(d, exist_ok=True)
+            io.open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(TEILSEITE % werte)
+            urls.append(url)
+    # verwaiste Vorschaubilder entfernen
+    for f in os.listdir(os.path.join(hier, TEILEN)):
+        if f not in genutzt:
+            os.remove(os.path.join(hier, TEILEN, f))
+
+    io.open(os.path.join(hier, "sitemap.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join("  <url><loc>%s</loc></url>\n" % u for u in urls) + "</urlset>\n")
+    io.open(os.path.join(hier, "robots.txt"), "w", encoding="utf-8").write(
+        "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASIS)
+    weiterleitungen_bauen(hier)
+    print("Teilen-Seiten: %d Beiträge, %d Projekte · sitemap.xml · 404.html"
+          % (len(daten["beitraege"]), len(daten["projekte"])))
+
+SEITE404 = """<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seite nicht gefunden · Gemeinsam für Wapa e. V.</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+/* Alte WordPress-Adressen → neue Seiten. Erzeugt aus src/weiterleitungen.csv. */
+var KARTE = %(karte)s;
+(function(){
+  var p = location.pathname.toLowerCase().replace(/\\/(feed|amp|page\\/\\d+)\\/?$/, "").replace(/\\/+$/, "");
+  var ziel = KARTE[p];
+  if (!ziel && /^\\/(wp-|\\?|category|tag|author|portfolio)/.test(p)) ziel = "#/";
+  if (ziel !== undefined) { location.replace("/" + ziel); return; }
+  setTimeout(function(){ location.replace("/"); }, 6000);
+})();
+</script>
+</head><body style="font-family:Georgia,serif;padding:2rem;max-width:40rem;color:#1E2626">
+<h1>Diese Seite gibt es nicht mehr</h1>
+<p>Unsere Website ist umgezogen. Sie werden gleich zur Startseite weitergeleitet.</p>
+<p><a href="/">Zur Startseite</a> · <a href="/#/aktuelles">Aktuelles</a> · <a href="/#/projekte">Projekte</a> · <a href="/#/spenden">Spenden</a></p>
+</body></html>
+"""
+
+def weiterleitungen_bauen(hier):
+    karte = {}
+    with io.open(os.path.join(hier, "src", "weiterleitungen.csv"), encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            alt = r["alt"].strip().lower().rstrip("/")
+            if alt and r["neu"]:
+                karte[alt] = r["neu"].strip()
+    io.open(os.path.join(hier, "404.html"), "w", encoding="utf-8").write(
+        SEITE404 % {"karte": json.dumps(karte, ensure_ascii=False, indent=0)})
 
 if __name__ == "__main__":
     hier = os.path.dirname(os.path.abspath(__file__))
@@ -161,3 +307,4 @@ if __name__ == "__main__":
     html_bauen(quelle, hier)
     if "--assets" in sys.argv:
         bilder_bauen(quelle, hier)
+    seiten_bauen(hier)

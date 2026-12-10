@@ -6,6 +6,8 @@ Website von **Gemeinsam für Wapa e. V.**, gehostet über GitHub Pages.
 
 ---
 
+**Neue Inhalte veröffentlichen:** [`docs/Veroeffentlichen.md`](docs/Veroeffentlichen.md)
+
 ## Wo was liegt
 
 | | |
@@ -23,7 +25,7 @@ Alle inhaltlichen Änderungen gehen in `src/website.html`.
 python3 build.py
 ```
 
-Das schreibt `index.html` neu: Google Fonts raus, lokale Schriften rein,
+Das schreibt `index.html` neu, dazu die Teilen-Seiten unter `aktuelles/` und `projekt/` (Link-Vorschau für WhatsApp & Co.), `404.html` mit den Weiterleitungen der alten WordPress-Adressen und `sitemap.xml`. In `index.html`: Google Fonts raus, lokale Schriften rein,
 Bildpfade auf `assets/`, `og:image` und `canonical` absolut auf `BASIS`.
 
 Wenn sich **Bilder** geändert haben, zusätzlich `--assets`. Dann werden die
