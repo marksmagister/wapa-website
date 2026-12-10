@@ -647,6 +647,7 @@ function teileLink(b){
    noch nicht gebaute Vorhaben bekommen bewusst keins. Ein Bild neben etwas, das
    es noch nicht gibt, behauptet mehr als wahr ist. */
 const REG = [
+  {y:2026, j:'2026', slug:'brunnen-drei-doerfer', t:'Brunnen in drei Dörfern', u:'In drei Dörfern wurde je ein Brunnen gebohrt, unterstützt von der Oxiander-Stiftung und Round Table.', o:'Sanguié', k:'Grundversorgung', s:'Abgeschlossen', img:'assets/beitraege/reise-november-2026/04.jpg'},
   {y:2016, j:'2016', slug:'wasser-fuer-wapa', t:'Wasser für Wapa',                   u:'Der erste Brunnen — die Idee von Bertrands Vater Bazie Kodio Claver. Finanziert aus 2.700 € Spenden des Rotary Service Sigmaringen.', o:'Wapa', k:'Grundversorgung', s:'Abgeschlossen', img:B.brunnen},
   {y:2018, j:'seit 2018', slug:'ausbildungszentrum', t:'Polytechnisches Ausbildungszentrum für Frauen', u:'Landwirtschaft, Handwerk, Alphabetisierung. Grundstück 4.500 €, drei Unterrichtsräume und Sanitär 10.600 €.', o:'Réo', k:'Bildung', s:'Im Betrieb', img:B.zentrum},
   {y:2018, j:'seit 2018', slug:'baumprojekt', t:'Baumprojekt / Aufforstung',          u:'Beitrag zur African Great Green Wall. Seit 2018 rund 100 Bäume gepflanzt. Für je 2 € Spende wird ein Baum gesetzt.', o:'Sanguié', k:'Umweltschutz', s:'Laufend', img:B.moringa},
@@ -668,7 +669,7 @@ const REG = [
   {y:2024, j:'2024', slug:'baeume-2024', t:'700 Bäume auf dem Gelände der Agrarschule', u:'Der Bestand auf dem Gelände der Agrarschule wurde auf 700 Bäume gebracht. Im Mai 2025 kamen 100 Setzlinge nach, weil aus der ersten Pflanzung einige eingegangen waren — 700 ist also der gepflegte Bestand, nicht die Summe aller Pflanzungen.', o:'Sanguié', k:'Umweltschutz', s:'Abgeschlossen', img:B.papaya, neu:'Projektbedarf 08/2026'},
   {y:2025, j:'2025', slug:'wasser-banakio', t:'Solar-Wasseranlage Banakio', u:'Im Oktober 2025 in Betrieb genommen. Christen und Muslime teilen sich die Wasserstelle — die Schwäbische Zeitung hat darüber berichtet.', o:'Banakio', k:'Grundversorgung', s:'Abgeschlossen', img:B.dorfWasser, neu:'Projektbedarf 08/2026 · Presse 11/2025'},
   {y:2025, j:'2025', slug:'zweites-wassersystem', t:'Zweites Wassersystem', u:'Eine weitere Wasseranlage in der Region, fertiggestellt 2025.', o:'Sanguié', k:'Grundversorgung', s:'Abgeschlossen', img:null, neu:'Projektbedarf 08/2026'},
-  {y:2026, j:'im Bau', slug:'agrarschule', t:'Agrarschule', u:'Seit drei Jahren im Aufbau. Es fehlen eine neue Wasserpumpe, der Schulungs- und Lernraum, die Tierzuchtanlagen für Hühner, Fische, Ziegen und Schweine, ein Zaun und ein Konzept zur Lebensmittelverarbeitung. Benötigt werden 20.000 €, davon stehen 15.000 € bereit.', o:'Réo', k:'Bildung', s:'In Finanzierung', img:B.verarbeitung, neu:'Projektbedarf 08/2026'},
+  {y:2026, j:'im Bau', slug:'agrarschule', t:'Agrarschule', u:'Die Unterrichtsräume sind seit November 2026 fertig, zwei Wasserbecken und eine Futtermühle installiert. Zaun und eine 240 m lange Schutzmauer sind im Bau; es folgen die Tierzuchtanlagen.', o:'Réo', k:'Bildung', s:'In Finanzierung', img:B.verarbeitung, neu:'Projektbedarf 08/2026'},
   {y:2023, j:'2023', slug:'wasserstelle-ekulpung', t:'Wasserstelle Ekulpung',             u:'Am 20. Dezember 2023 in Anwesenheit des Dorfoberhaupts übergeben und in die Verantwortung des Dorfes gelegt.', o:'Ekulpung', k:'Grundversorgung', s:'Abgeschlossen', img:B.ekulpung2}
 ];
 /* Projekttexte. Gekürzt aus den bestehenden Seiten des Vereins — die Formulierungen
@@ -705,8 +706,8 @@ const PTEXT = {
   <p>Im weiteren Verlauf wurden noch einmal 1,5 Tonnen Getreide gekauft und in Einheiten zu 25 Kilogramm an insgesamt 60 Haushalte verteilt, um einer Hungersnot durch Ernteausfälle vorzubeugen. Alle Empfänger haben den Erhalt quittiert; aus Datenschutzgründen wird diese Liste nicht veröffentlicht.</p>`,
  'naehmaschinen': `<p>Nach einer Reise per Containerschiff kamen die gespendeten Nähmaschinen in Wapa an.</p>`,
  'agrarschule': `<p>Seit drei Jahren bauen wir parallel zu den laufenden Projekten eine Agrarschule auf. Junge Menschen sollen dort in der Landwirtschaft ausgebildet werden — und die neue Wasserpumpe, die dazugehört, versorgt zugleich das Dorf mit Trinkwasser.</p>
-  <p>Was noch fehlt: die neue Wasserpumpe, die Fertigstellung des Schulungs- und Lernraums, die Tierzuchtanlagen für Hühner, Fische, Ziegen und Schweine, ein neuer Zaun und ein Konzept zur Lebensmittelverarbeitung. Mit der Verarbeitung eigener Produkte ist bereits begonnen worden.</p>
-  <p><b>Benötigt werden 20.000 €. 15.000 € stehen bereits zur Verfügung.</b></p>`,
+  <p><b>Stand November 2026:</b> Die Unterrichtsräume sind fertiggestellt. Zwei Wasserbecken mit je 22 m³ und eine Mühle zur Herstellung von Tierfutter wurden installiert, ein neuer Zaun und eine 240 Meter lange Schutzmauer sind begonnen. Unterstützt haben dabei die Oxiander-Stiftung und Round Table.</p>
+  <p>Als Nächstes folgen die Tierzuchtanlagen für Hühner, Fische, Ziegen und Schweine und ein Konzept zur Lebensmittelverarbeitung; mit der Verarbeitung eigener Produkte ist bereits begonnen worden.</p>`,
  'wasser-banakio': `<p>Im Oktober 2025 ging im Dorf Banakio eine solarbetriebene Wasseranlage in Betrieb. Finanziert wurde sie unter anderem aus einer Spende der Kirche.</p>
   <p>Das Besondere daran beschreibt die Schwäbische Zeitung: In einer Region, in der die Lage angespannt ist, teilen sich Christen und Muslime eine Wasserstelle — und tragen gemeinsam die Verantwortung dafür.</p>
   <p>Der Verein selbst schreibt dazu: Viele Dörfer in Burkina Faso leiden unter Gewalt und Vertreibung. Hier holen Christen und Muslime Wasser aus derselben Quelle und pflegen die Anlage gemeinsam. Die Menschen des Dorfes müssen dafür keine kilometerlangen Wege mehr auf sich nehmen.</p>`,
@@ -771,7 +772,33 @@ function presseZeile(a){
 const LAEUFT = s => s !== 'Abgeschlossen';
 
 const NEWS = [
-{slug:'waldgarten-august-2026', t:'So sieht der Waldgarten heute aus', k:'Umweltschutz',
+{slug:'reise-november-2026', t:'Drei neue Brunnen und fertige Unterrichtsräume', k:'Grundversorgung',
+   d:'November 2026', a:'Kienewoyi Bertrand Bazie', img:'assets/beitraege/reise-november-2026/01.jpg', galerie:[
+     ['assets/beitraege/reise-november-2026/04.jpg','Das Bohrteam an einem der neuen Brunnen'],
+     ['assets/beitraege/reise-november-2026/02.jpg','Bohrung für den Brunnen'],
+     ['assets/beitraege/reise-november-2026/03.jpg','Das Bohrgerät im Einsatz'],
+     ['assets/beitraege/reise-november-2026/05.jpg','Wasserturm mit Solarpumpe'],
+     ['assets/beitraege/reise-november-2026/06.jpg','Zwei neue Wasserbecken mit je 22 m³'],
+     ['assets/beitraege/reise-november-2026/07.jpg','Die neue Mühle für Tierfutter an der Agrarschule'],
+     ['assets/beitraege/reise-november-2026/09.jpg','Die fertigen Unterrichtsräume der Agrarschule'],
+     ['assets/beitraege/reise-november-2026/08.jpg','Die Schutzmauer wächst — 240 Meter sollen es werden'],
+     ['assets/beitraege/reise-november-2026/10.jpg','Eine Absolventin der Nähschule mit ihrer neuen Nähmaschine'],
+     ['assets/beitraege/reise-november-2026/11.jpg','Übergabe der zweiten Nähmaschine'],
+     ['assets/beitraege/reise-november-2026/12.jpg','Im Waldgarten an der Agrarschule']],
+   x:'Mit Unterstützung der Oxiander-Stiftung und von Round Table sind in drei Dörfern neue Brunnen entstanden — und an unserer Agrarschule ging es in zwei Wochen ein großes Stück voran.',
+   body:`<p style="font-size:1.16rem">Auch in diesem Jahr haben uns die Oxiander-Stiftung und Round Table wertvoll unterstützt. Mit ihren Spenden konnten wir den Brunnenbau in drei Dörfern und den Ausbau unseres Agrarschulzentrums in Burkina Faso voranbringen.</p>
+     <p>Im Herbst ist unser Vorsitzender Kienewoyi Bertrand Bazie in Absprache mit dem Vorstand nach Burkina Faso gereist, um die Projekte gemeinsam mit dem Team vor Ort umzusetzen. In zwei Wochen ist viel geschafft worden:</p>
+     <ul>
+       <li>In drei Dörfern wurde jeweils ein Brunnen gebaut.</li>
+       <li>Die Unterrichtsräume des Agrarschulzentrums sind fertiggestellt.</li>
+       <li>Ein neuer Zaun und eine 240 Meter lange Schutzmauer sind begonnen.</li>
+       <li>Zwei Wasserbecken mit je 22 m³ Fassungsvermögen wurden installiert.</li>
+       <li>Eine Mühle zur Herstellung von Tierfutter wurde installiert.</li>
+       <li>Zwei Absolventinnen haben eine eigene Nähmaschine erhalten.</li>
+     </ul>
+     <p>„Was ich in diesen zwei Wochen erlebt habe, lässt sich in wenigen Zeilen kaum erzählen“, schreibt Bertrand nach seiner Rückkehr. Die Bilder geben einen Eindruck davon, was vor Ort gemeinsam entstanden ist.</p>
+     <p>Herzlichen Dank an die Oxiander-Stiftung, an Round Table und an alle, die unsere Arbeit möglich machen. <a href="#/spenden">So können Sie mithelfen.</a></p>`},
+  {slug:'waldgarten-august-2026', t:'So sieht der Waldgarten heute aus', k:'Umweltschutz',
    d:'12. August 2026', a:'Vorstand', img:B.reihen, galerie:[
      [B.reihen,'Mais, Auberginen und Maniok in derselben Reihe — die Mischkultur hält den Boden bedeckt.'],
      [B.maniok,'Maniok'],
@@ -1562,6 +1589,8 @@ VIEWS['partner'] = () => `
     <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Rotary Club Ebingen-Zollernalb</div><div class="b2">Unterstützung der Solaranlage.</div></div>
     <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Schwäbische Zeitung</div><div class="b2">Zwei Weihnachtsspendenaktionen — 2019 rund 3.600 € für die Büroräume, 2020 für die Schutzmauer der Schule. Dazu die Berichterstattung, die uns Spender gebracht hat.<span><a href="#/presse" style="text-decoration:underline">Pressestimmen</a></span></div></div>
     <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Pharmaplan GmbH</div><div class="b2">Modellierung der Solaröfen, gemeinsam mit einem Werkstudenten.<span><a href="https://www.pharmaplan.com/de/" rel="noopener" style="text-decoration:underline">pharmaplan.com</a></span></div></div>
+    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Oxiander-Stiftung</div><div class="b2">Unterstützung des Brunnenbaus in drei Dörfern und der Agrarschule, 2026.</div></div>
+    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Round Table</div><div class="b2">Unterstützung des Brunnenbaus in drei Dörfern und der Agrarschule, 2026.</div></div>
     <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Kirchner GmbH, Ravensburg</div><div class="b2">Planung, Bau und Finanzierung der Solaranlage.</div></div>
     <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">ISC Konstanz</div><div class="b2">Ebenfalls an Planung und Bau der Solaranlage beteiligt.</div></div>
     <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">E&amp;M Wasseranlagenbau, Ravensburg</div><div class="b2">Fachliche Begleitung der Wasseranlage.</div></div>
