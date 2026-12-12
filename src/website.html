@@ -1680,7 +1680,7 @@ VIEWS['datenschutz'] = () => `
 <div class="kopf"><div class="wrap" style="max-width:44rem;margin-inline:auto">
   <span class="kt gruen">Datenschutz</span>
   <h1 style="font-size:clamp(2rem,3.8vw,2.9rem)">Datenschutzerklärung</h1>
-  <p class="lede">Kurz gesagt: Diese Website setzt keine Cookies, verfolgt niemanden und bindet keine Inhalte von Google, Facebook oder anderen Diensten ein.</p>
+  <p class="lede">Kurz gesagt: Diese Website setzt keine Cookies, erkennt niemanden wieder und bindet keine Inhalte von Google, Facebook oder ähnlichen Diensten ein. Wie oft die Seiten aufgerufen werden, zählen wir mit GoatCounter, ohne IP-Adressen zu speichern.</p>
 </div></div>
 <section style="padding-top:2rem"><div class="wrap"><div class="artikel">
   <h2>1. Verantwortlicher</h2>
@@ -1693,8 +1693,10 @@ VIEWS['datenschutz'] = () => `
   <p>Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf einer Seite übermittelt Ihr Browser technisch notwendige Daten an den Server von GitHub, insbesondere Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse, die zuvor besuchte Seite (Referrer) sowie Angaben zu Browser und Betriebssystem. GitHub verarbeitet diese Daten, um die Seite auszuliefern und die Sicherheit des Dienstes zu gewährleisten, und speichert sie in Server-Protokollen. Wir selbst haben auf diese Protokolle keinen Zugriff und werten sie nicht aus.</p>
   <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer sicheren und kostenlosen Bereitstellung der Website. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Näheres: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" style="text-decoration:underline">Datenschutzerklärung von GitHub</a>.</p>
 
-  <h2>3. Keine Cookies, keine Analyse, keine fremden Inhalte</h2>
-  <p>Wir setzen keine Cookies und keine Analyse- oder Tracking-Werkzeuge ein. Schriften, Bilder und Dokumente werden von derselben Adresse geladen wie die Website selbst; es werden keine Inhalte von Drittanbietern (etwa Google Fonts, Karten, Videos oder Social-Media-Plugins) eingebunden.</p>
+  <h2>3. Besucherstatistik mit GoatCounter, keine Cookies</h2>
+  <p>Um zu erfahren, wie viele Menschen unsere Website besuchen und welche Beiträge gelesen werden, nutzen wir GoatCounter, einen Dienst von Martin Tournoij, Irland (<a href="https://www.goatcounter.com/help/privacy" style="text-decoration:underline">Datenschutzhinweise von GoatCounter</a>). Beim Aufruf einer Seite lädt Ihr Browser ein kleines Skript von gc.zgo.at und meldet GoatCounter die aufgerufene Seite und die zuvor besuchte Seite (Referrer). GoatCounter leitet daraus Browser und Betriebssystem, Sprache, Bildschirmbreite und das Land ab, aus dem der Aufruf kommt, und speichert nur diese Angaben, zusammengefasst nach Stunde und Tag. Ihre IP-Adresse und die vollständige Browserkennung werden nicht gespeichert; damit ein Besuch nicht mehrfach gezählt wird, hält GoatCounter sie höchstens acht Stunden im Arbeitsspeicher. Die Daten liegen auf Servern der Hetzner Online GmbH in Deutschland und Finnland. Wir sehen nur zusammengefasste Zahlen und können einzelne Besucher nicht erkennen.</p>
+  <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt darin, zu verstehen, welche Inhalte unsere Mitglieder und Unterstützer erreichen. Sie können widersprechen, indem Sie in Ihrem Browser JavaScript für gc.zgo.at sperren oder einen Inhaltsblocker verwenden; die Website funktioniert dann unverändert.</p>
+  <p>Wir setzen keine Cookies und keine weiteren Analyse- oder Tracking-Werkzeuge ein. Schriften, Bilder und Dokumente werden von derselben Adresse geladen wie die Website selbst; es werden keine weiteren Inhalte von Drittanbietern (etwa Google Fonts, Karten, Videos oder Social-Media-Plugins) eingebunden.</p>
 
   <h2>4. Links zu anderen Websites</h2>
   <p>Wir verlinken unter anderem auf Betterplace, PayPal, Facebook, Instagram, LinkedIn und Presseartikel. Erst wenn Sie einen solchen Link anklicken, verlassen Sie unsere Website; für die Verarbeitung Ihrer Daten dort ist der jeweilige Anbieter verantwortlich.</p>
@@ -1770,10 +1772,20 @@ function render(){
   });
   document.getElementById('menu').classList.remove('auf');
   window.scrollTo(0,0);
+  zaehle();
+}
+
+/* ---------- Besucherstatistik (GoatCounter, ohne Cookies; siehe Datenschutz Nr. 3) ---------- */
+window.goatcounter = {no_onload: true};
+function zaehle(){
+  if(!window.goatcounter.count) return;   // Skript noch nicht geladen: übernimmt dessen onload
+  const pfad = '/' + location.hash.replace(/^#\/?/,'').replace(/\/$/,'');
+  window.goatcounter.count({path: pfad});
 }
 
 window.addEventListener('hashchange', render);
 render();
 </script>
+<script data-goatcounter="https://gemeinsamfuerwapa.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="zaehle()"></script>
 </body>
 </html>
