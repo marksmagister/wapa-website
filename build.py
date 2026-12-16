@@ -30,6 +30,24 @@ def slug(t):
         t = t.replace(a, b)
     return t
 
+def notizen_entfernen(s):
+    """Arbeitsnotizen aus der ausgelieferten Fassung entfernen.
+
+    `rn('…')` ist per CSS unsichtbar, stand aber bisher im Quelltext von
+    index.html — für jeden lesbar, der „Seitenquelltext anzeigen“ wählt.
+    In der Quelle bleiben die Notizen stehen; nur die Auslieferung ist frei davon.
+    """
+    vorher = s.count("rn('")
+    s = re.sub(r"\$\{rn\('(?:[^'\\]|\\.)*'\)\}\s*", "", s)   # ${rn('…')}
+    s = re.sub(r"\brn\('(?:[^'\\]|\\.)*'\)", "''", s)        # rn('…') in Ausdrücken
+    s = re.sub(r'<section class="nurnotiz">.*?</section>\s*', "", s, flags=re.S)
+    # Prüfliste der unbestätigten Angaben: nirgends verlinkt, nur Arbeitsstand
+    s = re.sub(r"/\* =+ PRÜFLISTE.*?(?=/\* =+ PRESSE)", "", s, flags=re.S)
+    if "rn('" in s or "PRUEFLISTE" in s:
+        sys.exit("Arbeitsnotizen nicht vollständig entfernt — build.py prüfen.")
+    print("  %d Arbeitsnotizen entfernt." % vorher)
+    return s
+
 def html_bauen(quelle, hier):
     s = io.open(quelle, encoding="utf-8").read()
 
@@ -45,6 +63,8 @@ def html_bauen(quelle, hier):
     s = re.sub(r"const W = [^;]+;\s*", "", s)
     s = re.sub(r"https://gemeinsamfuerwapa\.de/wp-content/uploads/2018/07/gemeinsam-fuer-wapa-logo\.jpg",
                "assets/logo.jpg", s)
+
+    s = notizen_entfernen(s)
 
     # og:image und canonical absolut setzen
     s = s.replace('<meta property="og:image" content="assets/',

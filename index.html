@@ -1055,14 +1055,6 @@ VIEWS[''] = () => `
   </div>
 </div>
 
-<section class="nurnotiz">
-  <div class="wrap">
-    ${rn('<b>Zur Reihenfolge:</b> Der bisherige Entwurf begann mit einem Zahlenband und den vier Säulen — also mit der eigenen Verwaltungslogik. Diese Fassung beginnt mit der Herkunft. Dass der Vorsitzende aus dem Dorf stammt und die Geschichte mit seinem Vater anfängt, ist das, was diesen Verein von hundert anderen unterscheidet. Es stand bisher im vierten Absatz von „Über uns“.')}
-        ${rn('<b>Zitat und Herkunftsgeschichte sind freigegeben.</b> Bertrand Bazie hat bestätigt, dass der Text von ihm stammt und dass der Verein die Geschichte so erzählen darf (Entscheidung B6, erteilt 21.08.2026). Bis dahin stand hier die Quelle statt seines Namens — bei einem Text über den Tod eines Menschen ist eine naheliegende Vermutung keine Zuschreibung.')}
-    ${rn('<b>Zum Bild:</b> Das Hero-Foto steht rechts statt hinter der Schrift. Damit muss kein Farbverlauf über das Motiv gelegt werden, um Text lesbar zu machen — der übliche Grund, warum Vereinsseiten alle gleich aussehen. Die Bildunterschrift kann so auch etwas sagen.')}
-  </div>
-</section>
-
 <hr class="hr">
 
 <!-- ============ 3 · HERKUNFT ============ -->
@@ -1123,8 +1115,7 @@ VIEWS[''] = () => `
         </div>
       </div>
     </div>
-    ${rn('<b>Statt Kachelraster:</b> Die Projekte hängen inhaltlich zusammen — jedes ist aus dem vorigen entstanden. Vier gleich große Bildkacheln verstecken genau das. Diese Spur zeigt, dass Spenden hier nicht versickern, sondern aufeinander aufbauen. Der bisherige Entwurf brauchte dafür den Satz „100 % der Spenden in Projekte“, der laut Leitfaden (Entscheidung 4) rechtlich heikel ist.')}
-  </div>
+    </div>
 </section>
 
 <!-- ============ 4b · ATEMZUG ============ -->
@@ -1149,8 +1140,7 @@ VIEWS[''] = () => `
       <div class="pz"><div class="b1">6.300 €</div><div class="b2">Der Tiefbrunnen von 2021<span>81 m Bohrung, Pumpe, Solarzellen, 4.000 l Speicher</span></div></div>
     </div>
     <div style="margin-top:2rem"><a class="b" href="#/spenden">Spenden</a></div>
-    ${rn('<b>Statt Kennzahlenband:</b> Vier große runde Zahlen unter dem Hero („120 Frauen“, „100 %“) sind das Erkennungszeichen jeder Wohltätigkeitsvorlage — und zwei davon muss der Vorstand erst prüfen. Diese Liste sagt dasselbe konkreter und steht rechtlich auf sicherem Boden.')}
-  </div>
+    </div>
 </section>
 
 <!-- ============ 6 · VIER SÄULEN ============ -->
@@ -1165,8 +1155,7 @@ VIEWS[''] = () => `
       <div class="saeule"><div class="n">03</div><h3>Infrastruktur</h3><p>Wasser- und Stromversorgung, Solaranlagen.</p></div>
       <div class="saeule"><div class="n">04</div><h3>Umweltschutz</h3><p>Aufforstung und die Folgen des Klimawandels abmildern.</p></div>
     </div>
-    ${rn('<b>Herabgestuft:</b> Die vier Säulen sind eine Ordnungslogik, keine Schlagzeile. Sie bleiben — als Filter über dem Register, und hier als knappe Einordnung. Auf der alten Seite führten sie zu vier fast identischen Unterseiten (Grundversorgung, Bildung, Infrastruktur, Umweltschutz), deren Einleitungstext wörtlich derselbe ist. Diese vier Seiten entfallen.')}
-  </div>
+    </div>
 </section>
 
 <!-- ============ 7 · REGISTER ============ -->
@@ -1180,8 +1169,7 @@ VIEWS[''] = () => `
       <a class="pf" href="#/projekte">Alles, was gebaut wurde</a>
     </div>
     <div class="reg">${REG.filter(p=>LAEUFT(p.s)).sort((a,b)=>b.y-a.y).map(zeile).join('')}</div>
-    ${rn('<b>Warum hier nicht das ganze Register steht:</b> Die ersten sieben Zeilen des vollständigen Verzeichnisses sind, chronologisch sortiert, die Jahre 2016 bis 2020 — vier davon allein 2020. Das lässt den Verein eingeschlafen aussehen, obwohl neun der sechzehn Vorhaben laufen oder in Finanzierung sind. Die Startseite zeigt deshalb den <b>Stand</b>, das vollständige Register die <b>Geschichte</b>. Beides wahr, aber die Startseite beantwortet die Frage, die ein Spender zuerst stellt.')}
-  </div>
+    </div>
 </section>
 
 <!-- ============ 8 · AKTUELLES ============ -->
@@ -1204,8 +1192,7 @@ VIEWS[''] = () => `
       </div>
     </a>
     <div class="liste">${NEWS.slice(1,5).map(zl).join('')}</div>
-    ${rn('<b>Zum Rhythmus der Seite:</b> Der letzte Beitrag ist von Januar 2024. Eine Website, die auf der Startseite sechs Kacheln fordert, sieht mit sechs alten Beiträgen leer aus. Eine datierte Liste verträgt lange Pausen — sie sieht dann nach Archiv aus statt nach Vernachlässigung.')}
-  </div>
+    </div>
 </section>
 
 
@@ -1250,8 +1237,7 @@ VIEWS['projekte'] = () => {
 <section style="padding-top:2.6rem"><div class="wrap">
   <div class="filter">${kats.map(k=>`<button class="${k===filter?'on':''}" onclick="setFilter('${k}')">${k}</button>`).join('')}</div>
   <div class="reg">${zeilen.map(zeile).join('')}</div>
-  ${rn('<b>Ein Fehler der alten Seite:</b> Die Projekte lagen in Avada-„portfolio-items“ mit Adressen wie <code>?portfolioCats=31,30</code>. „Garten Wasserturm“ erschien dadurch zweimal auf derselben Seite. In einem Register mit einer Zeile je Projekt kann das nicht passieren.')}
-</div></section>
+  </div></section>
 ${spendenBlock()}`;
 };
 function setFilter(k){ location.hash = k==='Alle' ? '#/projekte' : '#/projekte/'+encodeURIComponent(k); }
@@ -1273,8 +1259,7 @@ VIEWS['aktuelles'] = () => `
     </div>
   </a>
   <div class="liste">${NEWS.slice(1).map(zl).join('')}</div>
-  ${rn('<b>Zum Veröffentlichen:</b> Ein neuer Beitrag ist künftig eine neue Markdown-Datei im Repository. Titel, Datum, Vorschaubild und diese Liste entstehen beim Erzeugen der Seite — es gibt kein Redaktionssystem mehr zu pflegen und keine Plugins zu aktualisieren.')}
-</div></section>`;
+  </div></section>`;
 
 /* ============ EINZELNER BEITRAG ============ */
 VIEWS['beitrag'] = (slug) => {
@@ -1286,7 +1271,7 @@ VIEWS['beitrag'] = (slug) => {
     : '';
   const text = n.body || `<p style="font-size:1.16rem">${anriss(n)}</p>`;
   const hinweis = n.slug==='waldgarten-august-2026'
-    ? rn('<b>Dieser Beitrag ist ein Vorschlag, kein beschlossener Text.</b> Die Fotos sind echt (12. August 2026), die Worte hat der Entwurf beigesteuert — sie gehören vom Verein geschrieben oder wenigstens abgenommen. Er steht hier, weil er zeigt, wie ein neuer Beitrag aussieht: eine Markdown-Datei mit Titel, Datum, Text und einem Ordner Bilder. Und weil der bislang neueste Beitrag vom Januar 2024 stammt — eine Lücke, die auf der Startseite stärker auffällt als jedes Gestaltungsdetail.')
+    ? ''
     : '';
   return `
 <div class="kopf"><div class="wrap" style="max-width:44rem;margin-inline:auto">
@@ -1375,8 +1360,7 @@ ${spendenBlock()}
       <h2>15 € im Monat für ein Kind</h2>
       <p>Für rund 15 € im Monat kann ein Kind mit Nahrung und Schulbüchern ausgestattet werden; die Schulgebühr ist damit ebenfalls abgedeckt. Für nähere Informationen nehmen Sie bitte direkt Kontakt mit uns auf.</p>
       <a class="b leer" href="mailto:info@gemeinsamfuerwapa.de">Patenschaft anfragen</a>
-      ${rn('<b>Zum Logo:</b> Es steht im Fuß jeder Seite und hier neben dem Spendenkonto — an den Stellen, wo ein Zeichen etwas beglaubigt. Nicht in der Kopfzeile: Die Datei ist 300×158 px groß und enthält zwei Zeilen Text, die bei Navigationsgröße (rund 40 px Höhe) unleserlich würden. Der eingebrannte schwarze Rahmen ist hier nicht wegretuschiert, sondern als Stempel gesetzt. Mit einem Vektororiginal (Entscheidung 1) ließe sich das Zeichen freistellen und auch klein verwenden.')}
-    </div>
+      </div>
     <div>
       <span class="kt gruen">Weitere Wege</span>
       <h2>Betterplace und PayPal</h2>
@@ -1403,8 +1387,7 @@ ${spendenBlock()}
   <div class="dl" style="margin-top:1.8rem;max-width:34rem">
     <a href="assets/dokumente/Wapa-Beitrittserklaerung-2026.pdf"><b>Beitrittserklärung</b><span>PDF · am Rechner ausfüllen oder ausdrucken, dann an info@gemeinsamfuerwapa.de</span></a>
   </div>
-  ${rn('<b>Online-Formular statt PDF — was das hieße:</b> Ein Formular, das Name, Anschrift, Geburtsdatum, Beitrag und SEPA-Mandat aufnimmt, verarbeitet personenbezogene Daten und Bankdaten. Diese Seite ist statisch und kann nichts entgegennehmen. Man bräuchte einen Dienst dahinter, einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO, eine Ergänzung der Datenschutzerklärung und ein Löschkonzept; für das Lastschriftmandat zusätzlich Schriftform oder ein rechtssicheres elektronisches Äquivalent. <b>Einschätzung:</b> technisch an einem Tag gemacht, rechtlich und organisatorisch der größere Teil — und dauerhaft zu pflegen. Das ausfüllbare PDF erreicht dasselbe ohne jede dieser Pflichten; der Aufwand liegt dann beim Verein statt beim Eintretenden.')}
-</div></section>
+  </div></section>
 
 <section class="erde"><div class="wrap">
   <span class="kt hell">Mitmachen</span>
@@ -1464,45 +1447,6 @@ VIEWS['projekt'] = (slug) => {
 ${spendenBlock()}`;
 };
 
-/* ============ PRÜFLISTE — was neu ist ============
-   Erzeugt sich aus den Daten selbst. Wird `neu` bei einem Projekt entfernt,
-   verschwindet es hier automatisch. Kein zweites Dokument, das veralten kann. */
-const PRUEFLISTE = () => {
-  const offen = REG.filter(p=>p.neu);
-  const quellen = [...new Set(offen.map(p=>p.neu))];
-  return `
-<div class="kopf"><div class="wrap" style="max-width:44rem;margin-inline:auto">
-  <span class="kt gruen">Prüfliste</span>
-  <h1 style="font-size:clamp(2rem,3.8vw,2.9rem)">Was neu ist und noch bestätigt werden muss</h1>
-  <p class="lede">${offen.length} Einträge stammen aus Unterlagen, die nicht auf der bisherigen Website standen. Sie sind im Register mit <span class="neu">neu</span> markiert. Diese Liste ist zum Abhaken gedacht — Punkt für Punkt.</p>
-</div></div>
-<section style="padding-top:2rem"><div class="wrap"><div class="artikel">
-  <div class="hinweis">
-    <b>So ist das gemeint:</b> Jede dieser Angaben ist aus einer Quelle übernommen,
-    aber von niemandem im Verein gegengelesen. Wer sie bestätigt, sagt Bescheid —
-    dann fällt die Markierung weg und der Eintrag ist normaler Bestand. Wer sie
-    für falsch hält, ebenso. Bis dahin steht sichtbar da, woher sie kommt.
-  </div>
-  <h2>Quellen</h2>
-  <ul>${quellen.map(q=>{const n=offen.filter(p=>p.neu===q).length; return `<li><b>${q}</b> — ${n} ${n===1?'Eintrag':'Einträge'}</li>`}).join('')}</ul>
-  <h2>Zu prüfen</h2>
-</div></div>
-<div class="wrap"><div class="reg">${offen.sort((a,b)=>b.y-a.y).map(zeile).join('')}</div></div>
-<div class="wrap"><div class="artikel" style="margin-top:2rem">
-  <h2>Bekannte Unstimmigkeiten</h2>
-  <div class="preise" style="max-width:none">
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Pumpe in Wapa</div><div class="b2">Chronik sagt 2017, Website sagt 2016. Im Register steht 2016.</div></div>
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Brunnentiefe</div><div class="b2">81 m im Beitrag, 83 m auf der Projektseite. Im Register steht 81 m.</div></div>
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Kinder-Academy</div><div class="b2">Verhältnis zur Sommerschule unklar — dasselbe Angebot oder zwei?</div></div>
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Tropfenbewässerung</div><div class="b2">Projektseite: 0 % finanziert. Beitrag 02/2022: installiert.</div></div>
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Zweites Wassersystem</div><div class="b2">Ort nicht angegeben.</div></div>
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Unterrichtsraum</div><div class="b2">Spendenliste nennt 3.600 €, der Projekttext 3.050 € aus der ersten Bauphase. Der Vorstand sollte sagen, welcher Betrag gilt.</div></div>
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Mitgliedsbeitrag</div><div class="b2">Bisher 12 € im Jahr, neu 25–100 € im Jahr. Über die Höhe entscheidet nach § 8 die Mitgliederversammlung.</div></div>
-  </div>
-  <p style="margin-top:2rem"><a class="pf" href="#/projekte">Zum vollständigen Register</a></p>
-</div></div></section>`;
-};
-
 /* ============ PRESSE ============ */
 VIEWS['presse'] = () => `
 <div class="kopf"><div class="wrap" style="max-width:44rem;margin-inline:auto">
@@ -1512,9 +1456,7 @@ VIEWS['presse'] = () => `
 <section style="padding-top:2rem"><div class="wrap"><div class="artikel">
   <p>Berichte über unsere Arbeit, die neuesten zuerst. Wo ein Artikel beim Verlag nicht mehr abrufbar ist, verlinken wir die Fassung im Internet Archive.</p>
   <div class="presseliste">${PRESSE.map(presseZeile).join('')}</div>
-  ${rn('<b>Warum hier so viele Archivlinks stehen:</b> Beide Artikel der Schwäbischen Zeitung antworten heute mit <code>410 Gone</code> — der Verlag hat sie dauerhaft entfernt, das ist kein vorübergehender Fehler. Die Domain von <i>Le Stratège</i> existiert überhaupt nicht mehr. Erhalten sind alle drei nur im Internet Archive. Der Südkurier-Artikel von 2016 ist als einziger noch am ursprünglichen Ort erreichbar. Deshalb steht die Quellenangabe im Vordergrund und der Link dahinter, nicht umgekehrt.')}
-  ${rn('<b>Möglicherweise unvollständig:</b> Das sind die Berichte, die auf der bestehenden Website verlinkt sind. Die Schwäbische Zeitung hat außerdem zweimal eine Weihnachtsspendenaktion für den Verein gemacht (2019 rund 3.600 €, 2020 für die Schutzmauer) und den Tiefbrunnen 2021 mitfinanziert — ob es dazu weitere Artikel gab, ist der Website nicht zu entnehmen. Wer Ausschnitte hat, kann sie ergänzen.')}
-</div></div></section>`;
+  </div></div></section>`;
 
 /* ============ VORSTAND ============
    Grundsatz: Über eine Person steht hier nur, was der Verein selbst oder die
@@ -1561,8 +1503,6 @@ VIEWS['vorstand'] = () => `
     </article>`).join('')}
   </div>
   <div class="artikel" style="margin-top:1rem">
-  ${rn('<b>Warum hier so wenig steht — und was noch fehlt:</b> Über Menschen steht auf dieser Seite nur, was der Verein selbst oder die Presse über sie in ihrer Vereinsrolle veröffentlicht hat, oder was sie selbst beigesteuert haben. Lebensläufe aus dem Netz zusammenzusuchen wäre etwas anderes als eine Vorstellung — und niemand kann für eine andere Person einwilligen. <b>Jede und jeder schreibt den eigenen Absatz selbst</b> und gibt das eigene Bild frei; dann wird die Seite vollständig (→ B11).')}
-  ${rn('<b>Widerspruch im Impressum:</b> Dort steht Anne Schmitz als Kassenprüferin. Wenn Noah Bisinger das Amt innehat, ist das Impressum nicht aktuell — und ein Impressum ist die eine Seite, die stimmen muss.')}
   </div>
 </div></section>`;
 
@@ -1592,8 +1532,7 @@ VIEWS['burkina-faso'] = () => `
   <p>Burkina Faso zählt zu den ärmsten Ländern der Welt. Wiederkehrende Dürren erschweren die Landwirtschaft. Angebaut werden für den Eigenbedarf Hirse, Mais, Sorghum und Reis, im Süden auch Yams, Maniok und Zuckerrohr; für den Export Erdnüsse und Baumwolle.</p>
   <p>Agrarsubventionen in den USA und der EU, schwankende Weltmarktpreise und der fehlende freie Zugang afrikanischer Staaten zum Weltmarkt verhindern weitgehend den Verkauf burkinischer Baumwolle — trotz guter Qualität. Wichtigstes Exportgut ist Gold. Viele Menschen arbeiten im informellen Sektor.</p>
   <p class="quellen">Quellen: Auswärtiges Amt · Welthungerhilfe · Wikipedia · Ärzte ohne Grenzen · Länderdaten.info</p>
-  ${rn('<b>Zahlen mit Datum:</b> Die Werte stammen aus dem Bestand der alten Website und beziehen sich auf 2019. Sie gehören vor einer Veröffentlichung aktualisiert — und danach mit einer Jahresangabe versehen, damit man beim nächsten Mal sieht, wie alt sie sind.')}
-</div></div></section>`;
+  </div></div></section>`;
 
 /* ============ PARTNER ============ */
 VIEWS['partner'] = () => `
@@ -1618,8 +1557,7 @@ VIEWS['partner'] = () => `
     <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Eine Kirchengemeinde</div><div class="b2">Finanzierte 2025 eine Wasseranlage in Réo und trägt zum Abschluss der Agrarschule bei.</div></div>
   </div>
   <p style="margin-top:2rem">Dazu die vielen Einzelspenderinnen und Einzelspender, deren Beiträge in keiner solchen Liste auftauchen und ohne die trotzdem nichts davon stünde.</p>
-  ${rn('<b>Aus verstreuten Angaben zusammengetragen.</b> Die alte Partnerseite nannte nur zwei Logos, Rotary und Pharmaplan. Alle übrigen stehen in den Projekttexten — wer was beigetragen hat, war über ein Dutzend Seiten verteilt. Diese Liste gehört vom Vorstand geprüft: auf Vollständigkeit, auf Richtigkeit, und darauf, ob jede genannte Stelle damit einverstanden ist.')}
-</div></div></section>`;
+  </div></div></section>`;
 
 /* ============ SATZUNG ============ */
 VIEWS['satzung'] = () => `
@@ -1669,8 +1607,7 @@ VIEWS['impressum'] = () => `
   <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte können wir keine Gewähr übernehmen; verantwortlich ist stets der jeweilige Anbieter. Bei Bekanntwerden von Rechtsverletzungen entfernen wir derartige Links umgehend.</p>
   <h2>Urheberrecht</h2>
   <p>Die durch den Verein erstellten Inhalte, Texte und Fotos unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des Vereins.</p>
-  ${rn('<b>Offen:</b> Registergericht und Vereinsregisternummer (z. B. „Amtsgericht Ulm, VR …“) gehören bei einem e. V. ins Impressum. Nummer beim Vorstand erfragen und hier ergänzen.')}
-</div></div></section>`;
+  </div></div></section>`;
 
 /* ============ DATENSCHUTZ ============ */
 VIEWS['datenschutz'] = () => `

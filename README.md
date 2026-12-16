@@ -1,8 +1,8 @@
-# Gemeinsam für Wapa — Website-Entwurf
+# Gemeinsam für Wapa — Website
 
 Website von **Gemeinsam für Wapa e. V.**, gehostet über GitHub Pages.
 
-**Live:** <https://gemeinsamfuerwapa.de> (Domain bei Strato, DNS zeigt auf GitHub Pages; `CNAME`-Datei nicht löschen)
+**Live:** <https://gemeinsamfuerwapa.de> seit 10.12.2026 (Domain bei Strato, DNS zeigt auf GitHub Pages; `CNAME`-Datei nicht löschen — auch nicht über die Pages-Einstellungen auf GitHub)
 
 ---
 
@@ -27,6 +27,8 @@ python3 build.py
 
 Das schreibt `index.html` neu, dazu die Teilen-Seiten unter `aktuelles/` und `projekt/` (Link-Vorschau für WhatsApp & Co.), `404.html` mit den Weiterleitungen der alten WordPress-Adressen und `sitemap.xml`. In `index.html`: Google Fonts raus, lokale Schriften rein,
 Bildpfade auf `assets/`, `og:image` und `canonical` absolut auf `BASIS`.
+Arbeitsnotizen (`rn('…')`, `nurnotiz`, die Prüfliste) werden dabei aus `index.html`
+entfernt; sie stehen nur in `src/website.html`.
 
 Wenn sich **Bilder** geändert haben, zusätzlich `--assets`. Dann werden die
 Webfassungen aus `src/originals/` erzeugt (längste Kante 1500 px, JPEG 78) und
@@ -70,25 +72,20 @@ Das Repo bleibt erzeugbar, ohne dass jede Zwischenfassung eines Fotos mitwächst
 
 ## Stand der Inhalte
 
-- **23 Projekte** im Register, **20 Beiträge** — alle 19 Beiträge der alten
-  Website vollständig übertragen, plus ein neuer Entwurfsbeitrag von 2026.
-- **7 Projekte** stammen aus Unterlagen, die nicht auf der alten Website standen.
-  Sie sind mit **neu** markiert; **`#/neu`** listet sie zum Abhaken auf, samt
-  der bekannten Unstimmigkeiten. Die Liste erzeugt sich aus den Daten — fällt
-  das Feld `neu` weg, verschwindet der Eintrag dort von selbst.
+- **24 Projekte** im Register, **22 Beiträge** — darunter alle 19 Beiträge der
+  alten Website, *So sieht der Waldgarten heute aus* (08/2026) und der Bericht
+  von der Reise im November 2026.
+- **7 Projekte** stammen aus Unterlagen, die nicht auf der alten Website standen,
+  und tragen im Register sichtbar die Marke **neu**, bis der Vorstand sie bestätigt.
+- Besucherzahlen: GoatCounter, ohne Cookies (Datenschutzerklärung Nr. 3).
 
-## Bevor irgendetwas davon offiziell wird
+## Was man wissen muss
 
-- Der Beitrag *So sieht der Waldgarten heute aus* ist ein **Textvorschlag**,
-  nicht vom Verein abgenommen.
-- Das Zitat auf der Startseite ist der Quelle zugeschrieben, nicht namentlich —
-  der Text auf der alten Projektseite ist nirgends gezeichnet.
-- Auf der Vorstandsseite steht über eine Person nur, was der Verein oder die
-  Presse über sie in ihrer Rolle veröffentlicht hat, oder was sie selbst
-  beigesteuert hat. Fehlende Fotos stehen als Lücke da.
-- `noindex` und `robots.txt` sind gesetzt. Die Seite soll geteilt, nicht
-  gefunden werden. **Das Repo ist öffentlich** — auf einem freien GitHub-Konto
-  geht Pages nicht anders.
+- **Das Repo ist öffentlich, und GitHub Pages liefert das ganze Repo aus** —
+  auch `docs/`, `src/` und diese Datei sind unter gemeinsamfuerwapa.de abrufbar.
+  Nichts einchecken, was nicht öffentlich sein darf. Arbeitsnotizen fehlen nur
+  in `index.html`, nicht in `src/website.html`.
+- Die Seite ist für Suchmaschinen offen (kein `noindex`, `robots.txt` erlaubt alles).
 
 Offene Punkte für den Vorstand: `docs/Offene Entscheidungen.md` — eine Zeile je
 Entscheidung, dort und sonst nirgends.
