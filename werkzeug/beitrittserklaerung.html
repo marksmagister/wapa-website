@@ -104,31 +104,31 @@ h1{font-family:var(--d);font-size:7.4mm;color:var(--ink);font-weight:500;margin:
   <div class="abschnitt">
     <div class="balken">1 · Angaben zur Person</div>
     <div class="reihe">
-      <div class="feld"><div class="lab">Nachname</div><div class="box"></div></div>
-      <div class="feld"><div class="lab">Vorname</div><div class="box"></div></div>
+      <div class="feld"><div class="lab">Nachname</div><div class="box" data-feld="nachname"></div></div>
+      <div class="feld"><div class="lab">Vorname</div><div class="box" data-feld="vorname"></div></div>
     </div>
     <div class="reihe">
-      <div class="feld"><div class="lab">Straße und Hausnummer</div><div class="box"></div></div>
-      <div class="feld eng"><div class="lab">PLZ</div><div class="box"></div></div>
-      <div class="feld halb"><div class="lab">Ort</div><div class="box"></div></div>
+      <div class="feld"><div class="lab">Straße und Hausnummer</div><div class="box" data-feld="strasse"></div></div>
+      <div class="feld eng"><div class="lab">PLZ</div><div class="box" data-feld="plz"></div></div>
+      <div class="feld halb"><div class="lab">Ort</div><div class="box" data-feld="ort"></div></div>
     </div>
     <div class="reihe" style="margin-bottom:0">
-      <div class="feld eng"><div class="lab">Geburtsdatum</div><div class="box"></div></div>
-      <div class="feld"><div class="lab">E-Mail</div><div class="box"></div></div>
-      <div class="feld halb"><div class="lab">Telefon <span style="font-style:italic">(freiwillig)</span></div><div class="box"></div></div>
+      <div class="feld eng"><div class="lab">Geburtsdatum</div><div class="box" data-feld="geburtsdatum"></div></div>
+      <div class="feld"><div class="lab">E-Mail</div><div class="box" data-feld="email"></div></div>
+      <div class="feld halb"><div class="lab">Telefon <span style="font-style:italic">(freiwillig)</span></div><div class="box" data-feld="telefon"></div></div>
     </div>
   </div>
 
   <div class="abschnitt">
     <div class="balken">2 · Mitgliedsbeitrag</div>
-    <p class="satz" style="margin:0 0 2.2mm">Über die Höhe des Mitgliedsbeitrags entscheidet
-    nach <b>§ 8 der Satzung</b> die Mitgliederversammlung. Die Stufen unten sind ein Vorschlag —
-    jeder andere Betrag ist möglich, nach oben wie nach unten.</p>
+    <p class="satz" style="margin:0 0 2.2mm">Der Mindestbeitrag liegt bei <b>12 € im Jahr</b>.
+    Mit einem höheren Beitrag tragen Sie unsere Projekte ein gutes Stück mit —
+    kreuzen Sie eine Stufe an oder tragen Sie einen eigenen Betrag ein.</p>
     <div class="stufen">
-      <div class="stufe"><span class="kasten"></span><div><div class="betrag">25 €</div><div class="wie">im Jahr · ermäßigt</div></div></div>
-      <div class="stufe"><span class="kasten"></span><div><div class="betrag">50 €</div><div class="wie">im Jahr · regulär</div></div></div>
-      <div class="stufe"><span class="kasten"></span><div><div class="betrag">100 €</div><div class="wie">im Jahr · fördernd</div></div></div>
-      <div class="stufe frei"><span class="kasten"></span><div style="flex:1"><div style="display:flex;align-items:flex-end"><span class="linie"></span><span class="betrag">€</span></div><div class="wie">im Jahr · eigener Betrag</div></div></div>
+      <div class="stufe"><span class="kasten" data-wahl="25"></span><div><div class="betrag">25 €</div><div class="wie">im Jahr</div></div></div>
+      <div class="stufe"><span class="kasten" data-wahl="50"></span><div><div class="betrag">50 €</div><div class="wie">im Jahr</div></div></div>
+      <div class="stufe"><span class="kasten" data-wahl="100"></span><div><div class="betrag">100 €</div><div class="wie">im Jahr · fördernd</div></div></div>
+      <div class="stufe frei"><span class="kasten" data-wahl="eigener"></span><div style="flex:1"><div style="display:flex;align-items:flex-end"><span class="linie" data-feld="eigener_betrag"></span><span class="betrag">€</span></div><div class="wie">im Jahr · eigener Betrag, ab 12 €</div></div></div>
     </div>
   </div>
 
@@ -141,12 +141,12 @@ h1{font-family:var(--d);font-size:7.4mm;color:var(--ink);font-weight:500;margin:
         <div class="box vorbelegt leise">wird separat mitgeteilt</div></div>
     </div>
     <div class="reihe">
-      <div class="feld"><div class="lab">Kontoinhaberin oder Kontoinhaber, falls abweichend</div><div class="box"></div></div>
+      <div class="feld"><div class="lab">Kontoinhaberin oder Kontoinhaber, falls abweichend</div><div class="box" data-feld="kontoinhaber"></div></div>
     </div>
     <div class="reihe" style="margin-bottom:0">
-      <div class="feld"><div class="lab">IBAN</div><div class="box"></div></div>
-      <div class="feld eng"><div class="lab">BIC</div><div class="box"></div></div>
-      <div class="feld halb"><div class="lab">Kreditinstitut</div><div class="box"></div></div>
+      <div class="feld"><div class="lab">IBAN</div><div class="box" data-feld="iban"></div></div>
+      <div class="feld eng"><div class="lab">BIC</div><div class="box" data-feld="bic"></div></div>
+      <div class="feld halb"><div class="lab">Kreditinstitut</div><div class="box" data-feld="kreditinstitut"></div></div>
     </div>
     <div class="mandat">
       Ich ermächtige Mudawane Wapa Yila Sigmaringen, den von mir oben angegebenen Beitrag
@@ -160,8 +160,8 @@ h1{font-family:var(--d);font-size:7.4mm;color:var(--ink);font-weight:500;margin:
   </div>
 
   <div class="unterschrift">
-    <div class="us" style="flex:0 0 44mm"><div class="strich"></div><div class="lab">Ort</div></div>
-    <div class="us" style="flex:0 0 34mm"><div class="strich"></div><div class="lab">Datum</div></div>
+    <div class="us" style="flex:0 0 44mm"><div class="strich" data-feld="unterschrift_ort"></div><div class="lab">Ort</div></div>
+    <div class="us" style="flex:0 0 34mm"><div class="strich" data-feld="unterschrift_datum"></div><div class="lab">Datum</div></div>
     <div class="us"><div class="strich"></div><div class="lab">Unterschrift — bei Minderjährigen die der gesetzlichen Vertretung</div></div>
   </div>
 

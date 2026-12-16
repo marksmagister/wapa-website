@@ -30,8 +30,6 @@ Was jetzt am meisten zählt, weil es öffentlich sichtbar ist:
 
 | # | | Warum |
 |---|---|---|
-| **B18** | Beitrittserklärung und Mitgliedsbeitrag angleichen | Seite sagt 12 € im Jahr, das PDF schlägt 25/50/100 € vor. |
-| **B16** | Preis Unterrichtsraum | Zwei Beträge für dieselbe Sache auf der Seite. |
 | **B19** | Vereinsregisternummer im Impressum | Gehört bei einem e. V. ins Impressum, fehlt noch. |
 | **B12** | Register 2024/2025 bestätigen | Sieben Einträge stehen mit der Marke „neu“ öffentlich. |
 | **B13** | Agrarschule-Zahlen freigeben | „15.000 von 20.000 €“ steht so auf der Seite. |
@@ -67,8 +65,8 @@ Was jetzt am meisten zählt, weil es öffentlich sichtbar ist:
 | B12 | **Projektregister auf 2024/2025 nachziehen** | ⬜ | Das Register im Entwurf endet 2023. Die Präsentation *Projektbedarf* (08/2026) nennt Vorhaben, die auf der Website vollständig fehlen: Pumpe in **Tukon** (2018), **Kinder-Academy** (2019), Lagerraum und Schweinezucht (2023), **700 Bäume** (2024), Wasseranlagen für die muslimische Gemeinde und ein zweites Wassersystem (2025). Datierungen weichen teils von der Website ab (Pumpe Wapa: 2017 laut Präsentation, 2016 laut Website). **Der Vorstand muss die Liste einmal bestätigen**, bevor sie online geht — danach ist das Register auf Stand. |
 | B13 | **Agrarschule als laufendes Vorhaben aufnehmen?** | ⬜ | Seit drei Jahren im Aufbau, Bedarf **20.000 €, davon 15.000 € vorhanden** — die erste bezifferte Finanzierungslücke, die der Verein selbst nennt. Für eine Spendenseite das stärkste vorhandene Argument, deutlich konkreter als alles bisher Verlinkte. Zu klären: Sind die Zahlen aktuell und dürfen sie öffentlich stehen? |
 | B14 | **Mitgliedsbeitrag: Höhe** | ✅ | Siehe *Erledigt*. Offen ist nur noch das PDF, siehe B18. |
-| B16 | **Unterrichtsraum: 3.050 € oder 3.600 €?** | ⬜ | Die Spendenliste nennt jetzt 3.600 € (Bertrand, 13.09.2026), der Projekttext weiter 3.050 € aus der ersten Bauphase 2018 (10.600 € für drei Räume plus Sanitär). Vermutlich alt gegen aktuell — solange das nicht gesagt ist, stehen zwei Preise für dieselbe Sache auf der Seite. |
-| B18 | **Beitrittserklärung an den Beitrag angleichen** | ⬜ | Seite (Spenden und Mitmachen) nennt 12 € im Jahr als Mindestbeitrag. Die Beitrittserklärung von 09/2026 (`werkzeug/beitrittserklaerung.html` → `assets/dokumente/Wapa-Beitrittserklaerung-2026.pdf`) bietet 25/50/100 € zum Ankreuzen. Außerdem: Die Seite sagt „am Rechner ausfüllen“, das PDF hat aber keine Formularfelder. Und ob die Bank ein per Foto/Scan zurückgeschicktes SEPA-Mandat akzeptiert, ist nicht geklärt. |
+| B16 | **Unterrichtsraum: 3.050 € oder 3.600 €?** | ✅ | Siehe *Erledigt*. |
+| B18 | **Beitrittserklärung an den Beitrag angleichen** | ✅ | Siehe *Erledigt*. |
 | B19 | **Vereinsregisternummer ins Impressum** | ⬜ | Registergericht und VR-Nummer fehlen im Impressum (Arbeitsnotiz dort seit 10.12.2026). Beim Vorstand erfragen. |
 | B17 | **Serverraum ganz aus dem Register?** | ⬜ | „Kann aus dem Plan raus“ (Bertrand, 13.09.2026) ist als *nicht mehr um Geld bitten* umgesetzt: aus der Spendenliste entfernt, Registereintrag und Projektseite geblieben. Falls das Projekt ganz verschwinden soll, fehlt noch ein Wort. |
 
@@ -82,6 +80,16 @@ Was jetzt am meisten zählt, weil es öffentlich sichtbar ist:
 ---
 
 ## Erledigt
+
+**B16 · Unterrichtsraum** — entschieden 16.12.2026 (Noah): überall **3.600 €**.
+Die 3.050 € aus der ersten Bauphase 2018 stehen nicht mehr auf der Seite; die
+Gesamtsumme 10.600 € für drei Räume plus Sanitär bleibt als Geschichte stehen.
+
+**B18 · Beitrittserklärung** — erledigt 16.12.2026 (Noah). Das PDF nennt jetzt den
+Mindestbeitrag von 12 € im Jahr und bietet 25/50/100 € oder einen eigenen Betrag
+an — bewusst höher verankert. Es ist am Rechner ausfüllbar (Unterschrift von Hand).
+Das unterschriebene Mandat per Foto oder Scan zurückzuschicken bleibt so; der
+Verein macht das seit Jahren.
 
 **C2 · Domain und DNS** — erledigt 10.12.2026. gemeinsamfuerwapa.de (Strato)
 zeigt auf GitHub Pages; die Seite ist dort live. Die `CNAME`-Datei im Repo

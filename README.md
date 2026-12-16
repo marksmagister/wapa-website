@@ -46,7 +46,7 @@ Braucht Pillow: `python3 -m pip install Pillow`
 | | |
 |---|---|
 | `werkzeug/karte.py` | Übersichtskarten als statisches SVG → `werkzeug/karte.svg.txt`. Geodaten vorher mit `werkzeug/holen.sh` holen (bewusst nicht eingecheckt). **Noch nicht in der Seite eingebaut.** |
-| `werkzeug/beitrittserklaerung.html` | Quelle der Beitrittserklärung. Rendern mit `node werkzeug/pdf.mjs` → `assets/dokumente/` |
+| `werkzeug/beitrittserklaerung.html` | Quelle der Beitrittserklärung. Rendern mit `node werkzeug/pdf.mjs` → `assets/dokumente/`; die ausfüllbaren Felder setzt danach `werkzeug/pdf_felder.py` (braucht PyMuPDF). Felder sind im HTML mit `data-feld`/`data-wahl` markiert. |
 | `werkzeug/visitenkarte.html` | Visitenkarte. Rendern mit `node werkzeug/karte-pdf.mjs` → `druck/` |
 | `src/weiterleitungen.csv` | Weiterleitungen der alten WordPress-Adressen. Formate erzeugen mit `python3 src/weiterleitungen_formate.py` |
 
@@ -81,10 +81,14 @@ Das Repo bleibt erzeugbar, ohne dass jede Zwischenfassung eines Fotos mitwächst
 
 ## Was man wissen muss
 
-- **Das Repo ist öffentlich, und GitHub Pages liefert das ganze Repo aus** —
-  auch `docs/`, `src/` und diese Datei sind unter gemeinsamfuerwapa.de abrufbar.
-  Nichts einchecken, was nicht öffentlich sein darf. Arbeitsnotizen fehlen nur
-  in `index.html`, nicht in `src/website.html`.
+- **Veröffentlicht wird nur die gebaute Seite.** `.github/workflows/pages.yml`
+  kopiert bei jedem Push auf `main` `index.html`, `404.html`, `sitemap.xml`,
+  `robots.txt`, `favicon.svg`, `fonts.css`, `CNAME` sowie `assets/`,
+  `aktuelles/` und `projekt/` nach GitHub Pages. `docs/`, `src/`, `werkzeug/`
+  usw. sind unter gemeinsamfuerwapa.de nicht abrufbar. Kommt eine neue Datei im
+  Wurzelverzeichnis dazu, die die Seite braucht, gehört sie in diese Liste.
+- **Das Repo selbst ist öffentlich** (GitHub Pages aus einem privaten Repo
+  braucht ein bezahltes Konto). Auf github.com ist also weiter alles lesbar.
 - Die Seite ist für Suchmaschinen offen (kein `noindex`, `robots.txt` erlaubt alles).
 
 Offene Punkte für den Vorstand: `docs/Offene Entscheidungen.md` — eine Zeile je
