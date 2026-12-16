@@ -1,8 +1,8 @@
-# Gemeinsam für Wapa — Website-Entwurf
+# Gemeinsam für Wapa — Website
 
 Website von **Gemeinsam für Wapa e. V.**, gehostet über GitHub Pages.
 
-**Live:** <https://gemeinsamfuerwapa.de> (Domain bei Strato, DNS zeigt auf GitHub Pages; `CNAME`-Datei nicht löschen)
+**Live:** <https://gemeinsamfuerwapa.de> seit 10.12.2026 (Domain bei Strato, DNS zeigt auf GitHub Pages; `CNAME`-Datei nicht löschen — auch nicht über die Pages-Einstellungen auf GitHub)
 
 ---
 
@@ -27,6 +27,8 @@ python3 build.py
 
 Das schreibt `index.html` neu, dazu die Teilen-Seiten unter `aktuelles/` und `projekt/` (Link-Vorschau für WhatsApp & Co.), `404.html` mit den Weiterleitungen der alten WordPress-Adressen und `sitemap.xml`. In `index.html`: Google Fonts raus, lokale Schriften rein,
 Bildpfade auf `assets/`, `og:image` und `canonical` absolut auf `BASIS`.
+Arbeitsnotizen (`rn('…')`, `nurnotiz`, die Prüfliste) werden dabei aus `index.html`
+entfernt; sie stehen nur in `src/website.html`.
 
 Wenn sich **Bilder** geändert haben, zusätzlich `--assets`. Dann werden die
 Webfassungen aus `src/originals/` erzeugt (längste Kante 1500 px, JPEG 78) und
@@ -44,7 +46,7 @@ Braucht Pillow: `python3 -m pip install Pillow`
 | | |
 |---|---|
 | `werkzeug/karte.py` | Übersichtskarten als statisches SVG → `werkzeug/karte.svg.txt`. Geodaten vorher mit `werkzeug/holen.sh` holen (bewusst nicht eingecheckt). **Noch nicht in der Seite eingebaut.** |
-| `werkzeug/beitrittserklaerung.html` | Quelle der Beitrittserklärung. Rendern mit `node werkzeug/pdf.mjs` → `assets/dokumente/` |
+| `werkzeug/beitrittserklaerung.html` | Quelle der Beitrittserklärung. Rendern mit `node werkzeug/pdf.mjs` → `assets/dokumente/`; die ausfüllbaren Felder setzt danach `werkzeug/pdf_felder.py` (braucht PyMuPDF). Felder sind im HTML mit `data-feld`/`data-wahl` markiert. |
 | `werkzeug/visitenkarte.html` | Visitenkarte. Rendern mit `node werkzeug/karte-pdf.mjs` → `druck/` |
 | `src/weiterleitungen.csv` | Weiterleitungen der alten WordPress-Adressen. Formate erzeugen mit `python3 src/weiterleitungen_formate.py` |
 
@@ -70,25 +72,24 @@ Das Repo bleibt erzeugbar, ohne dass jede Zwischenfassung eines Fotos mitwächst
 
 ## Stand der Inhalte
 
-- **23 Projekte** im Register, **20 Beiträge** — alle 19 Beiträge der alten
-  Website vollständig übertragen, plus ein neuer Entwurfsbeitrag von 2026.
-- **7 Projekte** stammen aus Unterlagen, die nicht auf der alten Website standen.
-  Sie sind mit **neu** markiert; **`#/neu`** listet sie zum Abhaken auf, samt
-  der bekannten Unstimmigkeiten. Die Liste erzeugt sich aus den Daten — fällt
-  das Feld `neu` weg, verschwindet der Eintrag dort von selbst.
+- **24 Projekte** im Register, **22 Beiträge** — darunter alle 19 Beiträge der
+  alten Website, *So sieht der Waldgarten heute aus* (08/2026) und der Bericht
+  von der Reise im November 2026.
+- **7 Projekte** stammen aus Unterlagen, die nicht auf der alten Website standen,
+  und tragen im Register sichtbar die Marke **neu**, bis der Vorstand sie bestätigt.
+- Besucherzahlen: GoatCounter, ohne Cookies (Datenschutzerklärung Nr. 3).
 
-## Bevor irgendetwas davon offiziell wird
+## Was man wissen muss
 
-- Der Beitrag *So sieht der Waldgarten heute aus* ist ein **Textvorschlag**,
-  nicht vom Verein abgenommen.
-- Das Zitat auf der Startseite ist der Quelle zugeschrieben, nicht namentlich —
-  der Text auf der alten Projektseite ist nirgends gezeichnet.
-- Auf der Vorstandsseite steht über eine Person nur, was der Verein oder die
-  Presse über sie in ihrer Rolle veröffentlicht hat, oder was sie selbst
-  beigesteuert hat. Fehlende Fotos stehen als Lücke da.
-- `noindex` und `robots.txt` sind gesetzt. Die Seite soll geteilt, nicht
-  gefunden werden. **Das Repo ist öffentlich** — auf einem freien GitHub-Konto
-  geht Pages nicht anders.
+- **Veröffentlicht wird nur die gebaute Seite.** `.github/workflows/pages.yml`
+  kopiert bei jedem Push auf `main` `index.html`, `404.html`, `sitemap.xml`,
+  `robots.txt`, `favicon.svg`, `fonts.css`, `CNAME` sowie `assets/`,
+  `aktuelles/` und `projekt/` nach GitHub Pages. `docs/`, `src/`, `werkzeug/`
+  usw. sind unter gemeinsamfuerwapa.de nicht abrufbar. Kommt eine neue Datei im
+  Wurzelverzeichnis dazu, die die Seite braucht, gehört sie in diese Liste.
+- **Das Repo selbst ist öffentlich** (GitHub Pages aus einem privaten Repo
+  braucht ein bezahltes Konto). Auf github.com ist also weiter alles lesbar.
+- Die Seite ist für Suchmaschinen offen (kein `noindex`, `robots.txt` erlaubt alles).
 
 Offene Punkte für den Vorstand: `docs/Offene Entscheidungen.md` — eine Zeile je
 Entscheidung, dort und sonst nirgends.

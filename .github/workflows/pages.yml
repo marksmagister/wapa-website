@@ -1,0 +1,45 @@
+# Veröffentlicht nur die gebaute Website auf GitHub Pages — nicht docs/, src/,
+# werkzeug/ und die übrigen Arbeitsdateien. Gebaut wird weiter lokal mit
+# build.py; dieser Ablauf kopiert nur, was die Seite braucht.
+#
+# Einmalig nötig: Settings → Pages → Build and deployment → Source: „GitHub Actions“.
+name: Website veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  veroeffentlichen:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Nur die Website zusammenstellen
+        run: |
+          mkdir _site
+          cp index.html 404.html sitemap.xml robots.txt favicon.svg fonts.css CNAME .nojekyll _site/
+          cp -r assets aktuelles projekt _site/
+          # Arbeitsnotizen dürfen nicht ausgeliefert werden (build.py entfernt sie)
+          if grep -q "rn('" _site/index.html; then echo "Arbeitsnotizen in index.html"; exit 1; fi
+          du -sh _site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
