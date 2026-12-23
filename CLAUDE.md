@@ -1,4 +1,4 @@
-# Website Gemeinsam für Wapa e. V. — Hinweise für Claude
+# Website Gemeinsam für Wapa — Hinweise für Claude
 
 Live: https://gemeinsamfuerwapa.de (GitHub Pages, Domain bei Strato). Noah pflegt die Seite.
 

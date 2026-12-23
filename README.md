@@ -1,6 +1,6 @@
 # Gemeinsam für Wapa — Website
 
-Website von **Gemeinsam für Wapa e. V.**, gehostet über GitHub Pages.
+Website von **Gemeinsam für Wapa**, gehostet über GitHub Pages.
 
 **Live:** <https://gemeinsamfuerwapa.de> seit 10.12.2026 (Domain bei Strato, DNS zeigt auf GitHub Pages; `CNAME`-Datei nicht löschen — auch nicht über die Pages-Einstellungen auf GitHub)
 

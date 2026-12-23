@@ -32,7 +32,7 @@ Was jetzt am meisten zählt, weil es öffentlich sichtbar ist:
 |---|---|---|
 | **B20** | **Fotos zur Corona-Hilfe** | ⬜ | Noah sieht sie sich später an. |
 | **B21** | **Betterplace** | ⬜ | Vorerst entfernt. Später ein neues Projekt für die Agrarschule anlegen und verlinken. |
-| **B19** | Vereinsregisternummer im Impressum | Gehört bei einem e. V. ins Impressum, fehlt noch. |
+| **B22** | **Einzugstermin der Beiträge** | ⬜ | Im Beitrittsformular steht vorerst „im März“. Monat bestätigen und möglichst einen Tag nennen. |
 | **B12** | Register 2024/2025 bestätigen | Datierung der ersten Pumpe prüfen. |
 | **B13** | Agrarschule-Zahlen freigeben | Aktuelle Beträge fehlen. |
 
@@ -71,7 +71,8 @@ Was jetzt am meisten zählt, weil es öffentlich sichtbar ist:
 | **B18** | **Beitrittserklärung** | ✅ | 23.12.2026: PDF auf Monatsbeträge mit Jahressummen umgestellt. |
 | B20 | **Fotos zur Corona-Hilfe** | ⬜ | Noah sieht sie sich später an. |
 | B21 | **Betterplace** | ⬜ | Vorerst entfernt. Später ein neues Projekt für die Agrarschule anlegen und verlinken. |
-| B19 | **Vereinsregisternummer ins Impressum** | ⬜ | Registergericht und VR-Nummer fehlen im Impressum (Arbeitsnotiz dort seit 10.12.2026). Beim Vorstand erfragen. |
+| B19 | **„e. V.“ und Registernummer** | ✅ | 23.12.2026 (Noah): Kein Eintrag bei handelsregister.de, Satzung 2021 sieht keinen vor. „e. V.“ von der Seite genommen. |
+| B22 | **Einzugstermin der Beiträge** | ⬜ | Vorerst „im März“ (Noah, 23.12.2026). Monat bestätigen, möglichst mit Tag; steht so als Vorabankündigung im Beitrittsformular. |
 | B17 | **Serverraum** | ✅ | Gebaut und heute Verkaufsraum der Frauenschule. |
 
 ## C · Betrieb
@@ -114,7 +115,7 @@ gehört dazu und darf nicht gelöscht werden.
 
 **Impressum: Kassenprüferin** — erledigt 10.12.2026. Das Impressum wurde für den
 Start neu gefasst; Anne Schmitz steht dort nicht mehr. Offen bleibt die
-Registernummer (B19).
+Registernummer (B19, erledigt 23.12.2026).
 
 **B6 · Herkunftsgeschichte und Urheberschaft des Zitats** — erteilt 21.08.2026.
 Bertrand Bazie hat bestätigt, dass der Text auf der Projektseite *Wasser für Wapa*
