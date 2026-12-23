@@ -2162,17 +2162,18 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
   const STUFEN=['fern','bf','prov','orte'];
   let strecke=null, p=0, pRoh=0, frei=ruhig, flug=null, wo=ruhig?'orte':null, sichtbar=false, raf=0, zuletzt=0;
   function streckeBauen(){
-    const legs=[0,1,2].map(i=>bahn(stopp[STUFEN[i]],stopp[STUFEN[i+1]])), S=legs.reduce((x,l)=>x+l.S,0);
-    let x=0; const marken=[0,...legs.map(l=>x+=l.S/S)]; marken[3]=1; strecke={legs,marken};
+    const legs=[0,1,2].map(i=>bahn(stopp[STUFEN[i]],stopp[STUFEN[i+1]])), teil=legs.map((l,i)=>l.S*[1.7,1,1][i]), S=teil[0]+teil[1]+teil[2];
+    // Der Weg von Westafrika nach Burkina Faso bekommt mehr Raum: dort orientiert man sich erst
+    let x=0; const marken=[0,...teil.map(l=>x+=l/S)]; marken[3]=1; strecke={legs,marken};
   }
   function aufStrecke(q){
     const m=strecke.marken; let i=0; while(i<2 && q>m[i+1]) i++;
     const t=klemme((q-m[i])/(m[i+1]-m[i]),0,1);
     return strecke.legs[i].bei(.45*t+.55*t*t*(3-2*t));   // an jeder Stufe etwas langsamer
   }
-  // Fortschritt 0–1: beginnt, wenn die Karte halb zu sehen ist, und ist fertig, sobald sie ganz im Blick liegt
+  // Fortschritt 0–1: beginnt, wenn gut die Hälfte der Karte zu sehen ist, und ist fertig, wenn sie oben unter der Kopfzeile anliegt
   function messen(){
-    const vh=innerHeight, oben=buehne.getBoundingClientRect().top, start=vh-H*.5, ende=Math.min(Math.max(90,(vh-H)*.5),start-150);
+    const vh=innerHeight, oben=buehne.getBoundingClientRect().top, start=vh-H*.6, ende=Math.min(80,start-150);
     return klemme((start-oben)/(start-ende),0,1);
   }
   function gescrollt(){ if(W && !frei){ pRoh=messen(); los(); } }
@@ -2204,7 +2205,8 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     const e=flug ? flug.t*flug.t*(3-2*flug.t) : 1;
     if(frei){ if(flug) kam=e<1 ? flug.b.bei(e) : {...stopp[wo]}; }
     else {
-      p+=(pRoh-p)*(1-Math.exp(-dt*11)); if(Math.abs(pRoh-p)<.0004) p=pRoh;   // glättet das Mausrad
+      const weg=(pRoh-p)*(1-Math.exp(-dt*11)), hoechst=dt*.45;   // glättet das Mausrad; auch bei schnellem Scrollen nie gehetzt
+      p+=klemme(weg,-hoechst*2,hoechst); if(Math.abs(pRoh-p)<.0004) p=pRoh;
       kam=aufStrecke(p);
       knoepfe();
     }
