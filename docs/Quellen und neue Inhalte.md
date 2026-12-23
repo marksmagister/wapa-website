@@ -60,8 +60,8 @@ Bezahlschranke.
 
 | Datum | Quelle | Titel | Lage |
 |---|---|---|---|
-| 26.12.2020 | Schwäbische Zeitung | **Eine Mauer für mehr Schutz** | Original 410; keine neue Adresse gefunden. Archiv: <http://web.archive.org/web/20220625040048/https://www.schwaebische.de/landkreis/landkreis-sigmaringen/sigmaringen_artikel,-eine-mauer-fuer-mehr-schutz-_arid,11302226.html> |
-| vor 2019 | Le Stratège (Burkina Faso, frz.) | **Kienewoyi Bertrand Bazie : « de l’eau potable pour les populations locales, j’en fais le combat de ma vie »** | Domain `lestratege.info` existiert nicht mehr (NXDOMAIN). Archiv: <http://web.archive.org/web/20190907094640/http://lestratege.info:80/kienewoyi-bertrand-bazie-de-leau-potable-pour-les-populations-locales-jen-fais-le-combat-de-ma-vie/> |
+| 26.12.2020 | Schwäbische Zeitung | **Eine Mauer für mehr Schutz** | Original 410; keine neue Adresse gefunden. Archiv: <https://web.archive.org/web/20201224113859/https://www.schwaebische.de/landkreis/landkreis-sigmaringen/sigmaringen_artikel,-eine-mauer-fuer-mehr-schutz-_arid,11302226.html> |
+| vor 2019 | Le Stratège (Burkina Faso, frz.) | **Kienewoyi Bertrand Bazie : « de l’eau potable pour les populations locales, j’en fais le combat de ma vie »** | Domain `lestratege.info` existiert nicht mehr (NXDOMAIN). Archiv: <https://web.archive.org/web/20190907094640/http://lestratege.info:80/kienewoyi-bertrand-bazie-de-leau-potable-pour-les-populations-locales-jen-fais-le-combat-de-ma-vie/> |
 
 ### Kaputt, nicht verwenden
 - `…/themen/helfenbringtfreude/das-wurde-aus-den-spenden-der-sz-leser-3075055` —
