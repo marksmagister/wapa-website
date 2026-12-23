@@ -149,13 +149,11 @@ ORTE = [
     # abgelesene GPS-Werte, UTM 30N), von Noah am 23.12.2026 geschickt.
     {"name": "Agrarschule", "lat": 12.342645, "lon": -2.472828, "fest": True,
      "was": "Gelände rund 3 ha", "anker": "start", "dx": 28, "dy": -9},
-    # Von Noah am 23.12.2026 nur als ungefähre Lage geschickt, daher fest=False.
-    {"name": "Muslimische Gemeinde", "lat": 12.329537, "lon": -2.452870, "fest": False,
-     "was": "Gemeinschaftsprojekt", "anker": "start", "dx": 22, "dy": 8},
     {"name": "Tukon", "lat": 12.382, "lon": -2.542, "fest": False,
      "was": "Wasserpumpe", "anker": "end", "dx": -14, "dy": -4},
-    {"name": "Banakio", "lat": 12.205, "lon": -2.501, "fest": False,
-     "was": "Solar-Wasseranlage", "anker": "start", "dx": 14, "dy": 4},
+    # Banakio: ungefähre Lage von Noah (23.12.2026), daher weiter fest=False.
+    {"name": "Banakio", "lat": 12.329537, "lon": -2.452870, "fest": False,
+     "was": "Solar-Wasseranlage", "anker": "start", "dx": 22, "dy": 8},
     {"name": "Ekulpung", "lat": 12.352, "lon": -2.629, "fest": False,
      "was": "Wasserstelle", "anker": "end", "dx": -14, "dy": 4},
 ]
