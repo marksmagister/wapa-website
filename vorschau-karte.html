@@ -114,8 +114,8 @@ pre code{background:none;color:inherit;padding:0}
 <div class="kopf"><div class="wrap" style="max-width:44rem;margin-inline:auto">
   <span class="kt gruen">Vorschau — nichts davon ist eingebaut</span>
   <h1 style="font-size:clamp(2rem,3.8vw,2.9rem);font-family:var(--d)">Übersichtskarte</h1>
-  <p class="lede">Drei Karten, zusammen 18&nbsp;KB. Statisches SVG, kein JavaScript,
-  keine Kachel von einem fremden Server — dieselbe Haltung wie bei den Schriften.</p>
+  <p class="lede">Drei Karten als statisches SVG, zusammen 18&nbsp;KB, und als vierter Schritt
+  ein Satellitenbild. Kein JavaScript, keine Kachel von einem fremden Server — dieselbe Haltung wie bei den Schriften.</p>
 </div></div>
 
 <section style="padding-top:2.6rem"><div class="wrap">
@@ -160,6 +160,12 @@ pre code{background:none;color:inherit;padding:0}
         Position geschätzt</span>
     </div>
   </div>
+
+  <figure class="mitte" style="margin:2.6rem auto">
+    <img src="werkzeug/frauenschule-satellit.jpg" width="1600" height="1066" style="display:block;width:100%;height:auto"
+      alt="Satellitenbild: die Frauenschule in Réo, mit einer Stecknadel markiert, umgeben von Gebäuden, Bäumen und roter Erde">
+    <figcaption class="k-quelle">Die Frauenschule in Réo. Bild © 2026 Google, Airbus · Kartendaten © 2026 Google</figcaption>
+  </figure>
 
   <div class="orte"><div class="oz"><div class="o-n">Réo</div><div class="o-w">Frauenschule · Ausbildungszentrum · Agrarschule · Kinder-Academy · Sommerschule</div><div class="o-k">belegt</div></div><div class="oz"><div class="o-n">Wapa</div><div class="o-w">Erster Brunnen · Tiefbrunnen mit Wasserturm · Waldgarten</div><div class="o-k">belegt</div></div><div class="oz"><div class="o-n">Tukon<span class="neu">Position offen</span></div><div class="o-w">Wasserpumpe</div><div class="o-k">geschätzt</div></div><div class="oz"><div class="o-n">Banakio<span class="neu">Position offen</span></div><div class="o-w">Solar-Wasseranlage</div><div class="o-k">geschätzt</div></div><div class="oz"><div class="o-n">Ekulpung<span class="neu">Position offen</span></div><div class="o-w">Wasserstelle</div><div class="o-k">geschätzt</div></div></div>
   <p class="k-quelle" style="max-width:44rem;margin-inline:auto">
@@ -211,10 +217,9 @@ python3 build.py "…/Website-Entwurf-final.html"</code></pre>
     CC&nbsp;BY&nbsp;4.0 — die Namensnennung muss stehen bleiben. Die Ländergrenzen
     von Natural Earth sind gemeinfrei und völlig unproblematisch. Wenn die
     Nennung stört, ließe sich die Provinz auch weglassen.</p>
-    <div class="rn"><b>Nicht enthalten:</b> Satellitenbild. Das hier ist die
-    kostenlose, rechtlich saubere Hälfte des Vorschlags — die Orientierung.
-    Ob zusätzlich ein gekauftes Bild vom Waldgarten dazukommt, ist eine
-    getrennte Entscheidung.</div>
+    <div class="rn"><b>Vor dem Einbau prüfen:</b> das Satellitenbild. Google erlaubt einzelne
+    Standbilder mit Quellenangabe für nicht-kommerzielle Zwecke, aber nicht zur
+    Werbung. Ob eine Seite mit Spendenaufruf darunter fällt, ist offen.</div>
   </div>
 
 </div></section>
