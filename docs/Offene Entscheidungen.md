@@ -30,9 +30,11 @@ Was jetzt am meisten zählt, weil es öffentlich sichtbar ist:
 
 | # | | Warum |
 |---|---|---|
+| **B20** | **Fotos zur Corona-Hilfe** | ⬜ | Noah sieht sie sich später an. |
+| **B21** | **Betterplace** | ⬜ | Vorerst entfernt. Später ein neues Projekt für die Agrarschule anlegen und verlinken. |
 | **B19** | Vereinsregisternummer im Impressum | Gehört bei einem e. V. ins Impressum, fehlt noch. |
-| **B12** | Register 2024/2025 bestätigen | Sieben Einträge stehen mit der Marke „neu“ öffentlich. |
-| **B13** | Agrarschule-Zahlen freigeben | „15.000 von 20.000 €“ steht so auf der Seite. |
+| **B12** | Register 2024/2025 bestätigen | Datierung der ersten Pumpe prüfen. |
+| **B13** | Agrarschule-Zahlen freigeben | Aktuelle Beträge fehlen. |
 
 ---
 
@@ -51,24 +53,26 @@ Was jetzt am meisten zählt, weil es öffentlich sichtbar ist:
 
 | # | Entscheidung | Stand | Worum es geht |
 |---|---|---|---|
-| B1 | **Welche Zahlen dürfen veröffentlicht werden?** | ⬜ | Betrifft „120 Frauen", „4 Wasseranlagen" und vor allem **„100 % der Spenden in Projekte"** — letzteres trägt rechtliches Gewicht und müsste belegbar sein. Der neue Entwurf verzichtet auf alle drei und nennt stattdessen nachrechenbare Einzelbeträge (2 € ein Baum, 150 € ein Monatslohn, 3.600 € ein Unterrichtsraum). Die beiden letzten hat Bertrand am 13.09.2026 berichtigt; die alte Website nannte 23 € und 3.050 €. **Wenn der Vorstand zustimmt, erledigt sich die Frage.** |
+| B1 | **Welche Zahlen dürfen veröffentlicht werden?** | ⬜ | Betrifft „120 Frauen", „4 Wasseranlagen" und vor allem **„100 % der Spenden in Projekte"** — letzteres trägt rechtliches Gewicht und müsste belegbar sein. Der neue Entwurf verzichtet auf alle drei und nennt stattdessen nachrechenbare Einzelbeträge (2 € ein Baum, 150 € ein Monatslohn). **Wenn der Vorstand zustimmt, erledigt sich die Frage.** |
 | B2 | **Gendern: Doppelpunkt, Paarform oder neutral?** | ⬜ | Heute uneinheitlich: der Beitrag von 2024 schreibt „Bewohner:innen", ältere Texte nutzen die Paarform, wieder andere nur die männliche Form. Einmal festlegen und beim Übertragen durchziehen. |
 | B3 | **Brunnentiefe: 81 m oder 83 m?** | ⬜ | Widerspruch in den eigenen Quellen — Beitrag *Brunnenbau2* schreibt 81 m, das Portfolio *Wasser für Wapa* schreibt 83 m. Im Entwurf steht 81 m. |
 | B4 | **Vier Säulenseiten auflösen?** | ⬜ | Grundversorgung, Bildung, Infrastruktur und Umweltschutz haben **wörtlich denselben** Einleitungstext und unterscheiden sich nur in der Projektliste. Der Entwurf ersetzt sie durch einen Filter über dem Projektregister. Braucht dann eine Weiterleitungskarte. |
 | B5 | **18 verwaiste `slide-page`-Einträge ersatzlos streichen?** | ⬜ | Demo-Reste des Avada-Themes (`charity-blog-post-1`, `charity-farming`, `charity-shelter` …), stehen in der Sitemap und sind indexierbar. Vorschlag: ohne Weiterleitung entfernen. |
 | B7 | **Beitrag „So sieht der Waldgarten heute aus" veröffentlichen?** | ⬜ | Die Fotos vom 12.08.2026 sind als erster neuer Beitrag seit Januar 2024 angelegt. **Den Text hat der Entwurf beigesteuert** — er gehört vom Verein geschrieben oder wenigstens abgenommen, bevor er online geht. Er wäre zugleich der Testlauf für den neuen Weg: eine Markdown-Datei plus ein Ordner Bilder. |
-| B8 | **Bildzuordnung prüfen** | ⬜ | Welches Foto welches Projekt zeigt, ist im Entwurf **geraten**, nicht belegt — die alte Website beschriftet ihre Bilder kaum. Aufgefallen ist es bei den geplanten Vorhaben: Neben *Solaröfen* stand der Solaranlagen-Prototyp aus Hohentengen, ein anderes Projekt; neben *Serverraum* das bestehende Schulgebäude. **Geplante und noch nicht gebaute Vorhaben haben jetzt gar kein Bild** — ein Foto neben etwas, das es nicht gibt, behauptet mehr als wahr ist. Beim Ziehen der Originale gehört jede Zuordnung einmal geprüft. |
+| B8 | **Bildzuordnung prüfen** | ⬜ | Zuordnung der alten Archivfotos zu den Projekten bestätigen. |
 | B9 | **Datenschutzerklärung neu fassen** | ◐ | **Stand 12.12.2026:** neu gefasst für statisches Hosting (10.12.) und um GoatCounter ergänzt (12.12.). Offen ist nur noch, ob jemand mit Sachkenntnis drübergeschaut hat. Bisheriger Text: Die bestehende beschreibt eine WordPress-Installation mit Cookies, Analysewerkzeugen und PayPal — auf einer statischen Seite trifft davon fast nichts mehr zu. Sie unverändert zu übernehmen wäre falsch. Im Entwurf steht deshalb eine Seite, die auflistet, was sich ändert; die Endfassung gehört von jemandem geprüft, der sich damit auskennt. **Nebenbefund:** Die alte Erklärung behauptet schon heute, die Google Fonts seien lokal installiert — auf der Live-Seite stimmt das nicht, auf der neuen jetzt schon. |
 
 | B11 | **Vorstandsseite: wer, mit Foto, mit Lebenslauf?** | ⬜ | Vorgemerkt für später, nicht für diesen Durchgang (Einordnung siehe Overview). Zu klären, bevor irgendetwas gebaut wird: **(a) Einwilligung** jeder abgebildeten Person zu Foto und Lebenslauf — das sind personenbezogene Daten auf einer öffentlichen Seite. **(b) Wer wird aufgenommen?** Satzung und „Über uns“ nennen drei Vorstandsmitglieder, das Impressum zusätzlich Anne Schmitz als Kassenprüferin — die Quellen sind sich heute uneins. **(c) Marlis Schmitt-Sickinger**, Mitgründerin, 2020 verstorben: eigener Eintrag, Erwähnung in der Vereinsgeschichte oder nur der bestehende Nachruf? Das ist eine Frage für den Vorstand, nicht für die Gestaltung. **(d) Porträtfotos** existieren bisher nicht und müssten gemacht werden. |
 
-| B12 | **Projektregister auf 2024/2025 nachziehen** | ⬜ | Das Register im Entwurf endet 2023. Die Präsentation *Projektbedarf* (08/2026) nennt Vorhaben, die auf der Website vollständig fehlen: Pumpe in **Tukon** (2018), **Kinder-Academy** (2019), Lagerraum und Schweinezucht (2023), **700 Bäume** (2024), Wasseranlagen für die muslimische Gemeinde und ein zweites Wassersystem (2025). Datierungen weichen teils von der Website ab (Pumpe Wapa: 2017 laut Präsentation, 2016 laut Website). **Der Vorstand muss die Liste einmal bestätigen**, bevor sie online geht — danach ist das Register auf Stand. |
-| B13 | **Agrarschule als laufendes Vorhaben aufnehmen?** | ⬜ | Seit drei Jahren im Aufbau, Bedarf **20.000 €, davon 15.000 € vorhanden** — die erste bezifferte Finanzierungslücke, die der Verein selbst nennt. Für eine Spendenseite das stärkste vorhandene Argument, deutlich konkreter als alles bisher Verlinkte. Zu klären: Sind die Zahlen aktuell und dürfen sie öffentlich stehen? |
-| B14 | **Mitgliedsbeitrag: Höhe** | ✅ | Siehe *Erledigt*. Offen ist nur noch das PDF, siehe B18. |
-| B16 | **Unterrichtsraum: 3.050 € oder 3.600 €?** | ✅ | Siehe *Erledigt*. |
-| B18 | **Beitrittserklärung an den Beitrag angleichen** | ✅ | Siehe *Erledigt*. |
+| B12 | **Projektregister** | ◐ | Stand und Zuordnung am 23.12.2026 aktualisiert. Datierung der ersten Pumpe in Wapa noch prüfen (2017 laut Präsentation, 2016 laut Website). |
+| B13 | **Agrarschule** | ◐ | Als größtes laufendes Vorhaben aufgenommen. Aktuelle Finanzierung noch zu bestätigen, keine Summe veröffentlicht. |
+| **B14** | **Mitgliedsbeitrag** | ✅ | 23.12.2026 (Noah): gleicher Beitrag, jetzt monatlich dargestellt. 2/5/10 € im Monat (24/60/120 € im Jahr) oder eigener Betrag, kein Mindestbetrag, Abbuchung einmal jährlich. Kein Beschluss der Mitgliederversammlung nötig. |
+| **B16** | **Unterrichtsraum** | ✅ | 23.12.2026 (Noah): 3.600 € stimmen weiterhin. |
+| **B18** | **Beitrittserklärung** | ✅ | 23.12.2026: PDF auf Monatsbeträge mit Jahressummen umgestellt. |
+| B20 | **Fotos zur Corona-Hilfe** | ⬜ | Noah sieht sie sich später an. |
+| B21 | **Betterplace** | ⬜ | Vorerst entfernt. Später ein neues Projekt für die Agrarschule anlegen und verlinken. |
 | B19 | **Vereinsregisternummer ins Impressum** | ⬜ | Registergericht und VR-Nummer fehlen im Impressum (Arbeitsnotiz dort seit 10.12.2026). Beim Vorstand erfragen. |
-| B17 | **Serverraum ganz aus dem Register?** | ⬜ | „Kann aus dem Plan raus“ (Bertrand, 13.09.2026) ist als *nicht mehr um Geld bitten* umgesetzt: aus der Spendenliste entfernt, Registereintrag und Projektseite geblieben. Falls das Projekt ganz verschwinden soll, fehlt noch ein Wort. |
+| B17 | **Serverraum** | ✅ | Gebaut und heute Verkaufsraum der Frauenschule. |
 
 ## C · Betrieb
 
@@ -81,15 +85,28 @@ Was jetzt am meisten zählt, weil es öffentlich sichtbar ist:
 
 ## Erledigt
 
+*Stand vor Noahs Antworten am 23.12.2026:*
+
+- B14 · **Mitgliedsbeitrag** · ⬜ · 23.12.2026, ersetzt die bisherige Regelung im Entwurf. 25/50/100 € oder eigener Jahresbeitrag, ohne Mindestbetrag. Klären, ob die Mitgliederversammlung nach § 8 noch förmlich darüber beschließen muss.
+- B16 · **Unterrichtsraum** · ⬜ · Prüfen, ob der veröffentlichte Preis von 3.600 € pro Unterrichtsraum wegen der Inflation angepasst werden muss. Bis dahin bleibt er sichtbar.
+- B18 · **Beitrittserklärung** · ◐ · Am 23.12.2026 angepasst, PDF neu erzeugt. Beschluss zum Beitrag offen (B14).
+
 **B16 · Unterrichtsraum** — entschieden 16.12.2026 (Noah): überall **3.600 €**.
 Die 3.050 € aus der ersten Bauphase 2018 stehen nicht mehr auf der Seite; die
 Gesamtsumme 10.600 € für drei Räume plus Sanitär bleibt als Geschichte stehen.
+*23.12.2026: Preis wegen Inflation erneut zu prüfen, siehe B16 oben.*
 
 **B18 · Beitrittserklärung** — erledigt 16.12.2026 (Noah). Das PDF nennt jetzt den
 Mindestbeitrag von 12 € im Jahr und bietet 25/50/100 € oder einen eigenen Betrag
 an — bewusst höher verankert. Es ist am Rechner ausfüllbar (Unterschrift von Hand).
 Das unterschriebene Mandat per Foto oder Scan zurückzuschicken bleibt so; der
 Verein macht das seit Jahren.
+*23.12.2026: PDF ohne Mindestbeitrag neu erzeugt.*
+
+**B14 · Mitgliedsbeitrag** — umgesetzt 10.12.2026 als Mindestbeitrag **12 € im
+Jahr** („beschlossene 12 EUR“, Commit zum Livebetrieb). Die Stufen 25/50/100 €
+stehen nicht mehr auf der Seite, wohl aber noch im PDF (B18).
+*Ersetzt durch das Feedback vom 23.12.2026, siehe B14 oben (Mitgliederversammlung offen).*
 
 **C2 · Domain und DNS** — erledigt 10.12.2026. gemeinsamfuerwapa.de (Strato)
 zeigt auf GitHub Pages; die Seite ist dort live. Die `CNAME`-Datei im Repo
@@ -98,10 +115,6 @@ gehört dazu und darf nicht gelöscht werden.
 **Impressum: Kassenprüferin** — erledigt 10.12.2026. Das Impressum wurde für den
 Start neu gefasst; Anne Schmitz steht dort nicht mehr. Offen bleibt die
 Registernummer (B19).
-
-**B14 · Mitgliedsbeitrag** — umgesetzt 10.12.2026 als Mindestbeitrag **12 € im
-Jahr** („beschlossene 12 EUR“, Commit zum Livebetrieb). Die Stufen 25/50/100 €
-stehen nicht mehr auf der Seite, wohl aber noch im PDF (B18).
 
 **B6 · Herkunftsgeschichte und Urheberschaft des Zitats** — erteilt 21.08.2026.
 Bertrand Bazie hat bestätigt, dass der Text auf der Projektseite *Wasser für Wapa*
