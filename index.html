@@ -553,7 +553,7 @@ footer a:hover{color:var(--gold)}
         <a href="#/presse">Pressestimmen</a>
         <a href="#/partner">Partner</a>
         <a href="#/burkina-faso">Wapa und Burkina Faso</a>
-        <a href="#/ueber-uns">Newsletter</a>
+        <a href="#/aktuelles/newsletter">Newsletter</a>
       </div>
       <div>
         <h4>Kontakt</h4>
@@ -1250,7 +1250,7 @@ VIEWS['aktuelles'] = () => `
 <div class="kopf"><div class="wrap">
   <span class="kt gruen">Aktuelles</span>
   <h1 style="font-size:clamp(2.1rem,4.2vw,3.2rem)">Berichte aus Sanguié</h1>
-  <p class="lede">Mehrmals im Jahr berichten wir, was aus den Projekten geworden ist. Wer nichts verpassen will, abonniert den Newsletter.</p>
+  <p class="lede">Mehrmals im Jahr berichten wir, was aus den Projekten geworden ist. Wer nichts verpassen will, abonniert den <a href="#/aktuelles/newsletter" style="text-decoration:underline">Newsletter</a>.</p>
 </div></div>
 <section style="padding-top:2.6rem"><div class="wrap">
   <a class="lead" href="#/aktuelles/${NEWS[0].slug}">
@@ -1262,7 +1262,22 @@ VIEWS['aktuelles'] = () => `
     </div>
   </a>
   <div class="liste">${NEWS.slice(1).map(zl).join('')}</div>
-  </div></section>`;
+  </div></section>
+<section class="erde" id="newsletter"><div class="wrap">
+  <span class="kt hell">Newsletter</span>
+  <h2>E-Mail bei neuen Beiträgen</h2>
+  <form method="POST" action="https://46c3791c.sibforms.com/serve/MUIFADgoRMRC0N8ox1SCFs-0vRGix8U1Uuz1H9P-8NRkPKuh6gdI3qPOstOnWxejq5H0YxKUfGZ8OLkNsseg93rxs51wF52lsqCAUrx3zL2vaTJ9YjfaJgEMOnLjJ4aHc6zIKGggs9hoLH13Tz2qmNlOD7OdXygUak_ZoxplvyeukqvknvR9-JuqF37kxfH89k8x4N4NTWvdomO_OQ==">
+    <label for="newsletter-email">E-Mail-Adresse</label>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin:.4rem 0 .8rem">
+      <input id="newsletter-email" name="EMAIL" type="email" autocomplete="email" required
+        style="font:inherit;padding:.5rem .8rem;width:min(100%,24rem);min-width:0;border:0;border-radius:2px">
+      <input type="text" name="email_address_check" value="" hidden tabindex="-1" autocomplete="off">
+      <input type="hidden" name="locale" value="de">
+      <button class="b gold" type="submit">Newsletter abonnieren</button>
+    </div>
+    <p style="font-size:.95rem;max-width:40rem">Mit der Anmeldung willige ich in den Newsletterversand über Brevo und die Erfassung von Öffnungen und Klicks ein. Ich kann mich jederzeit abmelden. <a href="#/datenschutz" style="text-decoration:underline">Datenschutzerklärung</a></p>
+  </form>
+</div></section>`;
 
 /* ============ EINZELNER BEITRAG ============ */
 VIEWS['beitrag'] = (slug) => {
@@ -1333,7 +1348,7 @@ VIEWS['ueber-uns'] = () => `
   <h2 style="max-width:18ch">Mehrmals im Jahr, und sonst nie</h2>
   <p style="color:#E3CDBD;max-width:34rem">Wir berichten über den Stand der Projekte und zeigen, was dank Ihrer Unterstützung möglich war. Zuletzt erschienen: 1/2024, 2/2023, 1/2023.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:1.4rem">
-    <a class="b gold" href="mailto:info@gemeinsamfuerwapa.de">Newsletter abonnieren</a>
+    <a class="b gold" href="#/aktuelles/newsletter">Newsletter abonnieren</a>
     <a class="b hell" href="mailto:info@gemeinsamfuerwapa.de">Mitglied werden</a>
   </div>
 </div></section>`;
@@ -1643,10 +1658,17 @@ VIEWS['datenschutz'] = () => `
   <h2>5. Kontakt per E-Mail oder Telefon</h2>
   <p>Wenn Sie uns schreiben oder anrufen, verarbeiten wir Ihre Angaben (etwa Name, E-Mail-Adresse, Inhalt der Nachricht), um Ihr Anliegen zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um eine Mitgliedschaft oder eine Spende geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Wir löschen die Daten, wenn sie für den Zweck nicht mehr nötig sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
 
+  <p>E-Mails an info@gemeinsamfuerwapa.de werden an ein Gmail-Postfach des Vereins bei Google Ireland Limited weitergeleitet. Dabei können Daten in die USA übermittelt werden.</p>
+
   <h2>6. Spenden und Mitgliedschaft</h2>
   <p>Für Spenden per Überweisung verarbeiten wir die Angaben, die uns Ihre Bank übermittelt, und – wenn Sie eine Zuwendungsbestätigung wünschen – Ihre Anschrift. Für die Mitgliedschaft verarbeiten wir die Angaben aus der Beitrittserklärung zur Verwaltung der Mitgliedschaft und zum Beitragseinzug. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und c DSGVO; steuerrechtliche Aufbewahrungsfristen (bis zu zehn Jahre) gehen der Löschung vor. Wir geben diese Daten nicht an Dritte weiter, außer an unsere Bank und, soweit gesetzlich vorgeschrieben, an Behörden.</p>
 
-  <h2>7. Ihre Rechte</h2>
+  <h2>7. Newsletter</h2>
+  <p>Für den Newsletterversand nutzen wir Brevo als Auftragsverarbeiter (Brevo SAS, 17 rue Salneuve, 75017 Paris, Frankreich). Erst wenn Sie das Anmeldeformular absenden, werden Daten an Brevo übermittelt. Laut <a href="https://www.brevo.com/legal/privacypolicy/" style="text-decoration:underline">Datenschutzerklärung von Brevo</a> setzt Brevo Dienstleister innerhalb und außerhalb der EU ein.</p>
+  <p>Sie erhalten eine E-Mail mit einem Bestätigungslink. Erst nach Ihrer Bestätigung erhalten Sie den Newsletter (Double-Opt-in). Wir speichern Ihre E-Mail-Adresse sowie jeweils Zeitpunkt und IP-Adresse der Anmeldung und der Bestätigung. Wir erfassen und speichern auch, ob Sie den Newsletter öffnen und welche Links Sie anklicken (Öffnungs- und Klicktracking).</p>
+  <p>Grundlage für Versand und Tracking ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Sie können diese jederzeit über den Abmeldelink in jeder Newsletter-E-Mail widerrufen.</p>
+
+  <h2>8. Ihre Rechte</h2>
   <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21). Eine formlose E-Mail an uns genügt.</p>
   <p>Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, für uns zuständig ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart.</p>
 
@@ -1700,7 +1722,9 @@ function render(){
   // landet weiterhin an der richtigen Stelle.
   if(teile[0]==='mitmachen'){ location.replace('#/spenden'); return; }
   let out;
-  if(teile[0]==='aktuelles' && teile[1]) out = VIEWS['beitrag'](decodeURIComponent(teile[1]));
+  const newsletter = h === 'aktuelles/newsletter';
+  if(newsletter) out = VIEWS['aktuelles']();
+  else if(teile[0]==='aktuelles' && teile[1]) out = VIEWS['beitrag'](decodeURIComponent(teile[1]));
   else if(teile[0]==='projekt' && teile[1]) out = VIEWS['projekt'](decodeURIComponent(teile[1]));
   else if(teile[0]==='projekte' && teile[1]) { filter = decodeURIComponent(teile[1]); out = VIEWS['projekte'](); }
   else { if(teile[0]==='projekte') filter='Alle'; out = (VIEWS[teile[0]] || VIEWS[''])(); }
@@ -1710,7 +1734,8 @@ function render(){
     a.classList.toggle('on', a.getAttribute('href') === '#/'+ziel && ziel!=='');
   });
   document.getElementById('menu').classList.remove('auf');
-  window.scrollTo(0,0);
+  if(newsletter) document.getElementById('newsletter').scrollIntoView({block:'center', behavior:'instant'});
+  else window.scrollTo(0,0);
   zaehle();
 }
 
