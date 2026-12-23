@@ -585,6 +585,13 @@ footer a:hover{color:var(--gold)}
  .hero-b{min-height:0}
  .hero-b img{aspect-ratio:1.18}
 }
+.beitritt{padding:clamp(34px,5vw,68px) 0}
+.beitritt h1{font-size:clamp(2rem,4vw,3.35rem)}
+.beitritt .hinweis{font-size:.92rem;line-height:1.5}
+.beitritt p.hinweis{margin:.8rem 0 1.1rem;max-width:42ch}
+.beitritt .mandat{border-top:1px solid var(--linie-stark);margin-top:2rem;padding-top:1.2rem}
+.beitritt .mandat p{max-width:100ch;margin:0}
+.beitritt .pz{grid-template-columns:clamp(5rem,9vw,7.5rem) 1fr}
 </style>
 </head>
 <body class="clean">
@@ -1520,7 +1527,7 @@ VIEWS['ueber-uns'] = () => `
   <p style="color:#E3CDBD;max-width:34rem">Wir berichten über den Stand der Projekte und zeigen, was dank Ihrer Unterstützung möglich war. Zuletzt erschienen: 1/2024, 2/2023, 1/2023.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:1.4rem">
     <a class="b gold" href="#/aktuelles/newsletter">Newsletter abonnieren</a>
-    <a class="b hell" href="mailto:info@gemeinsamfuerwapa.de">Mitglied werden</a>
+    <a class="b hell" href="#/spenden">Mitglied werden</a>
   </div>
 </div></section>`;
 
@@ -1528,10 +1535,32 @@ VIEWS['ueber-uns'] = () => `
 
 /* ============ SPENDEN ============ */
 VIEWS['spenden'] = () => `
+<section class="papier2 beitritt">
+  <div class="wrap">
+    <div class="zwei">
+      <div>
+        <span class="kt gruen">Spenden &amp; Mitgliedschaft</span>
+        <h1>Mitglied werden</h1>
+        <p class="lede">Sie bestimmen Ihren Monatsbeitrag selbst. Es gibt keinen Mindestbetrag. Wir ziehen den Jahresbeitrag einmal im März ein.</p>
+        <a class="b gold" href="assets/dokumente/Wapa-Beitrittserklaerung-2026.pdf">Beitrittserklärung (PDF)</a>
+        <p class="hinweis">Am Bildschirm ausfüllen, ausdrucken und unterschrieben per Post an uns schicken.</p>
+        <a class="pf" href="#/spenden/konto">Einmalig spenden</a>
+      </div>
+  <div class="preise">
+    <div class="pz"><div class="b1">3 €</div><div class="b2">im Monat<span>36 € im Jahr</span></div></div>
+    <div class="pz"><div class="b1">10 €</div><div class="b2">im Monat<span>120 € im Jahr</span></div></div>
+    <div class="pz"><div class="b1">25 €</div><div class="b2">im Monat<span>300 € im Jahr</span></div></div>
+    <div class="pz"><div class="b1">Frei</div><div class="b2">Eigener Monatsbeitrag</div></div>
+  </div>
+    </div>
+    <div class="hinweis mandat"><p>Mit dem SEPA-Mandat erlauben Sie uns, den Jahresbeitrag wiederkehrend einzuziehen. Bitte unterschreiben Sie den Antrag und lassen Sie das Mandat vom Kontoinhaber unterschreiben. Wegen der Bankdaten empfehlen wir den Postweg. E-Mails an info@gemeinsamfuerwapa.de gehen samt Anlagen auch an private Postfächer und an Gmail. <a href="#/datenschutz" style="text-decoration:underline">Datenschutz bei Beitritt und Einzug (Nr. 5 und 6)</a></p>
+    </div>
+  </div>
+</section>
 <div class="kopf"><div class="wrap">
-  <span class="kt gruen">Spenden</span>
-  <h1 style="font-size:clamp(2.1rem,4.2vw,3.2rem);max-width:14ch">Jede Spende zählt, und jede ist nachrechenbar</h1>
-  <p class="lede">Spendenbescheinigungen stellen wir zu Beginn des Folgejahres aus. Damit wir sie schicken können, teilen Sie uns bitte Ihre Adresse mit.</p>
+  <span class="kt gruen">Einmalig spenden</span>
+  <h2>Was Ihre Spende bewirkt</h2>
+  <p>Spendenbescheinigungen stellen wir zu Beginn des Folgejahres aus. Damit wir sie schicken können, teilen Sie uns bitte Ihre Adresse mit.</p>
 </div></div>
 <section style="padding-top:2.4rem"><div class="wrap">
   <span class="kt gruen">Größenordnungen</span>
@@ -1560,23 +1589,6 @@ ${spendenBlock()}
     </div>
   </div>
 </div></section>
-<section><div class="wrap">
-  <span class="kt gruen">Mitglied werden</span>
-  <h2>Schon mit 3 € im Monat sind Sie dabei</h2>
-  <p style="max-width:38rem">Sie bestimmen Ihren Monatsbeitrag selbst. Es gibt keinen Mindestbetrag.
-  Wir buchen den gesamten Jahresbeitrag einmal im Jahr ab.</p>
-  <div class="preise" style="margin-top:1.4rem">
-    <div class="pz"><div class="b1">3 €</div><div class="b2">im Monat<span>36 € im Jahr, einmal jährlich abgebucht</span></div></div>
-    <div class="pz"><div class="b1">10 €</div><div class="b2">im Monat<span>120 € im Jahr, einmal jährlich abgebucht</span></div></div>
-    <div class="pz"><div class="b1">25 €</div><div class="b2">im Monat<span>300 € im Jahr, einmal jährlich abgebucht</span></div></div>
-    <div class="pz"><div class="b1">Frei</div><div class="b2">Eigener Monatsbeitrag</div></div>
-  </div>
-  <div class="dl" style="margin-top:1.8rem;max-width:34rem">
-    <a href="assets/dokumente/Wapa-Beitrittserklaerung-2026.pdf"><b>Beitrittserklärung</b><span>PDF · am Rechner ausfüllen oder ausdrucken</span></a>
-  </div>
-  <p>Mit dem SEPA-Mandat erlauben Sie uns, den Jahresbeitrag wiederkehrend einzuziehen. Bitte unterschreiben Sie den Antrag und lassen Sie das Mandat vom Kontoinhaber unterschreiben. Wegen der Bankdaten empfehlen wir den Postweg. E-Mails an info@gemeinsamfuerwapa.de gehen samt Anlagen auch an private Postfächer und an Gmail. <a href="#/datenschutz" style="text-decoration:underline">Datenschutz bei Beitritt und Einzug (Nr. 5 und 6)</a></p>
-</div></section>
-
 <section class="erde"><div class="wrap">
   <span class="kt hell">Mitmachen</span>
   <h2 style="max-width:18ch">Man muss dafür nicht Mitglied werden</h2>
@@ -1903,6 +1915,7 @@ function render(){
   });
   document.getElementById('menu').classList.remove('auf');
   if(newsletter) document.getElementById('newsletter').scrollIntoView({block:'center', behavior:'instant'});
+  else if(h === 'spenden/konto') document.querySelector('#app .iban').scrollIntoView({block:'center', behavior:'instant'});
   else window.scrollTo(0,0);
   zaehle();
 }
