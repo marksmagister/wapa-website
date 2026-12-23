@@ -232,11 +232,11 @@ ICON = "assets/icon-180.png"
 TEILSEITE = """<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%(titel)s · Gemeinsam für Wapa e. V.</title>
+<title>%(titel)s · Gemeinsam für Wapa</title>
 <meta name="description" content="%(text)s">
 <link rel="canonical" href="%(url)s">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:site_name" content="Gemeinsam für Wapa e. V.">
+<meta property="og:site_name" content="Gemeinsam für Wapa">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="%(url)s">
@@ -341,7 +341,7 @@ def feed_bauen(hier, beitraege):
     io.open(os.path.join(hier, "feed.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
-        "<title>Gemeinsam für Wapa e. V. – Aktuelles</title>\n<link>%s/</link>\n"
+        "<title>Gemeinsam für Wapa – Aktuelles</title>\n<link>%s/</link>\n"
         "<description>Neue Beiträge aus unseren Projekten in Burkina Faso</description>\n"
         "<language>de-DE</language>\n"
         '<atom:link href="%s/feed.xml" rel="self" type="application/rss+xml"/>\n'
@@ -351,7 +351,7 @@ SEITE404 = """<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Seite nicht gefunden · Gemeinsam für Wapa e. V.</title>
+<title>Seite nicht gefunden · Gemeinsam für Wapa</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>
 /* Alte WordPress-Adressen → neue Seiten. Erzeugt aus src/weiterleitungen.csv. */
