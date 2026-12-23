@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Baut die ausgelieferte Fassung aus der Quelle im selben Repo.
 
-    python3 build.py              # index.html, Teilen-Seiten, 404.html, sitemap.xml
+    python3 build.py              # index.html, Teilen-Seiten, feed.xml, 404.html, sitemap.xml
     python3 build.py --assets     # zusätzlich die Bilder aus src/originals/
 
 Ablauf für neue Inhalte: docs/Veroeffentlichen.md
@@ -196,7 +196,12 @@ def aufraeumen(hier, schonen=False):
 # richtigen Stelle weiterleitet. Der „Link teilen"-Knopf verwendet diese Adressen.
 # Alles hier ist abgeleitet und wird bei jedem Lauf neu geschrieben.
 # ---------------------------------------------------------------------------
-import json, subprocess, csv, html as _html
+import json, subprocess, csv, datetime, html as _html
+from email.utils import format_datetime
+
+MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
+          "August", "September", "Oktober", "November", "Dezember"]
+FEED_ANZAHL = 20   # neueste Beiträge im Feed
 
 TEILEN = "assets/teilen"
 ICON = "assets/icon-180.png"
@@ -279,9 +284,45 @@ def seiten_bauen(hier):
         + "".join("  <url><loc>%s</loc></url>\n" % u for u in urls) + "</urlset>\n")
     io.open(os.path.join(hier, "robots.txt"), "w", encoding="utf-8").write(
         "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASIS)
+    feed_bauen(hier, daten["beitraege"])
     weiterleitungen_bauen(hier)
-    print("Teilen-Seiten: %d Beiträge, %d Projekte · sitemap.xml · 404.html"
+    print("Teilen-Seiten: %d Beiträge, %d Projekte · feed.xml · sitemap.xml · 404.html"
           % (len(daten["beitraege"]), len(daten["projekte"])))
+
+def erschienen(e):
+    """Erscheinungstag für den Feed: `pub:'2026-12-24'`, sonst das Datum `d`."""
+    if e["online"]:
+        tag = datetime.date.fromisoformat(e["online"])
+    else:
+        m = re.fullmatch(r"(?:(\d{1,2})\. )?(\w+) (\d{4})", e["datum"])
+        if not m or m.group(2) not in MONATE:
+            sys.exit("Datum im Beitrag %s nicht lesbar: %r" % (e["slug"], e["datum"]))
+        tag = datetime.date(int(m.group(3)), MONATE.index(m.group(2)) + 1, int(m.group(1) or 1))
+    return datetime.datetime(tag.year, tag.month, tag.day, 12, tzinfo=datetime.timezone.utc)
+
+def feed_bauen(hier, beitraege):
+    """feed.xml — daraus holt der E-Mail-Dienst neue Beiträge."""
+    x = lambda t: _html.escape(t or "", quote=True)
+    teile = []
+    for e in sorted(beitraege, key=erschienen, reverse=True)[:FEED_ANZAHL]:
+        url = "%s/aktuelles/%s/" % (BASIS, e["slug"])
+        name = "%s/beitrag-%s.jpg" % (TEILEN, e["slug"])
+        if not os.path.exists(os.path.join(hier, name)):
+            name = TEILEN + "/start.jpg"
+        teile.append(
+            "<item>\n<title>%s</title>\n<link>%s</link>\n<guid isPermaLink=\"true\">%s</guid>\n"
+            "<pubDate>%s</pubDate>\n<description>%s</description>\n"
+            "<enclosure url=\"%s/%s\" length=\"%d\" type=\"image/jpeg\"/>\n</item>\n"
+            % (x(e["titel"]), url, url, format_datetime(erschienen(e), usegmt=True), x(e["text"]),
+               BASIS, name, os.path.getsize(os.path.join(hier, name))))
+    io.open(os.path.join(hier, "feed.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
+        "<title>Gemeinsam für Wapa e. V. – Aktuelles</title>\n<link>%s/</link>\n"
+        "<description>Neue Beiträge aus unseren Projekten in Burkina Faso</description>\n"
+        "<language>de-DE</language>\n"
+        '<atom:link href="%s/feed.xml" rel="self" type="application/rss+xml"/>\n'
+        % (BASIS, BASIS) + "".join(teile) + "</channel>\n</rss>\n")
 
 SEITE404 = """<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
