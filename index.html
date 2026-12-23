@@ -534,9 +534,9 @@ footer a:hover{color:var(--gold)}
 /* Karte: eigene Seite „Wo wir arbeiten“, dazu ein stilles Bild auf „Über uns“. Gezeichnet wird im Skript, Abschnitt „Karte“ */
 .ka-buehne{position:relative;overflow:hidden;background:var(--papier2)}
 .ka-buehne canvas{touch-action:pan-y;cursor:grab;position:absolute;inset:0;width:100%;height:100%;display:block}
-#ka-ueber{right:12px;bottom:46px;background:var(--ink);color:var(--papier);border:0;font:inherit;font-size:.92rem;font-weight:700;min-height:44px;padding:0 20px;cursor:pointer}
-#ka-ueber:hover{background:var(--gruen-dark)}
-#ka-ueber[hidden]{display:none}
+#ka-ueber,#ka-alle{right:12px;bottom:46px;background:var(--ink);color:var(--papier);border:0;font:inherit;font-size:.92rem;font-weight:700;min-height:44px;padding:0 20px;cursor:pointer}
+#ka-ueber:hover,#ka-alle:hover{background:var(--gruen-dark)}
+#ka-ueber[hidden],#ka-alle[hidden],#ka-hier[hidden]{display:none}
 .ka-seite{display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:560px;
   border-bottom:1px solid var(--linie)}
 .ka-tafel{overflow-y:auto;overscroll-behavior:contain;padding:clamp(22px,3vh,40px) 28px 28px clamp(20px,4vw,44px)}
@@ -561,7 +561,8 @@ footer a:hover{color:var(--gold)}
 .ka-chip{position:absolute;background:var(--papier);color:var(--ink);font-size:.84rem;line-height:1.2;padding:9px 13px}
 .ka-stufen{left:12px;top:12px;padding:0 5px;display:flex}
 .ka-stufen button{font:inherit;font-size:.86rem;border:0;background:none;color:var(--body);cursor:pointer;padding:0 9px;min-height:42px;position:relative}
-.ka-stufen button+button::before{content:"›";position:absolute;left:-3px;color:var(--linie-stark)}
+.ka-stufen span{font-size:.86rem;padding:0 9px;min-height:42px;display:flex;align-items:center;position:relative;color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--gold)}
+.ka-stufen button+button::before,.ka-stufen span::before{content:"›";position:absolute;left:-3px;color:var(--linie-stark)}
 .ka-stufen button:hover{color:var(--gruen)}
 .ka-stufen button[aria-current="true"]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--gold)}
 .ka-quelle{right:12px;bottom:12px;font-size:.72rem;padding:5px 9px;color:var(--body);transition:opacity .3s}
@@ -596,7 +597,8 @@ footer a:hover{color:var(--gold)}
   .ka-seite .ka-buehne{height:min(56svh,460px);min-height:320px;scroll-margin-top:66px}
   .ka-tafel{overflow:visible;padding:22px clamp(20px,4vw,44px) 30px}
   .ka-klein{grid-template-columns:minmax(0,1fr)}
-  .ka-stufen{left:8px;top:8px;padding:0 2px}.ka-stufen button{padding:0 7px;font-size:.8rem}
+  .ka-stufen{left:8px;top:8px;padding:0 2px}.ka-stufen button,.ka-stufen span{padding:0 7px;font-size:.8rem}
+  .ka-stufen.ort [data-stufe="fern"],.ka-stufen.ort [data-stufe="bf"]{display:none}
   .ka-knoepfe{right:8px;top:8px}
 }
 .abo-status:not(:empty){border-left:3px solid var(--gold);padding:.5rem 1rem;color:#fff6ee;max-width:48ch}
@@ -2021,9 +2023,10 @@ VIEWS['wo-wir-arbeiten'] = () => `
   </div>
   <div class="ka-buehne" id="ka-buehne">
     <canvas role="img" aria-label="Karte: von Sigmaringen über Burkina Faso und die Provinz Sanguié bis zu den Projektorten rund um Réo"></canvas>
-    <div class="ka-chip ka-stufen" role="group" aria-label="Kartenausschnitt"><button type="button" data-stufe="fern">Übersicht</button><button type="button" data-stufe="bf">Burkina Faso</button><button type="button" data-stufe="prov">Sanguié</button><button type="button" data-stufe="orte">Projektorte</button></div>
+    <div class="ka-chip ka-stufen" role="group" aria-label="Kartenausschnitt"><button type="button" data-stufe="fern">Übersicht</button><button type="button" data-stufe="bf">Burkina Faso</button><button type="button" data-stufe="prov">Sanguié</button><button type="button" data-stufe="orte">Projektorte</button><span id="ka-hier" aria-current="true" hidden></span></div>
     <div class="ka-chip ka-quelle" hidden></div>
     <button type="button" class="ka-chip" id="ka-ueber" hidden>Überspringen</button>
+    <button type="button" class="ka-chip" id="ka-alle" hidden>‹ Alle Orte zeigen</button>
     <div class="ka-knoepfe"><div class="ka-zoom"><button type="button" class="ka-chip" id="ka-rein" aria-label="Karte vergrößern">+</button><button type="button" class="ka-chip" id="ka-raus" aria-label="Karte verkleinern">−</button></div></div>
   </div>
 </div>`;
@@ -2233,7 +2236,7 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
 
     // Stufe und Bildnachweis
     const st = imBild ? null : w>Math.sqrt(stopp.fern.w*stopp.bf.w) ? 'fern' : w>Math.sqrt(stopp.bf.w*stopp.prov.w) ? 'bf' : w>Math.sqrt(stopp.prov.w*stopp.orte.w) ? 'prov' : 'orte';
-    stufenKnoepfe.forEach(b => b.setAttribute('aria-current', b.dataset.stufe===st));
+    stufenKnoepfe.forEach(b => b.setAttribute('aria-current', !aktiv && b.dataset.stufe===st));
     const q = imBild ? KARTE.bilder[imBild].quelle : landschaft ? KARTE.landschaft.quelle : '';
     if(quelle) quelle.hidden=!q; if(quelle && quelle.textContent!==q) quelle.textContent=q;
   }
@@ -2244,18 +2247,24 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
      wenn der Besucher es will. Wer direkt einen Ort öffnet oder zurückkommt, landet ohne Anflug. */
   const STUFEN=['fern','bf','prov','orte'];
   const start=adresse().split('/')[1];
-  const ueber=document.getElementById('ka-ueber');
+  const ueber=document.getElementById('ka-ueber'), alle=document.getElementById('ka-alle');
   let anflug=still||ruhig||anflugGesehen||ort[start] ? null : [{id:'bf',dauer:2.4,warten:.2},{id:'orte',dauer:2.7,warten:.4}];
   let wo=still||anflug?'fern':ort[start]?start:'orte', flug=null, sichtbar=false, raf=0, zuletzt=0;
   // Tafel neben der Karte: Liste aller Orte oder der gewählte Ort; die Adresse geht mit
   function markiere(id, leise){
     if(id===aktiv && !leise) return;
+    const neu=id && !aktiv;
     aktiv=id; if(!tafel) return;
+    const hier=document.getElementById('ka-hier');
+    hier.hidden=!id; hier.textContent=id ? ORTE.find(o=>o.id===id).t : ''; hier.parentNode.classList.toggle('ort',!!id);
+    alle.hidden=!id;
     const liste=document.getElementById('ka-liste'), einer=document.getElementById('ka-ort'), fokus=tafel.contains(document.activeElement);
     const vorher=einer.dataset.id;
     liste.hidden=!!id; einer.hidden=!id; einer.innerHTML=id ? ortsTafel(id) : ''; einer.dataset.id=id||''; tafel.scrollTop=0;
     if(!leise){
-      history.replaceState(history.state,'','#/wo-wir-arbeiten'+(id?'/'+id:''));
+      const adr='#/wo-wir-arbeiten'+(id?'/'+id:'');
+      // Von der Liste zu einem Ort: eigener Verlaufseintrag, damit „Zurück“ im Browser wieder alle Orte zeigt
+      if(neu){ eintrag=neuerEintrag(); history.pushState({id:eintrag},'',adr); } else history.replaceState(history.state,'',adr);
       const ziel=id ? einer.querySelector('h2') : vorher && liste.querySelector('[data-ort="'+vorher+'"]');
       if(fokus && ziel) ziel.focus({preventScroll:true});
     }
@@ -2301,6 +2310,7 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
   }
   function weiter(){ if(!raf && sichtbar && (flug || anflug || bogen<1)) raf=requestAnimationFrame(schritt); }
   function los(){ if(!raf){ zuletzt=performance.now(); weiter(); } }
+  if(alle) alle.onclick = () => gehe('orte');
   if(!still){ rein.onclick = () => gehe(stufe(1)); raus.onclick = () => gehe(stufe(-1)); }
   stufenKnoepfe.forEach(b => b.onclick = () => gehe(b.dataset.stufe));
   if(tafel) tafel.onclick = e => {
@@ -2315,6 +2325,18 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     return KARTE.orte.find(o => { const v=o.seite==='l'?-1:1, q=(x-X(o.lon))*v; return q>-18 && q<150 && Math.abs(y-Y(o.lat))<18; });
   };
 
+  // Liegt der Klick auf dem Grundstück des gewählten Ortes?
+  const amOrt = e => {
+    const b=KARTE.bilder[aktiv]; if(!b) return false;
+    const r=cv.getBoundingClientRect(), q=W/kam.w, k=Math.cos(kam.y*RAD);
+    const lon=kam.x+(e.clientX-r.left-W/2)/q/k, lat=kam.y-(e.clientY-r.top-H/2)/q;
+    const px=(lon-b.ecken[0])/(b.ecken[2]-b.ecken[0])*b.groesse[0], py=(b.ecken[3]-lat)/(b.ecken[3]-b.ecken[1])*b.groesse[1], u=b.umriss;
+    let drin=false;
+    for(let i=0,j=u.length-2;i<u.length;j=i,i+=2) if((u[i+1]>py)!==(u[j+1]>py) && px<(u[j]-u[i])*(py-u[i+1])/(u[j+1]-u[i+1])+u[i]) drin=!drin;
+    return drin;
+  };
+  // Ein Stück herausgezoomt: ebenfalls zurück zu allen Orten
+  const zuWeit = () => { if(!aktiv || kam.w<stopp[aktiv].w*1.2) return false; gehe('orte'); return true; };
   // Ein Klick in den gestrichelten Rahmen führt eine Stufe näher
   const imRahmen = e => {
     const r=cv.getBoundingClientRect();
@@ -2338,7 +2360,7 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
   let zug=null, gezogen=false;
   cv.onpointerdown = e => { gezogen=false; if(e.pointerType==='mouse' && e.button===0) zug={x:e.clientX,y:e.clientY}; };
   cv.onpointermove = e => {
-    if(!zug){ cv.style.cursor = treffer(e) || imRahmen(e) ? 'pointer' : ''; return; }
+    if(!zug){ cv.style.cursor = treffer(e) || (aktiv ? !amOrt(e) : imRahmen(e)) ? 'pointer' : ''; return; }
     const dx=e.clientX-zug.x, dy=e.clientY-zug.y;
     if(!gezogen){ if(Math.hypot(dx,dy)<5) return; gezogen=true; cv.setPointerCapture(e.pointerId); cv.style.cursor='grabbing'; vonHand(); }
     zug={x:e.clientX,y:e.clientY}; schieben(dx,dy); stand();
@@ -2348,19 +2370,21 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     if(gezogen){ gezogen=false; return; }
     if(anflug){ ueberspringen(); return; }
     if(flug){ uebernehmen(); kam={...stopp[wo]}; zeichne(); return; }   // Klick während des Flugs: gleich ans Ziel
-    const o=treffer(e); gehe(o ? o.id : imRahmen(e));
+    const o=treffer(e);
+    if(o) gehe(o.id); else if(aktiv){ if(!amOrt(e)) gehe('orte'); } else gehe(imRahmen(e));   // neben den Ort geklickt: zurück zu allen
   };
   let griff=null;
   const finger = e => { const r=cv.getBoundingClientRect(), [a,b]=e.touches; return {d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1, x:(a.clientX+b.clientX)/2-r.left, y:(a.clientY+b.clientY)/2-r.top}; };
   cv.addEventListener('touchstart', e => { griff=e.touches.length===2 ? finger(e) : null; if(griff) e.preventDefault(); }, {passive:false});
   cv.addEventListener('touchmove', e => {
     if(!griff || e.touches.length!==2) return;
-    e.preventDefault(); const n=finger(e); vonHand(); schieben(n.x-griff.x,n.y-griff.y); zoomen(griff.d/n.d,n.x,n.y); griff=n; stand();
+    e.preventDefault(); const n=finger(e); vonHand(); schieben(n.x-griff.x,n.y-griff.y); zoomen(griff.d/n.d,n.x,n.y); griff=zuWeit() ? null : n; stand();
   }, {passive:false});
   cv.addEventListener('touchend', () => { griff=null; });
   cv.addEventListener('wheel', e => {
     if(!e.ctrlKey && !e.metaKey) return;
-    e.preventDefault(); const r=cv.getBoundingClientRect(); vonHand(); zoomen(Math.exp(klemme(e.deltaY,-60,60)*.012),e.clientX-r.left,e.clientY-r.top); stand();
+    e.preventDefault(); if(flug && wo==='orte' && !anflug) return;   // Schwung nach dem Zurückspringen
+    const r=cv.getBoundingClientRect(); vonHand(); zoomen(Math.exp(klemme(e.deltaY,-60,60)*.012),e.clientX-r.left,e.clientY-r.top); zuWeit(); stand();
   }, {passive:false});
 
   function groesse(){
@@ -2439,6 +2463,7 @@ function hinscrollen(h){
   const ziel = ABSCHNITT[h] && document.getElementById(ABSCHNITT[h]);
   if(ziel) ziel.scrollIntoView(); else window.scrollTo(0,0);
 }
+const neuerEintrag = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const adresse = () => location.hash.replace(/^#\/?/,'').replace(/\/$/,'');
 
 function render(){
@@ -2474,7 +2499,7 @@ function render(){
   menue(false);
   const erster = eintrag === null;
   const bekannt = history.state && history.state.id;
-  eintrag = bekannt || Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  eintrag = bekannt || neuerEintrag();
   if(!bekannt) history.replaceState({id:eintrag}, '');
   if(bekannt && stellen[eintrag] !== undefined) window.scrollTo(0, stellen[eintrag]);
   else if(reiter && spendenseite) window.scrollTo(0, hoehe);   // Reiterwechsel: nichts springt
