@@ -159,13 +159,6 @@ section{padding:clamp(56px,7vw,104px) 0}
   font-size:.74rem;color:#F0E2D6;letter-spacing:.02em;
   background:linear-gradient(to top,rgba(40,20,10,.72),transparent)}
 
-/* Sprachband unter dem Hero */
-.sprachen{background:var(--erde-tief);color:#E8D2C3;padding:14px 0}
-.sprachen .wrap{display:flex;gap:clamp(16px,3vw,46px);flex-wrap:wrap;align-items:baseline;
-  font-size:.8rem;letter-spacing:.02em}
-.sprachen b{color:#FFE9D8;font-weight:700}
-.sprachen i{font-style:italic;color:#C9AC97}
-
 /* =====================  KETTE (Chronik)  ===================== */
 .kette{display:grid;grid-template-columns:14rem 1fr;gap:clamp(24px,4vw,64px)}
 .kette-l{position:sticky;top:96px;align-self:start}
@@ -1306,18 +1299,6 @@ VIEWS[''] = () => `
   </figure>
 </div>
 
-<div class="sprachen">
-  <div class="wrap">
-    <span><b>Gemeinsam für Wapa</b> — deutsch</span>
-    <span><b>Mudawane Wapa Yila</b> — <i>Lele, die Sprache vor Ort</i></span>
-    <span><b>Ensemble pour Wapa</b> — <i>français, Amtssprache</i></span>
-    <span style="margin-left:auto;color:#C9AC97">Verein seit 2017</span>
-  </div>
-</div>
-
-<hr class="hr">
-
-
 <section class="erde">
   <div class="wrap">
     <div class="zwei">
@@ -1580,6 +1561,13 @@ VIEWS['ueber-uns'] = () => `
       <p class="lede">Gemeinsam für Wapa ist ein gemeinnütziger Verein mit dem Ziel, in der Provinz Sanguié Hilfe zur Selbsthilfe zu leisten. Die ersten Projekte entstanden in Wapa, einem Ort mit rund 1.000 Einwohnern — dem Heimatdorf unseres Vorsitzenden.</p>
       <p>Kienewoyi Bertrand Bazie kam 2011 zum Studium nach Deutschland und erhielt 2018 seinen Master an der Hochschule Albstadt-Sigmaringen. Heute arbeitet er als Pharmaingenieur in Frankfurt. Eine der Hauptinitiatorinnen des Vereins war die 2020 verstorbene Marlis Schmitt-Sickinger.</p>
       <p>Die Projekte planen und setzen wir direkt mit den Menschen in Sanguié um. Bertrand kennt die Bedürfnisse vor Ort und ist bei Planung und Umsetzung im Austausch mit Offiziellen und Verantwortlichen. So oft er kann, besucht er seine alte Heimat. Verwaltung und Öffentlichkeitsarbeit organisieren wir in Eigenleistung.</p>
+      <h2 style="margin-top:2.2rem">Unser Name in drei Sprachen</h2>
+      <p>Den Verein gibt es seit 2017, und so heißt er:</p>
+      <div class="preise" style="max-width:34rem;margin-bottom:2.2rem">
+        <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Gemeinsam für Wapa</div><div class="b2">Deutsch</div></div>
+        <div class="pz pz-def"><div class="b2" lang="lee" style="font-weight:700;color:var(--ink)">Mudawane Wapa Yila</div><div class="b2">Lele, die Sprache vor Ort</div></div>
+        <div class="pz pz-def"><div class="b2" lang="fr" style="font-weight:700;color:var(--ink)">Ensemble pour Wapa</div><div class="b2">Französisch</div></div>
+      </div>
       <h2>Was uns motiviert</h2>
       <p>Wir wollen die Grundlagen schaffen, auf denen die Menschen vor Ort eine nachhaltige Wirtschaft aufbauen können.</p>
       <blockquote>„Das Lächeln von jemandem, dem du geholfen hast, ist goldig und unvergesslich.“</blockquote>
