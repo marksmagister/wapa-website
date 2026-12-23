@@ -141,22 +141,22 @@ ORTE = [
     {"name": "Réo", "label": "Réo · Frauenschule", "lat": 12.318975, "lon": -2.462366, "fest": True,
      "was": "Frauenschule · Ausbildungszentrum · Agrarschule · Kinder-Academy · Sommerschule",
      "anker": "start", "dx": 16, "dy": 24},
-    # Wapa: Standort des Waldgartens am Wasserturm, von Noah am 23.12.2026 geschickt.
-    {"name": "Wapa", "label": "Wapa · Waldgarten", "lat": 12.374374, "lon": -2.490352, "fest": True,
-     "was": "Erster Brunnen · Tiefbrunnen mit Wasserturm · Waldgarten",
-     "anker": "start", "dx": 24, "dy": -18},
+    {"name": "Wapa", "lat": 12.268, "lon": -2.548, "fest": False,
+     "was": "Erster Brunnen · Tiefbrunnen mit Wasserturm",
+     "anker": "end", "dx": -14, "dy": 16},
     # Agrarschule: Schwerpunkt der Parzelle aus dem Lageplan (vorläufig, von Hand
     # abgelesene GPS-Werte, UTM 30N), von Noah am 23.12.2026 geschickt.
     {"name": "Agrarschule", "lat": 12.342645, "lon": -2.472828, "fest": True,
      "was": "Gelände rund 3 ha", "anker": "start", "dx": 28, "dy": -9},
     # Tukon: Standort aus Noahs Google-Maps-Bild (dort "Toukon"), 23.12.2026.
     {"name": "Tukon", "lat": 12.309301, "lon": -2.487854, "fest": True,
-     "was": "Wasserpumpe", "anker": "end", "dx": -14, "dy": 16},
+     "was": "Wasserpumpe", "anker": "end", "dx": -14, "dy": -4},
     # Banakio: ungefähre Lage von Noah (23.12.2026), daher weiter fest=False.
     {"name": "Banakio", "lat": 12.329537, "lon": -2.452870, "fest": False,
      "was": "Solar-Wasseranlage", "anker": "start", "dx": 22, "dy": 8},
-    {"name": "Ekulpung", "lat": 12.352, "lon": -2.629, "fest": False,
-     "was": "Wasserstelle", "anker": "end", "dx": -14, "dy": 4},
+    # Ekulpung: Standort des Waldgartens, laut Noah (23.12.2026).
+    {"name": "Ekulpung", "label": "Ekulpung · Waldgarten", "lat": 12.374374, "lon": -2.490352, "fest": True,
+     "was": "Waldgarten · Wasserstelle", "anker": "start", "dx": 24, "dy": -18},
 ]
 SIGMARINGEN = (48.087, 9.218)
 OUAGADOUGOU = (12.3714, -1.5197)
