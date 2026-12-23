@@ -531,14 +531,30 @@ footer a:hover{color:var(--gold)}
 #lb .vor{right:.2rem;top:50%;transform:translateY(-50%)}
 #lb .zur{left:.2rem;top:50%;transform:translateY(-50%)}
 #lb .nr{position:absolute;top:1rem;left:1rem;color:#AFA697;font-size:.8rem}
-/* Karte (Über uns): ein Bild, eine Kamera. Gezeichnet wird im Skript, Abschnitt „Karte“ */
-.ka{display:grid;grid-template-columns:minmax(0,23rem) minmax(0,1fr);grid-template-rows:auto 1fr;
-  grid-template-areas:"kopf buehne" "orte buehne";column-gap:clamp(28px,4vw,56px)}
-.ka-kopf{grid-area:kopf}
-.ka-kopf h2{font-size:clamp(1.75rem,2.7vw,2.2rem)}
-.ka-buehne{grid-area:buehne;position:relative;height:clamp(460px,calc(100vh - 150px),640px);
-  border:1px solid var(--linie);overflow:hidden;scroll-margin:84px 0 16px}
+/* Karte: eigene Seite „Wo wir arbeiten“, dazu ein stilles Bild auf „Über uns“. Gezeichnet wird im Skript, Abschnitt „Karte“ */
+.ka-buehne{position:relative;overflow:hidden;background:var(--papier2)}
 .ka-buehne canvas{touch-action:pan-y;cursor:grab;position:absolute;inset:0;width:100%;height:100%;display:block}
+.ka-seite{display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:560px;
+  border-bottom:1px solid var(--linie)}
+.ka-tafel{overflow-y:auto;overscroll-behavior:contain;padding:clamp(22px,3vh,40px) 28px 28px clamp(20px,4vw,44px)}
+.ka-tafel h1{font-size:clamp(2rem,3vw,2.6rem);margin-bottom:.35em}
+.ka-tafel h2{font-size:1.9rem;margin:0 0 .1em;outline:none}
+.ka-tafel p{font-size:.98rem}
+.ka-tafel [hidden]{display:none}
+.ka-foto{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:1.2rem;display:block}
+.ka-unter{color:var(--gruen);font-weight:700;margin:0 0 .8em}
+.ka-weiter{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:1.3rem}
+.ka-weiter button,.ka-zurueck{font:inherit;font-size:.92rem;font-weight:700;color:var(--gruen);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-align:left}
+.ka-weiter button:hover,.ka-zurueck:hover{color:var(--ink)}
+.ka-zurueck{margin:-10px 0 4px}
+.ka-links{list-style:none;margin:1.2rem 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.ka-links a{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;padding:10px 0 11px;border-bottom:1px solid var(--linie);text-decoration:none;font-size:.92rem;line-height:1.35;color:var(--ink);font-weight:700}
+.ka-links a:hover{color:var(--gruen)}
+.ka-links span{font-weight:400;font-size:.84rem;color:var(--body)}
+.ka-klein{display:grid;grid-template-columns:minmax(0,23rem) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.ka-klein h2{font-size:clamp(1.75rem,2.7vw,2.2rem)}
+.ka-klein .ka-buehne{display:block;height:clamp(300px,34vw,430px);border:1px solid var(--linie)}
+.ka-klein canvas{pointer-events:none}
 .ka-chip{position:absolute;background:var(--papier);color:var(--ink);font-size:.84rem;line-height:1.2;padding:9px 13px}
 .ka-stufen{left:12px;top:12px;padding:0 5px;display:flex}
 .ka-stufen button{font:inherit;font-size:.86rem;border:0;background:none;color:var(--body);cursor:pointer;padding:0 9px;min-height:42px;position:relative}
@@ -554,22 +570,29 @@ footer a:hover{color:var(--gold)}
   min-height:38px;display:flex;align-items:center;gap:.5em}
 .ka-knoepfe button:hover{background:var(--ink);color:var(--papier)}
 .ka-knoepfe [hidden],.ka-quelle[hidden]{display:none}
-.ka-orte{grid-area:orte;list-style:none;margin:1.1rem 0 0;padding:0;border-top:1.5px solid var(--ink);align-self:start}
-.ka-orte button{width:100%;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:baseline;text-align:left;
-  background:none;border:0;border-bottom:1px solid var(--linie);padding:10px 0 11px;font:inherit;font-size:.92rem;line-height:1.4;
-  color:var(--body);cursor:pointer;position:relative}
-.ka-orte b{color:var(--ink)}
-.ka-orte span{grid-column:1/-1}
-.ka-orte i{font-style:normal;font-size:.78rem;color:var(--gruen)}
+.ka-gross{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:1.3rem}
+.ka-gross button{font:inherit;font-size:.88rem;line-height:1.35;text-align:left;background:none;border:0;padding:0;color:var(--body);cursor:pointer;display:block}
+.ka-gross svg,.ka-gross img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:9px}
+.ka-gross polygon{fill:none;stroke:var(--gold);vector-effect:non-scaling-stroke;stroke-width:3px}
+.ka-gross b{display:block;font-family:var(--d);font-weight:600;font-size:1.28rem;color:var(--ink)}
+.ka-gross button:hover b{color:var(--gruen)}
+.ka-tafel .ka-weitere{font-family:var(--t);font-size:1rem;font-weight:700;margin:1.9rem 0 .7rem}
+.ka-tafel .ka-weitere+ul{margin-top:0}
+.ka-orte{list-style:none;margin:1.2rem 0;padding:0;border-top:1.5px solid var(--ink)}
+.ka-orte button{width:100%;display:grid;grid-template-columns:84px 1fr;column-gap:14px;align-items:center;text-align:left;
+  background:none;border:0;border-bottom:1px solid var(--linie);padding:9px 0;min-height:64px;font:inherit;font-size:.92rem;line-height:1.35;
+  color:var(--body);cursor:pointer}
+.ka-orte .vs{width:84px;height:56px;aspect-ratio:auto}
+.ka-orte .leer{width:84px;height:56px;background:var(--gruen-soft);display:grid;place-items:center}
+.ka-orte .leer::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gruen)}
+.ka-orte b{color:var(--ink);display:block;font-size:1.02rem}
 .ka-orte button:hover b{color:var(--gruen)}
-.ka-orte button::before{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--gold);
-  transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
-.ka-orte button[aria-pressed="true"]::before{transform:none}
 .k-quelle{font-size:.76rem;color:var(--leise);margin:.8rem 0 0;max-width:none}
 @media(max-width:860px){
-  .ka{grid-template-columns:minmax(0,1fr);grid-template-areas:"kopf" "buehne" "orte"}
-  .ka-buehne{height:clamp(300px,88vw,460px);margin-inline:calc(-1*clamp(20px,4vw,44px));border-inline:0}
-  .ka-orte{border-top:0;margin-top:.3rem}
+  .ka-seite{display:flex;flex-direction:column-reverse;height:auto;min-height:0}
+  .ka-seite .ka-buehne{height:min(56svh,460px);min-height:320px;scroll-margin-top:66px}
+  .ka-tafel{overflow:visible;padding:22px clamp(20px,4vw,44px) 30px}
+  .ka-klein{grid-template-columns:minmax(0,1fr)}
   .ka-stufen{left:8px;top:8px;padding:0 2px}.ka-stufen button{padding:0 7px;font-size:.8rem}
   .ka-knoepfe{right:8px;top:8px}
 }
@@ -659,6 +682,7 @@ footer a:hover{color:var(--gold)}
     </a>
     <nav class="menu" id="menu" aria-label="Hauptmenü">
       <a href="#/projekte">Projekte</a>
+      <a href="#/wo-wir-arbeiten">Wo wir arbeiten</a>
       <a href="#/aktuelles">Aktuelles</a>
       <a href="#/ueber-uns">Über uns</a>
       <a class="b gold klein" href="#/spenden">Spenden</a>
@@ -691,6 +715,7 @@ footer a:hover{color:var(--gold)}
       <div>
         <h4>Verein</h4>
         <a href="#/ueber-uns">Über uns</a>
+        <a href="#/wo-wir-arbeiten">Wo wir arbeiten</a>
         <a href="#/vorstand">Vorstand</a>
         <a href="#/spenden/mitmachen">Mitmachen</a>
         <a href="#/spenden">Spenden &amp; Mitgliedschaft</a>
@@ -1562,27 +1587,16 @@ VIEWS['ueber-uns'] = () => `
   </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
-  <div class="ka">
-    <div class="ka-kopf">
+  <div class="ka-klein">
+    <div>
       <span class="kt gruen">Wo wir arbeiten</span>
       <h2>Die Provinz Sanguié in Burkina&nbsp;Faso</h2>
       <p>Sigmaringen und Réo liegen mehr als 4.000 Kilometer Luftlinie auseinander. Sanguié liegt im Zentrum von Burkina Faso, westlich der Hauptstadt Ouagadougou.</p>
+      <p><a class="b" href="#/wo-wir-arbeiten">Projektorte auf der Karte ansehen</a></p>
     </div>
-    <div class="ka-buehne" id="ka-buehne">
-      <canvas role="img" aria-label="Karte: von Sigmaringen über Burkina Faso und die Provinz Sanguié bis zu den Projektorten rund um Réo"></canvas>
-      <div class="ka-chip ka-stufen" role="group" aria-label="Kartenausschnitt"><button type="button" data-stufe="fern">Übersicht</button><button type="button" data-stufe="bf">Burkina Faso</button><button type="button" data-stufe="prov">Sanguié</button><button type="button" data-stufe="orte">Projektorte</button></div>
-      <div class="ka-chip ka-quelle" hidden></div>
-      <div class="ka-knoepfe"><div class="ka-zoom"><button type="button" class="ka-chip" id="ka-rein" aria-label="Karte vergrößern">+</button><button type="button" class="ka-chip" id="ka-raus" aria-label="Karte verkleinern">−</button></div></div>
-    </div>
-    <ul class="ka-orte" id="ka-orte">
-      <li><button type="button" data-ort="reo" aria-pressed="false"><b>Réo</b>${KARTE.bilder.reo?'<i>Luftbild</i>':''}<span>Frauenschule · Ausbildungszentrum · Sommerschule</span></button></li>
-      <li><button type="button" data-ort="wapa" aria-pressed="false"><b>Wapa</b><span>Erster Brunnen · Tiefbrunnen mit Wasserturm · Waldgarten</span></button></li>
-      <li><button type="button" data-ort="agrarschule" aria-pressed="false"><b>Agrarschule</b>${KARTE.bilder.agrarschule?'<i>Luftbild</i>':''}<span>Gelände rund 3&nbsp;ha, bei Réo</span></button></li>
-      <li><button type="button" data-ort="tukon" aria-pressed="false"><b>Tukon</b><span>Wasserpumpe</span></button></li>
-      <li><button type="button" data-ort="banakio" aria-pressed="false"><b>Banakio</b><span>Solar-Wasseranlage</span></button></li>
-    </ul>
+    <a class="ka-buehne" id="ka-buehne" data-still href="#/wo-wir-arbeiten" aria-label="Zur Karte der Projektorte"><canvas aria-hidden="true"></canvas></a>
   </div>
-  <p class="k-quelle">Ländergrenzen: Natural Earth (gemeinfrei). Provinzgrenze: geoBoundaries (CC&nbsp;BY&nbsp;4.0). Satellitenbild: enthält veränderte Copernicus-Sentinel-Daten 2025.${Object.keys(KARTE.bilder).length?' Luftbilder: Google Earth, ©&nbsp;Airbus, 17.05.2025.':''}</p>
+  <p class="k-quelle">Ländergrenzen: Natural Earth (gemeinfrei). Provinzgrenze: geoBoundaries (CC&nbsp;BY&nbsp;4.0).</p>
 </div></section>
 <section class="erde"><div class="wrap">
   <span class="kt hell">Newsletter</span>
@@ -1958,7 +1972,69 @@ VIEWS['datenschutz'] = () => `
   window.addEventListener('hashchange',zu);
 })();
 
-/* ---------- Karte auf „Über uns“ ----------
+/* ============ WO WIR ARBEITEN ============
+   Zuerst die beiden großen Projekte mit Luftbild, dann die übrigen Orte. Texte aus Register und
+   Projekttexten; Fotos nur, wo sie diesen Ort wirklich zeigen. `p` = Projekte an diesem Ort. */
+const ORTE = [
+  {id:'agrarschule', gross:true, t:'Agrarschule', u:'bei Réo · im Bau', img:'assets/beitraege/reise-november-2026/09.jpg', alt:'Die fertigen Unterrichtsräume der Agrarschule',
+   x:'Unser größtes laufendes Projekt: Auf rund 3 Hektar sollen junge Menschen in der Landwirtschaft ausgebildet werden. Die Unterrichtsräume sind seit November 2026 fertig, Zaun und Schutzmauer sind im Bau. Auf dem Gelände stehen 700 Bäume.',
+   p:['agrarschule','baeume-2024']},
+  {id:'frauenschule', gross:true, t:'Frauenschule', u:'in Réo · seit 2018', img:'assets/beitraege/reise-november-2026/10.jpg', alt:'Eine Absolventin mit ihrer neuen Nähmaschine',
+   x:'In unserem Ausbildungszentrum lernen Frauen Landwirtschaft, Handwerk, Lesen und Schreiben. Zum Zentrum gehören drei Unterrichtsräume.',
+   p:['ausbildungszentrum','seifenherstellung','textilfaerbung','sprachkurs-lele']},
+  {id:'wapa', t:'Wapa', u:'Brunnen, Wasserturm und Waldgarten', img:B.gaertner, alt:'Der Gärtner blickt über den Waldgarten in Wapa',
+   x:'Hier hat alles angefangen: 2016 wurde der erste Brunnen fertig, eine Idee von Bertrands Vater. Seit 2021 versorgt ein 81 Meter tiefer Brunnen mit Wasserturm das Dorf. Rund um den Turm ist ein Waldgarten entstanden.',
+   p:['wasser-fuer-wapa','tiefbrunnen','waldgarten','solaranlage','lagerraum-tierzucht','tropfenbewaesserung']},
+  {id:'banakio', t:'Banakio', u:'Solar-Wasseranlage', img:B.dorfWasser, alt:'Menschen aus dem Dorf an der neuen Wasserstelle',
+   x:'Seit Oktober 2025 liefert eine solarbetriebene Anlage Wasser. Christen und Muslime teilen sich die Wasserstelle und pflegen sie gemeinsam.', p:['wasser-banakio']},
+  {id:'tukon', t:'Tukon', u:'Wasserpumpe', x:'Nach Wapa erhielt Tukon unsere zweite Pumpe. Sie ist seit 2018 in Betrieb.', p:['pumpe-tukon']}
+];
+// Luftbild mit gelbem Umriss; ohne Luftbilder (Schalter in build.py) das Foto des Ortes
+function luftbild(o){
+  const b = KARTE.bilder[o.id]; if(!b) return `<img src="${o.img}" alt="">`;
+  const [w,h] = b.groesse, u = b.umriss, xs = u.filter((_,i)=>i%2===0), ys = u.filter((_,i)=>i%2);
+  // quadratischer Ausschnitt um den Umriss, innerhalb des Bildes
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), dx = Math.max(...xs)-x0, dy = Math.max(...ys)-y0, a = Math.min(h, w, Math.max(dx,dy)*1.2);
+  const l = Math.max(0,Math.min(w-a,x0+dx/2-a/2)), t = Math.max(0,Math.min(h-a,y0+dy/2-a/2));
+  return `<svg viewBox="${l} ${t} ${a} ${a}" aria-hidden="true"><image href="assets/karte/${b.datei}" width="${w}" height="${h}"/><polygon points="${b.umriss.join(' ')}"/></svg>`;
+}
+const ortsLinks = liste => `<ul class="ka-links">${liste.map(x=>REG.find(p=>p.slug===x)).map(p=>`<li><a href="#/projekt/${p.slug}">${p.t}<span>${p.j}</span></a></li>`).join('')}</ul>`;
+VIEWS['wo-wir-arbeiten'] = () => `
+<div class="ka-seite">
+  <div class="ka-tafel" id="ka-tafel">
+    <div id="ka-liste">
+      <h1>Wo wir arbeiten</h1>
+      <p>Alle unsere Projektorte liegen in der Provinz Sanguié in Burkina Faso, mehr als 4.000 Kilometer von Sigmaringen entfernt. Unsere beiden größten Projekte sind die Agrarschule und die Frauenschule.</p>
+      <div class="ka-gross">${ORTE.filter(o=>o.gross).map(o=>`
+        <button type="button" data-ort="${o.id}">${luftbild(o)}<b>${o.t}</b><span>${o.u}</span></button>`).join('')}
+      </div>
+      <h2 class="ka-weitere">Weitere Orte</h2>
+      <ul class="ka-orte">${ORTE.filter(o=>!o.gross).map(o=>`
+        <li><button type="button" data-ort="${o.id}">${o.img?vorschau(o.img):'<span class="leer"></span>'}<span><b>${o.t}</b>${o.u}</span></button></li>`).join('')}
+      </ul>
+      <h2 class="ka-weitere">Nicht auf der Karte</h2>
+      ${ortsLinks(['brunnen-drei-doerfer','sommerschule','corona-hilfsaktion','baumprojekt'])}
+      <p class="k-quelle">Ländergrenzen: Natural Earth (gemeinfrei). Provinzgrenze: geoBoundaries (CC&nbsp;BY&nbsp;4.0). Satellitenbild: enthält veränderte Copernicus-Sentinel-Daten 2025.${Object.keys(KARTE.bilder).length?' Luftbilder: Google Earth, ©&nbsp;Airbus, 17.05.2025.':''}</p>
+    </div>
+    <div id="ka-ort" hidden></div>
+  </div>
+  <div class="ka-buehne" id="ka-buehne">
+    <canvas role="img" aria-label="Karte: von Sigmaringen über Burkina Faso und die Provinz Sanguié bis zu den Projektorten rund um Réo"></canvas>
+    <div class="ka-chip ka-stufen" role="group" aria-label="Kartenausschnitt"><button type="button" data-stufe="fern">Übersicht</button><button type="button" data-stufe="bf">Burkina Faso</button><button type="button" data-stufe="prov">Sanguié</button><button type="button" data-stufe="orte">Projektorte</button></div>
+    <div class="ka-chip ka-quelle" hidden></div>
+    <div class="ka-knoepfe"><div class="ka-zoom"><button type="button" class="ka-chip" id="ka-rein" aria-label="Karte vergrößern">+</button><button type="button" class="ka-chip" id="ka-raus" aria-label="Karte verkleinern">−</button></div></div>
+  </div>
+</div>`;
+function ortsTafel(id){
+  const o = ORTE.find(x=>x.id===id), n = ORTE[(ORTE.indexOf(o)+1)%ORTE.length];
+  return `<button type="button" class="ka-zurueck" data-alle>‹ Alle Orte</button>
+    ${o.img?`<img class="ka-foto" src="${o.img}" alt="${o.alt}">`:''}
+    <h2 tabindex="-1">${o.t}</h2><p class="ka-unter">${o.u}</p><p>${o.x}</p>
+    ${ortsLinks(o.p)}
+    <div class="ka-weiter"><button type="button" data-ort="${n.id}">Nächster Ort: ${n.t} ›</button></div>`;
+}
+
+/* ---------- Karte ----------
    Eine durchgehende Karte in echten Koordinaten. Die Kamera (Mitte lon/lat, w = sichtbare
    Breite in Breitengraden) fliegt von Sigmaringen bis auf die Schuldächer; Umrisse, Orte und
    Luftbilder liegen dabei immer an ihrer wirklichen Stelle. Daten: werkzeug/karte.py */
@@ -1970,7 +2046,8 @@ function karteStarten(){
   const cv = buehne.querySelector('canvas'), c = cv.getContext('2d');
   const stufenKnoepfe = [...buehne.querySelectorAll('.ka-stufen button')], quelle = buehne.querySelector('.ka-quelle');
   const rein = document.getElementById('ka-rein'), raus = document.getElementById('ka-raus');
-  const zeilen = [...document.querySelectorAll('#ka-orte button')];
+  const still = 'still' in buehne.dataset;   // Bild ohne Bedienung auf „Über uns“
+  const tafel = document.getElementById('ka-tafel');
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = getComputedStyle(document.documentElement);
   const F = n => css.getPropertyValue('--'+n).trim();
@@ -1997,6 +2074,7 @@ function karteStarten(){
     // Rechts von den Punkten braucht die Beschriftung Platz, links etwas weniger
     const o = passend(gOrte,1), k = Math.cos(o.y*RAD);
     o.w = Math.max((gOrte[3]-gOrte[1])*1.55*W/H, (gOrte[2]-gOrte[0])*k*W/(W-240));
+    if(KARTE.landschaft){ const l=KARTE.landschaft.ecken; o.w=Math.min(o.w,(l[2]-l[0])*k*.88); }   // nicht über das Satellitenbild hinaus
     o.x += 36*o.w/W/k; o.y += 20*o.w/W; stopp.orte = o;   // oben liegt der Titel
     KARTE.orte.forEach(p => {
       const b = KARTE.bilder[p.id];
@@ -2063,7 +2141,7 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     return a;
   }
   // Quadratischer Bogen Sigmaringen → Réo
-  const A=KARTE.sigmaringen, Z=[ort.reo.lon,ort.reo.lat], M=[(A[0]+Z[0])/2-6,(A[1]+Z[1])/2];
+  const A=KARTE.sigmaringen, Z=[ort.frauenschule.lon,ort.frauenschule.lat], M=[(A[0]+Z[0])/2-6,(A[1]+Z[1])/2];
   const aufBogen = t => [0,1].map(i => (1-t)*(1-t)*A[i]+2*(1-t)*t*M[i]+t*t*Z[i]);
 
   function zeichne(){
@@ -2096,8 +2174,8 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     }
     KARTE.orte.forEach(o => {
       const b=KARTE.bilder[o.id]; if(!b) return;
-      if(lege(b.umgebung.datei, b.umgebung.ecken, 110, 280) > W*.12) imBild=o.id;
-      lege(b.datei, b.ecken, 30, 90);
+      if(lege(b.umgebung.datei, b.umgebung.ecken, W*.3, W*.5) > W*.3) imBild=o.id;
+      lege(b.datei, b.ecken, W*.1, W*.2);
       const x0=X(b.ecken[0]), y0=Y(b.ecken[3]), f=(X(b.ecken[2])-x0)/b.groesse[0], da=weich(kam.w/stopp[o.id].w,2.4,1.1), n=b.umriss.length;
       if(da<=0 || x0>W*2 || x0<-W*2 || y0>H*2 || y0<-H*2) return;
       const weg=() => { for(let i=0;i<n;i+=2) c[i?'lineTo':'moveTo'](x0+b.umriss[i]*f,y0+b.umriss[i+1]*f); c.closePath(); };
@@ -2135,12 +2213,12 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     // Projektorte
     const da=1-weich(w,1.8,4), namen=1-weich(w,stopp.orte.w*1.3,stopp.orte.w*2.6);
     KARTE.orte.forEach(o => {
-      const b=KARTE.bilder[o.id], p=b?(b.umgebung.ecken[2]-b.umgebung.ecken[0])*k*s*.3:0, a=da*(b?1-weich(p,36,64):1)*(aktiv&&aktiv!==o.id&&w>.02?.45:1);
-      const x=X(o.lon), y=Y(o.lat), an=aktiv===o.id, r=3+4*namen+(an?2:0);
-      mit(a, () => { if(an){ c.beginPath(); c.arc(x,y,r+5,0,7); c.strokeStyle=farbe.gold; c.lineWidth=2.5; c.stroke(); } if(landschaft) punkt(x,y,r+2,farbe.papier); punkt(x,y,r,farbe.gruen); });
-      const an2=da*(b?1-weich(p,W*.12,W*.25):1)*(aktiv&&aktiv!==o.id&&w>.02?.45:1);
+      const b=KARTE.bilder[o.id], p=b?(b.umgebung.ecken[2]-b.umgebung.ecken[0])*k*s*.3:0, a=da*(b?1-weich(p,W*.09,W*.16):1)*(aktiv&&aktiv!==o.id&&w>.02?.8:1);
+      const x=X(o.lon), y=Y(o.lat), an=aktiv===o.id, gross=!!b, r=3+(gross?6:4)*namen+(an?2:0);
+      mit(a, () => { if(an){ c.beginPath(); c.arc(x,y,r+5,0,7); c.strokeStyle=farbe.gold; c.lineWidth=2.5; c.stroke(); } if(landschaft) punkt(x,y,r+2,farbe.papier); punkt(x,y,r,gross?farbe.gold:farbe.gruen); });
+      const an2=da*(b?1-weich(p,W*.12,W*.25):1)*(aktiv&&aktiv!==o.id&&w>.02?.8:1);
       const v=o.seite==='l'?-1:1;
-      schrift(o.label,x+v*(Math.max(r,p/2)+(an?12:8)),y,{hof:landschaft,a:an2*namen,an:v<0?'right':'left',g:mobil?15:18});
+      schrift(o.label,x+v*(Math.max(r,p/2)+(an?12:8)),y,{hof:landschaft,a:an2*namen,an:v<0?'right':'left',g:(mobil?15:17)+(gross?(mobil?3:5):0)});
     });
 
     // Maßstab: zählt beim Flug von 1.000 km bis 20 m herunter
@@ -2155,17 +2233,27 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     const st = imBild ? null : w>Math.sqrt(stopp.fern.w*stopp.bf.w) ? 'fern' : w>Math.sqrt(stopp.bf.w*stopp.prov.w) ? 'bf' : w>Math.sqrt(stopp.prov.w*stopp.orte.w) ? 'prov' : 'orte';
     stufenKnoepfe.forEach(b => b.setAttribute('aria-current', b.dataset.stufe===st));
     const q = imBild ? KARTE.bilder[imBild].quelle : landschaft ? KARTE.landschaft.quelle : '';
-    quelle.hidden=!q; if(quelle.textContent!==q) quelle.textContent=q;
+    if(quelle) quelle.hidden=!q; if(quelle && quelle.textContent!==q) quelle.textContent=q;
   }
 
   /* --- Ablauf ---
-     Die Karte steht still, bis sie ganz zu sehen ist. Dann zeichnet sie einmal die Strecke und geht
-     langsam bis Burkina Faso, unabhängig vom Scrollen. Alles Weitere bestimmt der Besucher; wer vorher
-     klickt, zieht oder zoomt, übernimmt sofort. */
+     Die Karte beginnt bei den Projektorten und bewegt sich nur, wenn der Besucher es will. */
   const STUFEN=['fern','bf','prov','orte'];
-  let wo=ruhig?'bf':'fern', begonnen=ruhig, uhr=0, flug=null, sichtbar=false, raf=0, zuletzt=0;
-  function anfahrt(){ begonnen=true; flug={b:bahn(kam,stopp.bf),t:0,dauer:3.2,warten:1.7}; wo='bf'; knoepfe(); los(); }
-  function markiere(id){ aktiv=id; zeilen.forEach(z => z.setAttribute('aria-pressed', z.dataset.ort===id)); }
+  const start=adresse().split('/')[1];
+  let wo=still?'fern':ort[start]?start:'orte', flug=null, sichtbar=false, raf=0, zuletzt=0;
+  // Tafel neben der Karte: Liste aller Orte oder der gewählte Ort; die Adresse geht mit
+  function markiere(id, leise){
+    if(id===aktiv && !leise) return;
+    aktiv=id; if(!tafel) return;
+    const liste=document.getElementById('ka-liste'), einer=document.getElementById('ka-ort'), fokus=tafel.contains(document.activeElement);
+    const vorher=einer.dataset.id;
+    liste.hidden=!!id; einer.hidden=!id; einer.innerHTML=id ? ortsTafel(id) : ''; einer.dataset.id=id||''; tafel.scrollTop=0;
+    if(!leise){
+      history.replaceState(history.state,'','#/wo-wir-arbeiten'+(id?'/'+id:''));
+      const ziel=id ? einer.querySelector('h2') : vorher && liste.querySelector('[data-ort="'+vorher+'"]');
+      if(fokus && ziel) ziel.focus({preventScroll:true});
+    }
+  }
   // Nächste Stufe über bzw. unter dem jetzigen Ausschnitt; bei den Schulen erst Umgebung, dann Nahaufnahme
   const ohnePlus = id => id && id.replace('+','');
   function stufe(r){
@@ -2175,37 +2263,38 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     }
     const w=wo ? stopp[wo].w : kam.w;
     if(r<0) return [...STUFEN].reverse().find(n => stopp[n].w>w*1.15);
-    return STUFEN.find(n => stopp[n].w<w/1.15) || (KARTE.bilder.reo ? 'reo' : null);
+    return STUFEN.find(n => stopp[n].w<w/1.15) || (KARTE.bilder.frauenschule ? 'frauenschule' : null);
   }
-  function knoepfe(){ rein.disabled=!stufe(1); raus.disabled=!stufe(-1); }
-  function uebernehmen(){ clearTimeout(uhr); begonnen=true; bogen=1; flug=null; }
+  function knoepfe(){ if(still) return; rein.disabled=!stufe(1); raus.disabled=!stufe(-1); }
+  function uebernehmen(){ bogen=1; flug=null; }
   function gehe(id){
     if(!id) return;
-    uebernehmen(); wo=id; markiere(ort[ohnePlus(id)]?ohnePlus(id):null);
+    uebernehmen(); wo=id;
+    if(id==='fern' && !ruhig) bogen=0;   // die Strecke zeichnet sich nach dem Herauszoomen
+    markiere(ort[ohnePlus(id)]?ohnePlus(id):null);
     if(ruhig){ kam={...stopp[id]}; zeichne(); }
-    else { const b=bahn(kam,stopp[id]); flug={b,t:0,dauer:klemme(.35+b.S*.18,.45,1.1)}; los(); }
+    else { const b=bahn(kam,stopp[id]); flug={b,t:0,dauer:klemme(.4+b.S*.2,.5,1.3)}; los(); }
     knoepfe();
   }
   function schritt(jetzt){
     raf=0;
     const dt=Math.min(.1,Math.max(0,(jetzt-zuletzt)/1000)); zuletzt=jetzt;
-    if(begonnen && bogen<1) bogen=Math.min(1,bogen+dt/1.1);
-    if(flug && flug.warten>0) flug.warten-=dt;
-    else if(flug) flug.t=Math.min(1,flug.t+dt/flug.dauer);
+    if(!flug && bogen<1) bogen=Math.min(1,bogen+dt/1.1);
+    if(flug) flug.t=Math.min(1,flug.t+dt/flug.dauer);
     const e=flug ? flug.t*flug.t*(3-2*flug.t) : 1;
     if(flug) kam=e<1 ? flug.b.bei(e) : {...stopp[wo]};
     if(e>=1) flug=null;
     zeichne(); weiter();
   }
-  function weiter(){ if(!raf && sichtbar && (flug || (begonnen && bogen<1))) raf=requestAnimationFrame(schritt); }
+  function weiter(){ if(!raf && sichtbar && (flug || bogen<1)) raf=requestAnimationFrame(schritt); }
   function los(){ if(!raf){ zuletzt=performance.now(); weiter(); } }
-  rein.onclick = () => gehe(stufe(1));
-  raus.onclick = () => gehe(stufe(-1));
+  if(!still){ rein.onclick = () => gehe(stufe(1)); raus.onclick = () => gehe(stufe(-1)); }
   stufenKnoepfe.forEach(b => b.onclick = () => gehe(b.dataset.stufe));
-  zeilen.forEach(z => z.onclick = () => {
-    gehe(z.dataset.ort===aktiv ? 'orte' : z.dataset.ort);
+  if(tafel) tafel.onclick = e => {
+    const b=e.target.closest('[data-ort],[data-alle]'); if(!b) return;
+    gehe(b.dataset.ort || 'orte');
     buehne.scrollIntoView({block:'nearest', behavior:ruhig?'instant':'smooth'});
-  });
+  };
   // Punkte auf der Karte selbst sind auch anklickbar
   const treffer = e => {
     if(kam.w>stopp.orte.w*2.6 || kam.w<.02) return null;
@@ -2225,7 +2314,7 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
   };
 
   /* --- Von Hand: ziehen (Maus), zwei Finger (Handy), Strg/Trackpad-Zoom. Ein Finger und das Mausrad scrollen die Seite. --- */
-  function vonHand(){ uebernehmen(); wo=null; markiere(null); }
+  function vonHand(){ uebernehmen(); wo=null; }
   function schieben(dx,dy){ const q=W/kam.w; kam.x=klemme(kam.x-dx/q/Math.cos(kam.y*RAD),-20,22); kam.y=klemme(kam.y+dy/q,2,54); }
   function zoomen(f,mx,my){
     const nahAmBild=Object.values(KARTE.bilder).some(b => Math.abs(kam.x-(b.ecken[0]+b.ecken[2])/2)<.006 && Math.abs(kam.y-(b.ecken[1]+b.ecken[3])/2)<.006);
@@ -2268,7 +2357,7 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     if(wo) kam={...stopp[wo]};
     zeichne(); knoepfe();
   }
-  if(ruhig) bogen=1;
+  bogen=1; if(!still) markiere(ort[wo]?wo:null, true);
   const ro=new ResizeObserver(groesse); ro.observe(cv);
   groesse();
   Promise.all(['500 16px Fraunces','400 13px "Atkinson Hyperlegible"'].map(f => document.fonts.load(f))).then(zeichne);
@@ -2286,15 +2375,13 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
   // Bilder erst laden, wenn die Karte in die Nähe kommt
   const nah=new IntersectionObserver(es => { if(es.some(e=>e.isIntersecting)){ nah.disconnect();
 [KARTE.landschaft, ...Object.values(KARTE.bilder).flatMap(b => [b.umgebung,b])].forEach(b => laden(b.datei)); } }, {rootMargin:'600px'});
-  nah.observe(buehne);
+  if(!still) nah.observe(buehne);
   // Außerhalb des Bildes ruht die Karte
   const io=new IntersectionObserver(es => {
-    const e=es[es.length-1]; sichtbar=e.intersectionRatio>.1; los();
-    clearTimeout(uhr);
-    if(!begonnen && e.intersectionRect.height>=Math.min(H,innerHeight-70)*.97) uhr=setTimeout(anfahrt,350);
-  }, {threshold:[0,.1,.3,.5,.6,.7,.75,.8,.85,.9,.94,.98,1]});
+    sichtbar=es[es.length-1].isIntersecting; los();
+  });
   io.observe(buehne);
-  karteEnde=() => { cancelAnimationFrame(raf); raf=1; sichtbar=false; clearTimeout(uhr); ro.disconnect(); io.disconnect(); nah.disconnect(); };
+  karteEnde=() => { cancelAnimationFrame(raf); raf=1; sichtbar=false; ro.disconnect(); io.disconnect(); nah.disconnect(); };
 }
 
 /* ---------- Router ---------- */
