@@ -139,7 +139,7 @@ def entfernung(a, b):
 ORTE = [
     # Réo: Koordinate der Frauenschule, von Noah am 23.12.2026 geschickt.
     {"name": "Réo", "label": "Réo · Frauenschule", "lat": 12.318975, "lon": -2.462366, "fest": True,
-     "was": "Frauenschule · Ausbildungszentrum · Agrarschule · Kinder-Academy · Sommerschule",
+     "was": "Frauenschule · Ausbildungszentrum · Agrarschule · Sommerschule",
      "anker": "start", "dx": 16, "dy": 24},
     # Agrarschule: Schwerpunkt der Parzelle aus dem Lageplan (vorläufig, von Hand
     # abgelesene GPS-Werte, UTM 30N), von Noah am 23.12.2026 geschickt.
