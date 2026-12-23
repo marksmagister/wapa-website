@@ -141,9 +141,10 @@ ORTE = [
     {"name": "Réo", "label": "Réo · Frauenschule", "lat": 12.318975, "lon": -2.462366, "fest": True,
      "was": "Frauenschule · Ausbildungszentrum · Agrarschule · Kinder-Academy · Sommerschule",
      "anker": "start", "dx": 14, "dy": -6},
-    {"name": "Wapa", "lat": 12.268, "lon": -2.548, "fest": False,
+    # Wapa: Standort des Waldgartens am Wasserturm, von Noah am 23.12.2026 geschickt.
+    {"name": "Wapa", "label": "Wapa · Waldgarten", "lat": 12.374374, "lon": -2.490352, "fest": True,
      "was": "Erster Brunnen · Tiefbrunnen mit Wasserturm · Waldgarten",
-     "anker": "end", "dx": -14, "dy": 16},
+     "anker": "start", "dx": 14, "dy": -6},
     {"name": "Tukon", "lat": 12.382, "lon": -2.542, "fest": False,
      "was": "Wasserpumpe", "anker": "end", "dx": -14, "dy": -4},
     {"name": "Banakio", "lat": 12.205, "lon": -2.501, "fest": False,
