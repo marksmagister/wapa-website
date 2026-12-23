@@ -66,7 +66,7 @@ Was jetzt am meisten zählt, weil es öffentlich sichtbar ist:
 | B13 | **Agrarschule** | ◐ | Als größtes laufendes Vorhaben aufgenommen. Aktuelle Finanzierung noch zu bestätigen, keine Summe veröffentlicht. |
 | B14 | **Mitgliedsbeitrag** | ⬜ | 23.12.2026, ersetzt die bisherige Regelung im Entwurf. 25/50/100 € oder eigener Jahresbeitrag, ohne Mindestbetrag. Klären, ob die Mitgliederversammlung nach § 8 noch förmlich darüber beschließen muss. |
 | B16 | **Unterrichtsraum** | ⬜ | Prüfen, ob der veröffentlichte Preis von 3.600 € pro Unterrichtsraum wegen der Inflation angepasst werden muss. Bis dahin bleibt er sichtbar. |
-| B18 | **Beitrittserklärung** | ◐ | HTML-Vorlage am 23.12.2026 angepasst. Noah erzeugt das ausfüllbare PDF neu. |
+| B18 | **Beitrittserklärung** | ◐ | Am 23.12.2026 angepasst, PDF neu erzeugt. Beschluss zum Beitrag offen (B14). |
 | B19 | **Vereinsregisternummer ins Impressum** | ⬜ | Registergericht und VR-Nummer fehlen im Impressum (Arbeitsnotiz dort seit 10.12.2026). Beim Vorstand erfragen. |
 | B17 | **Serverraum** | ✅ | Gebaut und heute Verkaufsraum der Frauenschule. |
 
@@ -80,6 +80,23 @@ Was jetzt am meisten zählt, weil es öffentlich sichtbar ist:
 ---
 
 ## Erledigt
+
+**B16 · Unterrichtsraum** — entschieden 16.12.2026 (Noah): überall **3.600 €**.
+Die 3.050 € aus der ersten Bauphase 2018 stehen nicht mehr auf der Seite; die
+Gesamtsumme 10.600 € für drei Räume plus Sanitär bleibt als Geschichte stehen.
+*23.12.2026: Preis wegen Inflation erneut zu prüfen, siehe B16 oben.*
+
+**B18 · Beitrittserklärung** — erledigt 16.12.2026 (Noah). Das PDF nennt jetzt den
+Mindestbeitrag von 12 € im Jahr und bietet 25/50/100 € oder einen eigenen Betrag
+an — bewusst höher verankert. Es ist am Rechner ausfüllbar (Unterschrift von Hand).
+Das unterschriebene Mandat per Foto oder Scan zurückzuschicken bleibt so; der
+Verein macht das seit Jahren.
+*23.12.2026: PDF ohne Mindestbeitrag neu erzeugt.*
+
+**B14 · Mitgliedsbeitrag** — umgesetzt 10.12.2026 als Mindestbeitrag **12 € im
+Jahr** („beschlossene 12 EUR“, Commit zum Livebetrieb). Die Stufen 25/50/100 €
+stehen nicht mehr auf der Seite, wohl aber noch im PDF (B18).
+*Ersetzt durch das Feedback vom 23.12.2026, siehe B14 oben (Mitgliederversammlung offen).*
 
 **C2 · Domain und DNS** — erledigt 10.12.2026. gemeinsamfuerwapa.de (Strato)
 zeigt auf GitHub Pages; die Seite ist dort live. Die `CNAME`-Datei im Repo
