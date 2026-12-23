@@ -137,8 +137,9 @@ def entfernung(a, b):
 # die Signatur von selbst und der Warnhinweis verschwindet, sobald keiner mehr
 # offen ist. Kein zweites Dokument, das veralten kann.
 ORTE = [
-    {"name": "Réo", "lat": 12.317, "lon": -2.470, "fest": True,
-     "was": "Ausbildungszentrum · Agrarschule · Kinder-Academy · Sommerschule",
+    # Réo: Koordinate der Frauenschule, von Noah am 23.12.2026 geschickt.
+    {"name": "Réo", "label": "Réo · Frauenschule", "lat": 12.318975, "lon": -2.462366, "fest": True,
+     "was": "Frauenschule · Ausbildungszentrum · Agrarschule · Kinder-Academy · Sommerschule",
      "anker": "start", "dx": 14, "dy": -6},
     {"name": "Wapa", "lat": 12.268, "lon": -2.548, "fest": False,
      "was": "Erster Brunnen · Tiefbrunnen mit Wasserturm · Waldgarten",
@@ -305,7 +306,7 @@ def karte_nah(b=520, h=620):
             teile.append('<circle cx="%.1f" cy="%.1f" r="6" class="k-pkt-frei"/>' % (x, y))
             teile.append('<circle cx="%.1f" cy="%.1f" r="1.7" class="k-pkt-kern"/>' % (x, y))
         teile.append('<text x="%.1f" y="%.1f" class="k-ort halo" text-anchor="%s">%s</text>'
-                     % (tx, ty, o["anker"], o["name"]))
+                     % (tx, ty, o["anker"], o.get("label", o["name"])))
     # Maßstabsbalken. Eine Fläche ohne Maßstab wird automatisch als Land gelesen;
     # 20 km daneben rücken die Größenordnung sofort zurecht.
     km = 20.0
