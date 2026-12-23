@@ -593,7 +593,7 @@ footer a:hover{color:var(--gold)}
         <a href="#/presse">Pressestimmen</a>
         <a href="#/partner">Partner</a>
         <a href="#/burkina-faso">Wapa und Burkina Faso</a>
-        <a href="#/ueber-uns">Newsletter</a>
+        <a href="#/aktuelles/newsletter">Newsletter</a>
       </div>
       <div>
         <h4>Kontakt</h4>
@@ -1288,7 +1288,7 @@ VIEWS['aktuelles'] = () => `
 <div class="kopf"><div class="wrap">
   <span class="kt gruen">Aktuelles</span>
   <h1 style="font-size:clamp(2.1rem,4.2vw,3.2rem)">Berichte aus Sanguié</h1>
-  <p class="lede">Mehrmals im Jahr berichten wir, was aus den Projekten geworden ist. Wer nichts verpassen will, abonniert den Newsletter.</p>
+  <p class="lede">Mehrmals im Jahr berichten wir, was aus den Projekten geworden ist. Wer nichts verpassen will, abonniert den <a href="#/aktuelles/newsletter" style="text-decoration:underline">Newsletter</a>.</p>
 </div></div>
 <section style="padding-top:2.6rem"><div class="wrap">
   <a class="lead" href="#/aktuelles/${NEWS[0].slug}">
@@ -1300,7 +1300,22 @@ VIEWS['aktuelles'] = () => `
     </div>
   </a>
   <div class="liste">${NEWS.slice(1).map(zl).join('')}</div>
-  </div></section>`;
+  </div></section>
+<section class="erde" id="newsletter"><div class="wrap">
+  <span class="kt hell">Newsletter</span>
+  <h2>E-Mail bei neuen Beiträgen</h2>
+  <form method="POST" action="https://46c3791c.sibforms.com/serve/MUIFADgoRMRC0N8ox1SCFs-0vRGix8U1Uuz1H9P-8NRkPKuh6gdI3qPOstOnWxejq5H0YxKUfGZ8OLkNsseg93rxs51wF52lsqCAUrx3zL2vaTJ9YjfaJgEMOnLjJ4aHc6zIKGggs9hoLH13Tz2qmNlOD7OdXygUak_ZoxplvyeukqvknvR9-JuqF37kxfH89k8x4N4NTWvdomO_OQ==">
+    <p style="font-size:.95rem;max-width:40rem">Mit „Newsletter abonnieren“ willige ich ein, dass Gemeinsam für Wapa e. V. mir über Brevo neue Beiträge per E-Mail schickt. Erst nach Klick auf den Bestätigungslink beginnt der Versand. Ich willige auch ein, dass Brevo zur Erfolgsmessung über Zählpixel und markierte Links Kennungen auf meinem Gerät speichert oder ausliest und Öffnungen und Klicks meiner Adresse zuordnet (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Beide Einwilligungen kann ich jederzeit für die Zukunft per E-Mail an den Verein widerrufen. Den Newsletter kann ich auch über den Abmeldelink abbestellen. <a href="#/datenschutz" style="text-decoration:underline">Datenschutzerklärung</a></p>
+    <label for="newsletter-email">E-Mail-Adresse</label>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin:.4rem 0 .8rem">
+      <input id="newsletter-email" name="EMAIL" type="email" autocomplete="email" required
+        style="font:inherit;padding:.5rem .8rem;width:min(100%,24rem);min-width:0;border:0;border-radius:2px">
+      <input type="text" name="email_address_check" value="" hidden tabindex="-1" autocomplete="off">
+      <input type="hidden" name="locale" value="de">
+      <button class="b gold" type="submit">Newsletter abonnieren</button>
+    </div>
+  </form>
+</div></section>`;
 
 /* ============ EINZELNER BEITRAG ============ */
 VIEWS['beitrag'] = (slug) => {
@@ -1408,7 +1423,7 @@ VIEWS['ueber-uns'] = () => `
   <h2 style="max-width:18ch">Mehrmals im Jahr, und sonst nie</h2>
   <p style="color:#E3CDBD;max-width:34rem">Wir berichten über den Stand der Projekte und zeigen, was dank Ihrer Unterstützung möglich war. Zuletzt erschienen: 1/2024, 2/2023, 1/2023.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:1.4rem">
-    <a class="b gold" href="mailto:info@gemeinsamfuerwapa.de">Newsletter abonnieren</a>
+    <a class="b gold" href="#/aktuelles/newsletter">Newsletter abonnieren</a>
     <a class="b hell" href="mailto:info@gemeinsamfuerwapa.de">Mitglied werden</a>
   </div>
 </div></section>`;
@@ -1461,9 +1476,10 @@ ${spendenBlock()}
     <div class="pz"><div class="b1">Frei</div><div class="b2">Eigener Monatsbeitrag</div></div>
   </div>
   <div class="dl" style="margin-top:1.8rem;max-width:34rem">
-    <a href="assets/dokumente/Wapa-Beitrittserklaerung-2026.pdf"><b>Beitrittserklärung</b><span>PDF · am Rechner ausfüllen oder ausdrucken, dann an info@gemeinsamfuerwapa.de</span></a>
+    <a href="assets/dokumente/Wapa-Beitrittserklaerung-2026.pdf"><b>Beitrittserklärung</b><span>PDF · am Rechner ausfüllen oder ausdrucken</span></a>
   </div>
-  </div></section>
+  <p>Mit dem SEPA-Mandat erlauben Sie uns, den Jahresbeitrag wiederkehrend einzuziehen. Bitte unterschreiben Sie den Antrag und lassen Sie das Mandat vom Kontoinhaber unterschreiben. Wegen der Bankdaten empfehlen wir den Postweg. E-Mails an info@gemeinsamfuerwapa.de gehen samt Anlagen auch an private Postfächer und an Gmail. <a href="#/datenschutz" style="text-decoration:underline">Datenschutz bei Beitritt und Einzug (Nr. 5 und 6)</a></p>
+</div></section>
 
 <section class="erde"><div class="wrap">
   <span class="kt hell">Mitmachen</span>
@@ -1644,10 +1660,11 @@ VIEWS['satzung'] = () => `
   <p>Zusätzlich zur rechtlich bindenden Vereinssatzung haben wir uns auf ein Grundsatzprogramm geeinigt. Es stellt die Prinzipien und Werte dar und erläutert die Arbeitsweise sowie die Kriterien für Auswahl und Durchführung von Projekten.</p>
   <p>Von jedem Vereinsmitglied wird erwartet, sich mit diesen Werten identifizieren zu können. Selbstverständlich unterziehen wir auch unser Manifest einem ständigen demokratischen Diskussions- und Änderungsprozess.</p>
   <div class="dl">
-    <a href="assets/dokumente/Satzung-2021.pdf"><b>Vereinssatzung 2021</b><span>PDF · rechtlich bindend</span></a>
+    <a href="assets/dokumente/Satzung-2021.pdf"><b>Vereinssatzung 2021</b><span>PDF · Fassung 2021</span></a>
     <a href="assets/dokumente/Manifest.pdf"><b>Manifest</b><span>PDF · Prinzipien und Arbeitsweise</span></a>
     <a href="assets/dokumente/Wapa-Beitrittserklaerung-2026.pdf"><b>Beitrittserklärung</b><span>PDF · am Rechner ausfüllen oder ausdrucken</span></a>
   </div>
+  <p>Mit dem SEPA-Mandat erlauben Sie uns, den Jahresbeitrag wiederkehrend einzuziehen. Bitte unterschreiben Sie den Antrag und lassen Sie das Mandat vom Kontoinhaber unterschreiben. Wegen der Bankdaten empfehlen wir den Postweg. E-Mails an info@gemeinsamfuerwapa.de gehen samt Anlagen auch an private Postfächer und an Gmail. <a href="#/datenschutz" style="text-decoration:underline">Datenschutz bei Beitritt und Einzug (Nr. 5 und 6)</a></p>
   <h2>Vorstand</h2>
   <div class="preise" style="max-width:34rem">
     <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Kienewoyi Bertrand Bazie</div><div class="b2">Vorsitzender</div></div>
@@ -1659,7 +1676,7 @@ VIEWS['satzung'] = () => `
 /* ============ IMPRESSUM ============ */
 VIEWS['impressum'] = () => `
 <div class="kopf"><div class="wrap" style="max-width:44rem;margin-inline:auto">
-  <span class="kt gruen">Angaben gemäß § 5 DDG</span>
+  <span class="kt gruen">Angaben gemäß § 5 DDG und § 18 MStV</span>
   <h1 style="font-size:clamp(2rem,3.8vw,2.9rem)">Impressum</h1>
 </div></div>
 <section style="padding-top:2rem"><div class="wrap"><div class="artikel">
@@ -1675,7 +1692,7 @@ VIEWS['impressum'] = () => `
      E-Mail: <a href="mailto:info@gemeinsamfuerwapa.de" style="text-decoration:underline">info@gemeinsamfuerwapa.de</a></p>
   <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
   <p>Kienewoyi Bertrand Bazie, Römerweg 2, 72488 Sigmaringen</p>
-  <h2>Streitschlichtung</h2>
+  <h2>Streitschlichtung nach § 36 VSBG</h2>
   <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
   <h2>Haftung für Inhalte und Links</h2>
   <p>Für eigene Inhalte auf diesen Seiten sind wir nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen.</p>
@@ -1689,35 +1706,42 @@ VIEWS['datenschutz'] = () => `
 <div class="kopf"><div class="wrap" style="max-width:44rem;margin-inline:auto">
   <span class="kt gruen">Datenschutz</span>
   <h1 style="font-size:clamp(2rem,3.8vw,2.9rem)">Datenschutzerklärung</h1>
-  <p class="lede">Kurz gesagt: Diese Website setzt keine Cookies, erkennt niemanden wieder und bindet keine Inhalte von Google, Facebook oder ähnlichen Diensten ein. Wie oft die Seiten aufgerufen werden, zählen wir mit GoatCounter, ohne IP-Adressen zu speichern.</p>
+  <p class="lede">Diese Website setzt keine Cookies. Wir zählen Seitenaufrufe mit GoatCounter. Beim Newsletter erfassen wir Öffnungen und Klicks.</p>
 </div></div>
 <section style="padding-top:2rem"><div class="wrap"><div class="artikel">
   <h2>1. Verantwortlicher</h2>
-  <p>Gemeinsam für Wapa e.&nbsp;V., vertreten durch den Vorsitzenden Kienewoyi Bertrand Bazie<br>
+  <p>Gemeinsam für Wapa e.&nbsp;V., vertreten durch den Vorstand<br>
      Römerweg 2, 72488 Sigmaringen<br>
      E-Mail: <a href="mailto:info@gemeinsamfuerwapa.de" style="text-decoration:underline">info@gemeinsamfuerwapa.de</a></p>
-  <p>Einen Datenschutzbeauftragten haben wir nicht bestellt; dazu sind wir als kleiner Verein nicht verpflichtet.</p>
-
   <h2>2. Hosting und Server-Protokolle</h2>
   <p>Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf einer Seite übermittelt Ihr Browser technisch notwendige Daten an den Server von GitHub, insbesondere Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse, die zuvor besuchte Seite (Referrer) sowie Angaben zu Browser und Betriebssystem. GitHub verarbeitet diese Daten, um die Seite auszuliefern und die Sicherheit des Dienstes zu gewährleisten, und speichert sie in Server-Protokollen. Wir selbst haben auf diese Protokolle keinen Zugriff und werten sie nicht aus.</p>
-  <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer sicheren und kostenlosen Bereitstellung der Website. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Näheres: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" style="text-decoration:underline">Datenschutzerklärung von GitHub</a>.</p>
+  <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer sicheren und kostenlosen Bereitstellung der Website. Eine Übermittlung in die USA ist möglich. GitHub beschreibt seine Speicherfristen und die Grundlagen internationaler Übermittlungen in seiner <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" style="text-decoration:underline">Datenschutzerklärung</a>.</p>
 
   <h2>3. Besucherstatistik mit GoatCounter, keine Cookies</h2>
-  <p>Um zu erfahren, wie viele Menschen unsere Website besuchen und welche Beiträge gelesen werden, nutzen wir GoatCounter, einen Dienst von Martin Tournoij, Irland (<a href="https://www.goatcounter.com/help/privacy" style="text-decoration:underline">Datenschutzhinweise von GoatCounter</a>). Beim Aufruf einer Seite lädt Ihr Browser ein kleines Skript von gc.zgo.at und meldet GoatCounter die aufgerufene Seite und die zuvor besuchte Seite (Referrer). GoatCounter leitet daraus Browser und Betriebssystem, Sprache, Bildschirmbreite und das Land ab, aus dem der Aufruf kommt, und speichert nur diese Angaben, zusammengefasst nach Stunde und Tag. Ihre IP-Adresse und die vollständige Browserkennung werden nicht gespeichert; damit ein Besuch nicht mehrfach gezählt wird, hält GoatCounter sie höchstens acht Stunden im Arbeitsspeicher. Die Daten liegen auf Servern der Hetzner Online GmbH in Deutschland und Finnland. Wir sehen nur zusammengefasste Zahlen und können einzelne Besucher nicht erkennen.</p>
-  <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt darin, zu verstehen, welche Inhalte unsere Mitglieder und Unterstützer erreichen. Sie können widersprechen, indem Sie in Ihrem Browser JavaScript für gc.zgo.at sperren oder einen Inhaltsblocker verwenden; die Website funktioniert dann unverändert.</p>
-  <p>Wir setzen keine Cookies und keine weiteren Analyse- oder Tracking-Werkzeuge ein. Schriften, Bilder und Dokumente werden von derselben Adresse geladen wie die Website selbst; es werden keine weiteren Inhalte von Drittanbietern (etwa Google Fonts, Karten, Videos oder Social-Media-Plugins) eingebunden.</p>
-
+  <p>Um zu erfahren, wie viele Menschen unsere Website besuchen und welche Beiträge gelesen werden, nutzen wir GoatCounter, einen Dienst von Martin Tournoij, Irland (<a href="https://www.goatcounter.com/help/privacy" style="text-decoration:underline">Datenschutzhinweise von GoatCounter</a>). Beim Aufruf einer Seite lädt Ihr Browser ein kleines Skript von gc.zgo.at und meldet GoatCounter die aufgerufene Seite und die zuvor besuchte Seite (Referrer). Das Skript liest die Bildschirmbreite aus. GoatCounter ermittelt Browser, Betriebssystem, Sprache und das Land, aus dem der Aufruf kommt, und erstellt daraus Statistiken nach Stunde und Tag. Ihre IP-Adresse und die vollständige Browserkennung werden laut Anbieter nicht in der Statistikdatenbank gespeichert. Damit ein Besuch nicht mehrfach gezählt wird, hält GoatCounter sie höchstens acht Stunden im Arbeitsspeicher. Die Daten liegen auf Servern der Hetzner Online GmbH in Deutschland und Finnland. Wir sehen nur zusammengefasste Zahlen und können einzelne Besucher nicht erkennen.</p>
+  <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt darin, zu verstehen, welche Inhalte unsere Mitglieder und Unterstützer erreichen. Sie können die Zählung technisch verhindern, indem Sie in Ihrem Browser JavaScript für gc.zgo.at sperren oder einen Inhaltsblocker verwenden; die Website funktioniert dann unverändert.</p>
   <h2>4. Links zu anderen Websites</h2>
   <p>Wir verlinken unter anderem auf Facebook, Instagram, LinkedIn und Presseartikel. Erst wenn Sie einen solchen Link anklicken, verlassen Sie unsere Website; für die Verarbeitung Ihrer Daten dort ist der jeweilige Anbieter verantwortlich.</p>
 
   <h2>5. Kontakt per E-Mail oder Telefon</h2>
-  <p>Wenn Sie uns schreiben oder anrufen, verarbeiten wir Ihre Angaben (etwa Name, E-Mail-Adresse, Inhalt der Nachricht), um Ihr Anliegen zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um eine Mitgliedschaft oder eine Spende geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Wir löschen die Daten, wenn sie für den Zweck nicht mehr nötig sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+  <p>Wenn Sie uns schreiben oder anrufen, verarbeiten wir Ihre Angaben (etwa Name, E-Mail-Adresse, Inhalt der Nachricht), um Ihr Anliegen zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit dies für einen Vertrag mit Ihnen oder dessen Anbahnung auf Ihre Anfrage nötig ist. Sonst liegt unser berechtigtes Interesse darin, Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen die Daten, wenn sie für den Zweck nicht mehr nötig sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+
+  <p>Strato betreibt unsere E-Mail-Postfächer. Nachrichten an info@gemeinsamfuerwapa.de werden mit allen Anhängen an private Postfächer von Vorstandsmitgliedern und Helfenden sowie an ein Gmail-Konto weitergeleitet. Auch die jeweiligen Mailanbieter verarbeiten die Nachrichten. Dabei können Daten in die USA gelangen. Für Unterlagen mit Bankdaten empfehlen wir den Postweg.</p>
 
   <h2>6. Spenden und Mitgliedschaft</h2>
-  <p>Für Spenden per Überweisung verarbeiten wir die Angaben, die uns Ihre Bank übermittelt, und – wenn Sie eine Zuwendungsbestätigung wünschen – Ihre Anschrift. Für die Mitgliedschaft verarbeiten wir die Angaben aus der Beitrittserklärung zur Verwaltung der Mitgliedschaft und zum Beitragseinzug. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und c DSGVO; steuerrechtliche Aufbewahrungsfristen (bis zu zehn Jahre) gehen der Löschung vor. Wir geben diese Daten nicht an Dritte weiter, außer an unsere Bank und, soweit gesetzlich vorgeschrieben, an Behörden.</p>
+  <p>Für Spenden per Überweisung verarbeiten wir die Angaben, die uns Ihre Bank übermittelt, und – wenn Sie eine Zuwendungsbestätigung wünschen – Ihre Anschrift. Wir bearbeiten die Spende auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO.</p>
+  <p>Das PDF füllen Sie bei sich aus. Erst mit der Rücksendung erhalten wir Ihre Angaben. Für Antrag und Mitgliedschaft brauchen wir Name und Anschrift, für den jährlichen Einzug Beitrag, Kontodaten und unterschriebenes Mandat (Art. 6 Abs. 1 lit. b DSGVO). Ohne diese Angaben können wir den Antrag bzw. den Einzug nicht bearbeiten. Kontaktangaben dienen Rückfragen, die Telefonnummer ist freiwillig. Bei einem abweichenden Kontoinhaber verarbeiten wir dessen Angaben aus dem Mandat im berechtigten Interesse am vereinbarten Beitragseinzug (Art. 6 Abs. 1 lit. f DSGVO).</p>
+  <p>Die beteiligten Banken erhalten die nötigen Zahlungsdaten. Bei Rücksendung per E-Mail gilt auch Nr. 5. Wir löschen die Daten, wenn wir sie für Antrag, Mitgliedschaft und Zahlungsabwicklung nicht mehr benötigen. Gesetzliche Nachweis-, Aufbewahrungs- und Auskunftspflichten gegenüber Behörden bleiben bestehen (Art. 6 Abs. 1 lit. c DSGVO, insbesondere § 147 AO, je nach Unterlage sechs, acht oder zehn Jahre).</p>
 
-  <h2>7. Ihre Rechte</h2>
+  <h2>7. Newsletter</h2>
+  <p>Für den Newsletterversand nutzen wir Brevo. Erst wenn Sie das Anmeldeformular absenden, werden Daten an Brevo übermittelt. Laut <a href="https://www.brevo.com/legal/privacypolicy/" style="text-decoration:underline">Datenschutzerklärung von Brevo</a> setzt Brevo Dienstleister innerhalb und außerhalb der EU ein.</p>
+  <p>Beim Absenden gehen Ihre E-Mail-Adresse und technische Verbindungsdaten wie die IP-Adresse an Brevo (sibforms.com). Ohne Adresse und Bestätigung über den Link in der ersten E-Mail erhalten Sie keinen Newsletter (Double-Opt-in). Zur Erfolgsmessung erfassen wir über nachgeladene Bilder und markierte Links, welche Nachrichten geöffnet und welche Links angeklickt werden. Dabei können Kennungen auf Ihrem Gerät gespeichert oder ausgelesen werden.</p>
+  <p>Der Versand setzt Ihre Einwilligung voraus (Art. 6 Abs. 1 lit. a DSGVO, § 7 UWG). Auch die Erfolgsmessung beruht auf Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und für Gerätezugriffe § 25 Abs. 1 TDDDG). Sie können Ihre Einwilligung jederzeit per E-Mail an uns widerrufen, den Versand auch über den Abmeldelink. Die Rechtmäßigkeit der bisherigen Verarbeitung bleibt unberührt.</p>
+  <p>Für den Versand benötigen wir Ihre Adresse bis zur Abmeldung, für die Auswertung die Messdaten bis zum Abschluss der jeweiligen Auswertung, längstens bis zum Widerruf. Nachweise zu Anmeldung und Bestätigung brauchen wir, solange wir die Einwilligung belegen müssen (Art. 6 Abs. 1 lit. c und Art. 7 Abs. 1 DSGVO).</p>
+
+  <h2>8. Ihre Rechte</h2>
   <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21). Eine formlose E-Mail an uns genügt.</p>
+  <p><strong>Sie können aus Gründen Ihrer besonderen Situation jederzeit einer Verarbeitung aufgrund berechtigter Interessen widersprechen. Gegen Direktwerbung können Sie jederzeit ohne Begründung Widerspruch einlegen.</strong> Schreiben Sie uns dazu per Post oder E-Mail.</p>
   <p>Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, für uns zuständig ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart.</p>
 
   <p style="color:var(--leise);font-size:.9rem;margin-top:2rem">Stand: Dezember 2026</p>
@@ -1770,7 +1794,9 @@ function render(){
   // landet weiterhin an der richtigen Stelle.
   if(teile[0]==='mitmachen'){ location.replace('#/spenden'); return; }
   let out;
-  if(teile[0]==='aktuelles' && teile[1]) out = VIEWS['beitrag'](decodeURIComponent(teile[1]));
+  const newsletter = h === 'aktuelles/newsletter';
+  if(newsletter) out = VIEWS['aktuelles']();
+  else if(teile[0]==='aktuelles' && teile[1]) out = VIEWS['beitrag'](decodeURIComponent(teile[1]));
   else if(teile[0]==='projekt' && teile[1]) out = VIEWS['projekt'](decodeURIComponent(teile[1]));
   else if(teile[0]==='projekte' && teile[1]) { filter = decodeURIComponent(teile[1]); out = VIEWS['projekte'](); }
   else { if(teile[0]==='projekte') filter='Alle'; out = (VIEWS[teile[0]] || VIEWS[''])(); }
@@ -1780,7 +1806,8 @@ function render(){
     a.classList.toggle('on', a.getAttribute('href') === '#/'+ziel && ziel!=='');
   });
   document.getElementById('menu').classList.remove('auf');
-  window.scrollTo(0,0);
+  if(newsletter) document.getElementById('newsletter').scrollIntoView({block:'center', behavior:'instant'});
+  else window.scrollTo(0,0);
   zaehle();
 }
 
