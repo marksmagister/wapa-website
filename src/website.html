@@ -51,7 +51,6 @@
   --t:'Atkinson Hyperlegible',system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--papier);color:var(--body);font-family:var(--t);font-size:17.5px;line-height:1.62;-webkit-font-smoothing:antialiased;font-synthesis:none}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -109,7 +108,9 @@ header{position:sticky;top:0;z-index:60;background:rgba(251,246,238,.93);
 .menu a{text-decoration:none;font-size:.9rem;color:var(--body);padding:6px 0;
   border-bottom:1.5px solid transparent}
 .menu a:hover,.menu a.on{color:var(--ink);border-color:var(--gruen)}
-.burger{display:none;background:none;border:0;font-size:1.3rem;cursor:pointer;color:var(--ink)}
+.burger{display:none;background:none;border:0;font-size:1.3rem;cursor:pointer;color:var(--ink);
+  width:44px;height:44px;margin-right:-12px;padding:0}
+#app:focus{outline:none}
 
 /* ---------- Schaltflächen: eckig, hairline, kein Schatten ---------- */
 .b{display:inline-block;text-decoration:none;font-family:var(--t);font-weight:700;
@@ -197,9 +198,9 @@ section{padding:clamp(56px,7vw,104px) 0}
 .filter button.on{background:var(--ink);border-color:var(--ink);color:var(--papier)}
 
 .reg{border-top:1.5px solid var(--ink)}
-.rz{display:grid;grid-template-columns:5.6rem minmax(0,1fr) 8.5rem 9.2rem;
+.rz{display:grid;grid-template-columns:5.6rem 7.5rem minmax(0,1fr) 7.5rem 9.2rem;
   gap:clamp(12px,2.4vw,28px);padding:19px 0;border-bottom:1px solid var(--linie);
-  text-decoration:none;align-items:baseline;position:relative;transition:background .13s}
+  text-decoration:none;align-items:start;transition:background .13s}
 .rz:hover{background:var(--papier2)}
 .rz .j{font-family:var(--d);font-variant-numeric:tabular-nums lining-nums;
   font-size:.92rem;color:var(--leise);letter-spacing:.03em;padding-top:.2em}
@@ -213,16 +214,10 @@ section{padding:clamp(56px,7vw,104px) 0}
 .rz .k.offen{color:var(--gruen)}
 .rz .k.offen::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
   background:var(--gruen);margin-right:7px;vertical-align:.12em}
-/* Vorschauplatte unten rechts — bewusst ortsfest statt am Zeiger klebend,
-   damit sie nie den Text verdeckt, den man gerade liest */
-.rz .vs{position:fixed;right:26px;bottom:26px;pointer-events:none;
-  width:286px;height:214px;object-fit:cover;opacity:0;transform:translateY(6px);
-  transition:opacity .18s,transform .18s;z-index:40;
-  border:5px solid var(--papier);box-shadow:0 6px 26px rgba(35,29,24,.22);display:none}
-@media(hover:hover) and (min-width:1080px){
-  .rz .vs{display:block}
-  .rz:hover .vs{opacity:1;transform:translateY(0)}
-}
+/* Kleines Foto in Projekt- und Beitragslisten; ohne Foto bleibt die Spalte leer */
+.vs{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.rz .vs{grid-column:2;grid-row:1}
+.rz > .txt{grid-column:3}
 
 /* =====================  AKTUELLES  ===================== */
 .lead{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(22px,3.6vw,54px);
@@ -234,9 +229,11 @@ section{padding:clamp(56px,7vw,104px) 0}
 
 /* Dritte Spalte fasst „Grundversorgung" in Versalien — 4,5 rem taten das nicht
    und schoben jede Beitragsliste über den Rand hinaus. */
-.liste a{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 9rem;gap:clamp(12px,2.4vw,28px);
-  padding:18px 0;border-bottom:1px solid var(--linie);text-decoration:none;align-items:baseline}
+.liste a{display:grid;grid-template-columns:8.5rem 7.5rem minmax(0,1fr) 9rem;gap:clamp(12px,2.4vw,28px);
+  padding:18px 0;border-bottom:1px solid var(--linie);text-decoration:none;align-items:start}
 .liste a > *{min-width:0}
+.liste .vs{grid-column:2;grid-row:1}
+.liste .txt{grid-column:3}
 .liste a:hover{background:var(--papier2)}
 .liste .d{font-family:var(--d);font-variant-numeric:tabular-nums lining-nums;
   font-size:.86rem;color:var(--leise)}
@@ -250,6 +247,19 @@ section{padding:clamp(56px,7vw,104px) 0}
 .iban{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.95rem;
   line-height:2;color:#FFF6EE;border:1px solid rgba(255,255,255,.22);padding:16px 19px}
 .iban b{color:var(--gold);font-weight:400}
+.konto{display:flex;gap:20px;align-items:flex-start}
+.konto > div{flex:1;min-width:0}
+.konto figure{margin:0;width:150px;flex:none}
+.konto figure img{width:100%}
+.konto figcaption{font-size:.77rem;line-height:1.4;color:#B7A897;margin-top:8px}
+.konto .b{margin-top:12px}
+.beleg{font-size:.9rem;margin:12px 0 0;color:#EBD9CC}
+.wege{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:clamp(26px,3.4vw,42px)}
+.wege a{font-size:.85rem;font-weight:700;text-decoration:none;padding:9px 15px;
+  border:1px solid var(--linie-stark);border-radius:2px;color:var(--body)}
+.wege a:hover{border-color:var(--ink);color:var(--ink)}
+.wege a.on{background:var(--ink);border-color:var(--ink);color:var(--papier)}
+#konto,#patenschaft,#mitmachen,#newsletter{scroll-margin-top:64px}
 .betrag{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 20px}
 .betrag button{font:inherit;text-align:left;min-width:9.5rem;padding:13px 16px;cursor:pointer;
   background:transparent;border:1px solid rgba(255,255,255,.28);color:#EBD9CC;border-radius:2px}
@@ -263,7 +273,7 @@ section{padding:clamp(56px,7vw,104px) 0}
 .zitat{font-family:var(--d);font-size:clamp(1.35rem,2.5vw,1.95rem);line-height:1.32;
   font-variation-settings:'SOFT' 26,'WONK' 1,'opsz' 90;font-weight:400;
   color:#FFF6EE;max-width:26ch;margin:0}
-.zitat + .q{font-size:.82rem;color:#C9AC97;margin-top:1.1rem;letter-spacing:.03em}
+.zitat + .q{font-size:.82rem;color:#DCC3B0;margin-top:1.1rem;letter-spacing:.03em}
 
 /* =====================  RASTER  ===================== */
 .zwei{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,66px);align-items:center}
@@ -346,13 +356,20 @@ section{padding:clamp(56px,7vw,104px) 0}
 .hinweis b{color:var(--ink)}
 @media(max-width:640px){.fakten{grid-template-columns:1fr 1fr}}
 /* Register innerhalb einer Textspalte: vier Spalten passen dort nicht */
-.artikel .rz{grid-template-columns:5rem 1fr auto;row-gap:3px;padding:15px 0}
+.artikel .rz{grid-template-columns:5rem 5.4rem 1fr auto;column-gap:16px;row-gap:3px;padding:15px 0}
+.artikel .rz .vs{grid-row:1 / span 2}
 .artikel .rz .u{max-width:none}
-.artikel .rz .s{grid-column:2;font-size:.76rem;padding-top:0}
-.artikel .rz .k{grid-row:1;grid-column:3;text-align:right;padding-top:.3em}
+.artikel .liste .vs{display:none}
+.artikel .liste a{grid-template-columns:8.5rem minmax(0,1fr) 9rem}
+.artikel .liste .txt{grid-column:2}
+.artikel .rz .s{grid-column:3;font-size:.76rem;padding-top:0}
+.artikel .rz .k{grid-row:1;grid-column:4;text-align:right;padding-top:.3em}
 @media(max-width:640px){
-  .artikel .rz{grid-template-columns:1fr}
-  .artikel .rz .s,.artikel .rz .k{grid-column:1;grid-row:auto;text-align:left}
+  .artikel .rz{grid-template-columns:4.6rem 1fr}
+  .artikel .rz .vs{grid-row:2 / span 3}
+  .artikel .liste a{grid-template-columns:1fr}
+  .artikel .liste .txt{grid-column:1}
+  .artikel .rz .s,.artikel .rz .k{grid-column:2;grid-row:auto;text-align:left}
 }
 
 
@@ -421,7 +438,6 @@ section{padding:clamp(56px,7vw,104px) 0}
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
-  html{scroll-behavior:auto}
 }
 
 /* =====================  ARTIKEL  ===================== */
@@ -474,9 +490,17 @@ footer a:hover{color:var(--gold)}
     gap:0;background:var(--papier);border-bottom:1px solid var(--linie);padding:8px 0}
   .menu.auf a{padding:11px clamp(20px,4vw,44px);border-bottom:0}
   .zwei,.lead{grid-template-columns:1fr}
-  .rz{grid-template-columns:4.6rem 1fr;row-gap:5px}
+  .rz{grid-template-columns:4.6rem 1fr;grid-template-rows:auto auto auto 1fr;row-gap:5px}
+  .rz .j{grid-column:1;grid-row:1}
+  .rz .vs{grid-column:1;grid-row:2 / span 3;aspect-ratio:1}
+  .rz > .txt{grid-column:2;grid-row:1 / span 2}
   .rz .s,.rz .k{grid-column:2}
-  .liste a{grid-template-columns:1fr;row-gap:3px}
+  .liste a{grid-template-columns:minmax(0,1fr) 5.4rem;row-gap:3px}
+  .liste a > *,.liste .txt{grid-column:1}
+  .liste a{grid-template-rows:auto auto 1fr}
+  .liste a:not(:has(.vs)) > *{grid-column:1 / -1}
+  .liste .vs{grid-column:2;grid-row:1 / span 3;aspect-ratio:1}
+  .konto figure{display:none}
   .liste .k{text-align:left}
   .saeulen{grid-template-columns:1fr}
   .saeule{border-right:0}
@@ -612,7 +636,7 @@ footer a:hover{color:var(--gold)}
       <a href="#/ueber-uns">Über uns</a>
       <a class="b gold klein" href="#/spenden">Spenden</a>
     </nav>
-    <button class="burger" onclick="document.getElementById('menu').classList.toggle('auf')">☰</button>
+    <button class="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="menu" onclick="menue()">☰</button>
   </div>
 </header>
 
@@ -641,8 +665,9 @@ footer a:hover{color:var(--gold)}
         <h4>Verein</h4>
         <a href="#/ueber-uns">Über uns</a>
         <a href="#/vorstand">Vorstand</a>
-        <a href="#/spenden">Mitmachen</a>
-        <a href="#/spenden">Spenden &amp; Patenschaft</a>
+        <a href="#/spenden/mitmachen">Mitmachen</a>
+        <a href="#/spenden">Spenden &amp; Mitgliedschaft</a>
+        <a href="#/spenden/patenschaft">Patenschaft</a>
         <a href="#/satzung">Satzung &amp; Manifest</a>
         <a href="#/presse">Pressestimmen</a>
         <a href="#/partner">Partner</a>
@@ -774,10 +799,10 @@ const REG = [
   {y:2022, j:'2022', slug:'naehmaschinen', teilVon:'ausbildungszentrum', t:'Nähmaschinenlieferung',             u:'Die gespendeten Nähmaschinen für die Frauenschule kamen per Containerschiff nach Wapa.', o:'Wapa', k:'Bildung', s:'Abgeschlossen', img:B.naeh},
   {y:2022, j:'2022', slug:'tropfenbewaesserung', t:'Tropfenbewässerung',                u:'Der Test mit der Tropfenbewässerung ist abgeschlossen. Stattdessen haben wir eine Pumpe gekauft. Die Leitungen nutzen wir weiter.', o:'Wapa', k:'Umweltschutz', s:'Abgeschlossen', img:null},
   {y:2018, j:'2018', slug:'pumpe-tukon', wasser:true, t:'Wasserpumpe in Tukon', u:'Nach Wapa erhielt Tukon unsere zweite Pumpe.', o:'Tukon', k:'Grundversorgung', s:'Abgeschlossen', img:null, neu:'Projektbedarf 08/2026'},
-  {y:2023, j:'seit 2023', slug:'lagerraum-tierzucht', t:'Lagerraum und Schweinezucht', u:'Bau des Lagerraums, Beginn der Schweinezucht, Gründung der Arbeitsgruppe vor Ort.', o:'Wapa', k:'Infrastruktur', s:'Im Betrieb', img:B.agrarfeld, neu:'Projektbedarf 08/2026'},
+  {y:2023, j:'seit 2023', slug:'lagerraum-tierzucht', t:'Lagerraum und Schweinezucht', u:'Bau des Lagerraums, Beginn der Schweinezucht, Gründung der Arbeitsgruppe vor Ort.', o:'Wapa', k:'Infrastruktur', s:'Im Betrieb', img:null, neu:'Projektbedarf 08/2026'},
   {y:2024, j:'2024', slug:'baeume-2024', teilVon:'agrarschule', t:'700 Bäume auf dem Gelände der Agrarschule', u:'Der Bestand auf dem Gelände der Agrarschule wurde auf 700 Bäume gebracht. Im Mai 2025 kamen 100 Setzlinge nach, weil aus der ersten Pflanzung einige eingegangen waren — 700 ist also der gepflegte Bestand, nicht die Summe aller Pflanzungen.', o:'Sanguié', k:'Umweltschutz', s:'Abgeschlossen', img:B.papaya, neu:'Projektbedarf 08/2026'},
   {y:2025, j:'2025', slug:'wasser-banakio', wasser:true, t:'Solar-Wasseranlage Banakio', u:'Im Oktober 2025 in Betrieb genommen. Christen und Muslime teilen sich die Wasserstelle — die Schwäbische Zeitung hat darüber berichtet.', o:'Banakio', k:'Grundversorgung', s:'Abgeschlossen', img:B.dorfWasser, neu:'Projektbedarf 08/2026 · Presse 11/2025'},
-  {y:2026, j:'im Bau', slug:'agrarschule', t:'Agrarschule', u:'Unser größtes aktuelles Projekt. Die Unterrichtsräume sind seit November 2026 fertig, zwei Wasserbecken und eine Futtermühle installiert. Zaun und eine 240 m lange Schutzmauer sind im Bau; es folgen die Tierzuchtanlagen.', o:'Réo', k:'Bildung', s:'Laufend', img:B.verarbeitung, neu:'Projektbedarf 08/2026'},
+  {y:2026, j:'im Bau', slug:'agrarschule', t:'Agrarschule', u:'Unser größtes aktuelles Projekt. Die Unterrichtsräume sind seit November 2026 fertig, zwei Wasserbecken und eine Futtermühle installiert. Zaun und eine 240 m lange Schutzmauer sind im Bau; es folgen die Tierzuchtanlagen.', o:'Réo', k:'Bildung', s:'Laufend', img:'assets/beitraege/reise-november-2026/09.jpg', alt:'Die fertigen Unterrichtsräume der Agrarschule', neu:'Projektbedarf 08/2026'},
   {y:2023, j:'2023', slug:'wasserstelle-ekulpung', wasser:true, teilVon:'agrarschule', t:'Wasserstelle Ekulpung',             u:'Am 20. Dezember 2023 in Anwesenheit des Dorfoberhaupts übergeben und in die Verantwortung des Dorfes gelegt.', o:'Ekulpung', k:'Grundversorgung', s:'Abgeschlossen', img:B.ekulpung2}
 ];
 /* Projekttexte. Gekürzt aus den bestehenden Seiten des Vereins — die Formulierungen
@@ -822,7 +847,11 @@ const PTEXT = {
  'naehmaschinen': `<p>Nach einer Reise per Containerschiff kamen die gespendeten Nähmaschinen in Wapa an.</p>`,
  'agrarschule': `<p>Seit drei Jahren bauen wir die Agrarschule auf. Sie ist unser größtes laufendes Projekt. Junge Menschen sollen dort in der Landwirtschaft ausgebildet werden — und die neue Wasserpumpe, die dazugehört, versorgt zugleich das Dorf mit Trinkwasser.</p>
   <p><b>Stand November 2026:</b> Die Unterrichtsräume sind fertiggestellt. Zwei Wasserbecken mit je 22 m³ und eine Mühle zur Herstellung von Tierfutter wurden installiert, ein neuer Zaun und eine 240 Meter lange Schutzmauer sind begonnen. Unterstützt haben dabei die Oxiander-Stiftung und Round Table.</p>
-  <p>Als Nächstes folgen die Tierzuchtanlagen für Hühner, Fische, Ziegen und Schweine und ein Konzept zur Lebensmittelverarbeitung; mit der Verarbeitung eigener Produkte ist bereits begonnen worden.</p>`,
+  <p>Als Nächstes folgen die Tierzuchtanlagen für Hühner, Fische, Ziegen und Schweine und ein Konzept zur Lebensmittelverarbeitung; mit der Verarbeitung eigener Produkte ist bereits begonnen worden.</p>
+  <div class="wg" style="margin:2rem 0;grid-template-columns:1fr 1fr">
+    <figure><img src="assets/beitraege/reise-november-2026/08.jpg" alt="Die Schutzmauer der Agrarschule im Bau"><figcaption>Die Schutzmauer wächst — 240 Meter sollen es werden</figcaption></figure>
+    <figure><img src="${B.verarbeitung}" alt="Verarbeitung eigener Lebensmittel"><figcaption>Verarbeitung eigener Produkte</figcaption></figure>
+  </div>`,
  'wasser-banakio': `<p>Im Oktober 2025 ging im Dorf Banakio eine solarbetriebene Wasseranlage in Betrieb. Finanziert wurde sie unter anderem aus einer Spende der Kirche.</p>
   <p>Das Besondere daran beschreibt die Schwäbische Zeitung: In einer Region, in der die Lage angespannt ist, teilen sich Christen und Muslime eine Wasserstelle — und tragen gemeinsam die Verantwortung dafür.</p>
   <p>Der Verein selbst schreibt dazu: Viele Dörfer in Burkina Faso leiden unter Gewalt und Vertreibung. Hier holen Christen und Muslime Wasser aus derselben Quelle und pflegen die Anlage gemeinsam. Die Menschen des Dorfes müssen dafür keine kilometerlangen Wege mehr auf sich nehmen.</p>`,
@@ -912,11 +941,11 @@ const NEWS = [
      [B.mais,'Mais, kurz vor der Ernte'],
      [B.obstgarten,'Der Zaun schützt die Setzlinge vor Weidevieh.'],
      [B.hibiskus,'Roselle'],
-     [B.mischkultur,'Der Schlauch der Tropfenbewässerung']],
+     [B.mischkultur,'Mischkultur mit Bewässerungsschlauch']],
    x:'Fünf Jahre nach der ersten Pflanzung stehen vier Schichten: Mais und Sesam zwischen Auberginen und Maniok, darüber Moringa und junge Obstbäume.',
    body:`<p style="font-size:1.16rem">Fünf Jahre nachdem rund um den Wasserturm die ersten Setzlinge in den Boden kamen, ist aus dem Versuchsfeld ein Garten geworden. Was 2021 als Pilotprojekt neben einem frisch gebohrten Brunnen begann, trägt heute in vier Schichten.</p>
      <p>Das Prinzip der Agroforstwirtschaft ist auf den Bildern gut zu erkennen: Zwischen den Maisreihen wachsen Auberginen, Maniok und Sesam; darüber stehen Moringa und junge Obstbäume, die in einigen Jahren Schatten spenden werden. Der Boden bleibt so das ganze Jahr bedeckt — die Humusschicht wird nicht von der Sonne verbrannt und die Nährstoffe werden in der Regenzeit nicht weggespült.</p>
-     <p>Die Tropfenbewässerung aus dem Wasserturm läuft. Der Zaun aus Astwerk hält das Weidevieh ab, das in der Trockenzeit unbeaufsichtigt über das wenige Grün geht — ohne ihn wären die Setzlinge längst gefressen. Unser Gärtner, der den Garten pflegt und die Brunnenanlage wartet, hat inzwischen eigene Vorschläge, wie es weitergehen soll.</p>
+     <p>Der Test mit der Tropfenbewässerung ist abgeschlossen. Stattdessen haben wir eine Pumpe gekauft, die Leitungen nutzen wir weiter. Der Zaun aus Astwerk hält das Weidevieh ab, das in der Trockenzeit unbeaufsichtigt über das wenige Grün geht — ohne ihn wären die Setzlinge längst gefressen. Unser Gärtner, der den Garten pflegt und die Brunnenanlage wartet, hat inzwischen eigene Vorschläge, wie es weitergehen soll.</p>
      <p>Wenn die Bäume tief genug wurzeln, um selbst an das Grundwasser zu kommen, brauchen sie kein Gießwasser mehr. Dann sollen sie Schatten und Windschutz geben, die Bodenerosion bremsen und helfen, den Grundwasserspiegel zu heben. Bis dahin wird weiter gegossen.</p>`},
   {slug:'wasser-fuer-ekulpung', alt:'wasser-fuer-ekulpung', galerie:[[B.ekulpung2,'Die neue Zapfstelle'],[B.ekulpung3,'Übergabe an das Dorf'],[B.ekulpung,'Die Feier in Ekulpung']], t:"Wasser für Ekulpung", k:'Grundversorgung', d:'1. Januar 2024', a:'Caro Sickinger', img:B.ekulpung,
    x:"Grosse Freude in Ekulpung: Am 20. Dezember konnte unser Vorsitzender Kienewoyi Bertrand Bazie wie geplant die Installation der Wasserstelle in Ekulpung erfolgreich durchführen. Die…",
@@ -1077,26 +1106,34 @@ const NEWS = [
 
 /* Spendenblock — auf jeder Seite gleich */
 function spendenBlock(){ return `
-<section class="dunkel">
+<section class="dunkel" id="konto">
   <div class="wrap">
     <div class="zwei" style="align-items:start">
       <div>
-        <span class="kt gold">Jede Spende zählt</span>
+        <span class="kt gold">Einmalig spenden</span>
         <h2>Was Ihr Geld tut, steht daneben</h2>
         <p class="lede">Verwaltung und Öffentlichkeitsarbeit machen wir selbst. Wir schreiben lieber auf, was ein Betrag konkret bewirkt, als mit Prozentzahlen zu werben.</p>
         <div class="betrag">
-          <button onclick="waehle(this)"><span class="a">2 €</span><span class="w">Ein Baum im Waldgarten</span></button>
-          <button class="on" onclick="waehle(this)"><span class="a">150 €</span><span class="w">Ein Monatslohn des Gärtners</span></button>
-          <button onclick="waehle(this)"><span class="a">15 €</span><span class="w">Patenschaft, pro Monat</span></button>
-          <button onclick="waehle(this)"><span class="a">Frei</span><span class="w">Eigener Betrag</span></button>
+          <button type="button" aria-pressed="false" data-code="2" onclick="waehle(this)"><span class="a">2 €</span><span class="w">Ein Baum im Waldgarten</span></button>
+          <button type="button" aria-pressed="false" data-code="15" data-zweck="Patenschaft" onclick="waehle(this)"><span class="a">15 €</span><span class="w">Patenschaft, pro Monat</span></button>
+          <button type="button" aria-pressed="false" data-code="150" onclick="waehle(this)"><span class="a">150 €</span><span class="w">Ein Monatslohn des Gärtners</span></button>
+          <button type="button" aria-pressed="true" class="on" data-code="frei" onclick="waehle(this)"><span class="a">Frei</span><span class="w">Eigener Betrag</span></button>
         </div>
       </div>
       <div>
         <h3 style="color:#FFF6EE">Spendenkonto</h3>
-        <div class="iban">
-          IBAN&nbsp;&nbsp;<b>DE18 6535 1050 0000 0387 28</b><br>
-          BIC&nbsp;&nbsp;&nbsp;&nbsp;SOLADES1SIG<br>
-          Sparkasse Sigmaringen
+        <div class="konto">
+          <div>
+            <div class="iban">
+              Mudawane Wapa Yila Sigmaringen<br>
+              IBAN <b>DE18 6535 1050 0000 0387 28</b><br>
+              BIC SOLADES1SIG<br>
+              Sparkasse Sigmaringen
+            </div>
+            <p class="beleg" aria-live="polite">Betrag: frei wählbar · Verwendungszweck: Spende</p>
+            <button class="b hell klein" type="button" onclick="kopiereIban(this)">IBAN kopieren</button>
+          </div>
+          <figure><img src="assets/spendencodes/frei.svg" alt="QR-Code für die Überweisung" width="150" height="150"><figcaption>Mit der Banking-App scannen</figcaption></figure>
         </div>
         <p style="font-size:.9rem;margin-top:15px;color:#B7A897">Für ein bestimmtes Projekt genügt ein Wort im Verwendungszweck: <b style="color:var(--gold);font-weight:400">Agrarschule</b> oder <b style="color:var(--gold);font-weight:400">Frauenschule</b>. Für die Spendenbescheinigung bitte die Adresse angeben — sie kommt zu Beginn des Folgejahres.</p>
       </div>
@@ -1194,7 +1231,7 @@ VIEWS[''] = () => `
     <h2>Es fing mit einem Brunnen an, den ein Vater nicht mehr fertig bauen konnte.</h2>
     <p class="lede">Sein Sohn hat ihn zu Ende gebracht. Aus diesem einen Brunnen sind seither eine Schule, ein Wasserturm und ein Waldgarten geworden — geplant und gebaut mit den Menschen in Sanguié.</p>
     <div class="hero-cta">
-      <a class="b gold" href="#/spenden">Spenden</a>
+      <a class="b gold" href="#/spenden">Mitglied werden</a>
       <a class="b leer" href="#/projekte">Was wir gebaut haben</a>
     </div>
   </div>
@@ -1265,7 +1302,7 @@ VIEWS[''] = () => `
         </div>
         <div class="gl">
           <div class="j">2022</div><h3>Und ein Garten will bewässert sein</h3>
-          <p>Tropfenbewässerung aus dem Wasserturm, langsam und kontrolliert. Der Gärtner hat inzwischen eigene Ideen für den nächsten Schritt.</p>
+          <p>Wir testen eine Tropfenbewässerung aus dem Wasserturm. Am Ende kaufen wir stattdessen eine Pumpe, die Leitungen nutzen wir weiter.</p>
         </div>
         <div class="gl">
           <div class="j">2023</div><h3>Das Nächste ist das Nachbardorf</h3>
@@ -1300,13 +1337,11 @@ VIEWS[''] = () => `
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:1.8rem">
       <div>
         <span class="kt gruen">Stand heute</span>
-        <h2 style="margin:0">Unsere Schwerpunkte</h2>
+        <h2 style="margin:0">Woran wir gerade arbeiten</h2>
       </div>
       <a class="pf" href="#/projekte">Alle Projekte</a>
     </div>
-    <div class="reg">${['agrarschule','ausbildungszentrum'].map(slug=>zeile(REG.find(p=>p.slug===slug))).join('')}</div>
-    <h3 style="margin:2rem 0 1rem"><a class="pf" href="#/projekte/Wasser">Wasser</a></h3>
-    <div class="reg">${REG.filter(p=>p.wasser).sort((a,b)=>b.y-a.y).map(zeile).join('')}</div>
+    <div class="reg">${REG.filter(p=>p.s!=='Abgeschlossen').sort((a,b)=>b.y-a.y).map(zeile).join('')}</div>
   </div>
 </section>
 
@@ -1323,11 +1358,10 @@ VIEWS[''] = () => `
       <div class="pz"><div class="b1">3.600 €</div><div class="b2">Ein Unterrichtsraum im Ausbildungszentrum<span>Räume werden nach ihren Stiftern benannt und ins Gründerbuch eingetragen</span></div></div>
       <div class="pz"><div class="b1">6.300 €</div><div class="b2">Der Tiefbrunnen von 2021<span>81 m Bohrung, Pumpe, Solarzellen, 4.000 l Speicher</span></div></div>
     </div>
-    <div style="margin-top:2rem"><a class="b" href="#/spenden">Spenden</a></div>
+    <div style="margin-top:2rem;display:flex;gap:10px;flex-wrap:wrap"><a class="b gold" href="#/spenden">Mitglied werden</a><a class="b leer" href="#/spenden/konto">Einmalig spenden</a></div>
   </div>
 </section>
 
-${spendenBlock()}
 <section class="papier2" style="padding:clamp(36px,5vw,64px) 0">
   <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.4rem">
     <div>
@@ -1340,13 +1374,16 @@ ${spendenBlock()}
 `;
 
 /* ---------- Bausteine ---------- */
+/* Kleine Fassung für Listen, build.py erzeugt sie aus demselben Pfad */
+const klein = p => 'assets/klein/' + p.replace(/^assets\//,'').replace(/\//g,'-');
+const vorschau = p => p ? `<img class="vs" src="${klein(p)}" alt="" width="320" height="240" loading="lazy">` : '';
 function zeile(p){
   return `<a class="rz" href="#/projekt/${p.slug}">
     <div class="j zahl">${p.j}</div>
-    <div><div class="t">${p.t}</div><div class="u">${p.u}</div></div>
+    ${vorschau(p.img)}
+    <div class="txt"><div class="t">${p.t}</div><div class="u">${p.u}</div></div>
     <div class="s">${p.o}</div>
     <div class="k${p.s==='Abgeschlossen'?'':' offen'}">${p.s}</div>
-    ${p.img ? `<img class="vs" src="${p.img}" alt="" loading="lazy">` : ''}
   </a>`;
 }
 /* Anriss: notfalls aus dem Fließtext ableiten, damit keine Karte leer bleibt */
@@ -1355,28 +1392,31 @@ function anriss(n){
   const roh=(n.body||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   return roh.length>185 ? roh.slice(0,182).replace(/\s\S*$/,'')+'…' : roh;
 }
-function zl(n){
+/* Ältere Beiträge teilen sich ein Foto; in einer Liste steht jedes nur einmal. */
+function zl(n, i, liste){
+  const neu = liste.findIndex(m=>m.img===n.img) === i;
   return `<a href="#/aktuelles/${n.slug}">
     <div class="d">${n.d}</div>
-    <div><div class="t">${n.t}</div><div class="x">${anriss(n)}</div></div>
+    ${neu ? vorschau(n.img) : ''}
+    <div class="txt"><div class="t">${n.t}</div><div class="x">${anriss(n)}</div></div>
     <div class="k">${n.k}</div>
   </a>`;
 }
 
 /* ============ PROJEKTE ============ */
+const KATEGORIEN = ['Alle','Wasser','Grundversorgung','Bildung','Infrastruktur','Umweltschutz'];
 let filter = 'Alle';
 VIEWS['projekte'] = () => {
-  const kats = ['Alle','Wasser','Grundversorgung','Bildung','Infrastruktur','Umweltschutz'];
   const zeilen = REG.filter(p => filter==='Alle' ? !p.teilVon : filter==='Wasser' ? p.wasser : p.k===filter)
     .sort((a,b)=>Number(b.s!=='Abgeschlossen')-Number(a.s!=='Abgeschlossen') || b.y-a.y);
   return `
 <div class="kopf"><div class="wrap">
-  <span class="kt gruen">Register</span>
+  <span class="kt gruen">Projekte</span>
   <h1 style="font-size:clamp(2.1rem,4.2vw,3.2rem);max-width:16ch">Unsere Projekte</h1>
   <p class="lede">Die laufenden Projekte stehen oben. Auf den Seiten der beiden Schulen finden Sie auch die einzelnen Vorhaben. Über Fortschritte berichten wir unter <a class="pf" href="#/aktuelles">Aktuelles</a>.</p>
 </div></div>
 <section style="padding-top:2.6rem"><div class="wrap">
-  <div class="filter">${kats.map(k=>`<button class="${k===filter?'on':''}" onclick="setFilter('${k}')">${k}</button>`).join('')}</div>
+  <div class="filter">${KATEGORIEN.map(k=>`<button type="button" aria-pressed="${k===filter}" class="${k===filter?'on':''}" onclick="setFilter('${k}')">${k}</button>`).join('')}</div>
   <div class="reg">${zeilen.map(zeile).join('')}</div>
   </div></section>
 ${spendenBlock()}`;
@@ -1420,7 +1460,8 @@ VIEWS['aktuelles'] = () => `
 
 /* ============ EINZELNER BEITRAG ============ */
 VIEWS['beitrag'] = (slug) => {
-  const n = NEWS.find(x=>x.slug===slug) || NEWS[0];
+  const n = NEWS.find(x=>x.slug===slug);
+  if(!n) return VIEWS['fehlt']();
   const galerie = n.galerie
     ? `<div class="wg" style="margin:2.2rem 0">` + n.galerie.map(function(g,i){
         return `<figure class="${i===0?'gr':''}"><img src="${g[0]}" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`;
@@ -1521,6 +1562,12 @@ VIEWS['ueber-uns'] = () => `
 VIEWS['spenden'] = () => `
 <section class="papier2 beitritt">
   <div class="wrap">
+    <nav class="wege" aria-label="Auf dieser Seite">
+      <a class="on" href="#/spenden">Mitglied werden</a>
+      <a href="#/spenden/konto">Einmalig spenden</a>
+      <a href="#/spenden/patenschaft">Patenschaft für ein Kind</a>
+      <a href="#/spenden/mitmachen">Mithelfen ohne Mitgliedschaft</a>
+    </nav>
     <div class="zwei">
       <div>
         <span class="kt gruen">Spenden &amp; Mitgliedschaft</span>
@@ -1528,7 +1575,6 @@ VIEWS['spenden'] = () => `
         <p class="lede">Sie bestimmen Ihren Monatsbeitrag selbst. Es gibt keinen Mindestbetrag. Wir ziehen den Jahresbeitrag einmal im März ein.</p>
         <a class="b gold" href="assets/dokumente/Wapa-Beitrittserklaerung-2026.pdf">Beitrittserklärung (PDF)</a>
         <p class="hinweis">Am Bildschirm ausfüllen, ausdrucken und unterschrieben per Post an uns schicken.</p>
-        <a class="pf" href="#/spenden/konto">Einmalig spenden</a>
       </div>
   <div class="preise">
     <div class="pz"><div class="b1">3 €</div><div class="b2">im Monat<span>36 € im Jahr</span></div></div>
@@ -1541,22 +1587,8 @@ VIEWS['spenden'] = () => `
     </div>
   </div>
 </section>
-<div class="kopf"><div class="wrap">
-  <span class="kt gruen">Einmalig spenden</span>
-  <h2>Was Ihre Spende bewirkt</h2>
-  <p>Spendenbescheinigungen stellen wir zu Beginn des Folgejahres aus. Damit wir sie schicken können, teilen Sie uns bitte Ihre Adresse mit.</p>
-</div></div>
-<section style="padding-top:2.4rem"><div class="wrap">
-  <span class="kt gruen">Größenordnungen</span>
-  <div class="preise">
-    <div class="pz"><div class="b1">2 €</div><div class="b2">Ein Baum im Waldgarten</div></div>
-    <div class="pz"><div class="b1">15 €</div><div class="b2">Eine Kinderpatenschaft, im Monat<span>Nahrung, Schulbücher und Schulgebühr für ein Kind</span></div></div>
-    <div class="pz"><div class="b1">150 €</div><div class="b2">Der Monatslohn unseres Gärtners</div></div>
-    <div class="pz"><div class="b1">3.600 €</div><div class="b2">Ein Unterrichtsraum im Ausbildungszentrum</div></div>
-  </div>
-</div></section>
 ${spendenBlock()}
-<section><div class="wrap">
+<section id="patenschaft"><div class="wrap">
   <div class="zwei" style="align-items:start">
     <div>
       <span class="kt gruen">Patenschaft</span>
@@ -1573,7 +1605,7 @@ ${spendenBlock()}
     </div>
   </div>
 </div></section>
-<section class="erde"><div class="wrap">
+<section class="erde" id="mitmachen"><div class="wrap">
   <span class="kt hell">Mitmachen</span>
   <h2 style="max-width:18ch">Man muss dafür nicht Mitglied werden</h2>
   <p class="lede" style="max-width:38rem">Das Engagement soll ohne Druck stattfinden. Vieles lässt
@@ -1597,14 +1629,14 @@ const SLUG_ALT = {'wasser-bankio':'wasser-banakio'};
 VIEWS['projekt'] = (slug) => {
   slug = SLUG_ALT[slug] || slug;
   const pr = REG.find(x=>x.slug===slug);
-  if(!pr) return VIEWS['projekte']();
+  if(!pr) return VIEWS['fehlt']();
   const text = PTEXT[slug] || `<p>${pr.u}</p>`;
   const haupt = REG.find(x=>x.slug===pr.teilVon);
   const teile = REG.filter(x=>x.teilVon===slug);
   const beitraege = NEWS.filter(n=>n.k===pr.k || (slug==='agrarschule' && n.slug==='reise-november-2026')).slice(0,3);
   return `
 <div class="kopf"><div class="wrap" style="max-width:44rem;margin-inline:auto">
-  <div class="krume"><a href="#/projekte">Register</a> · ${pr.k}</div>
+  <div class="krume"><a href="#/projekte">Projekte</a> · ${pr.k}</div>
   <h1 style="font-size:clamp(2rem,3.8vw,2.9rem)">${pr.t}</h1>
   <div style="margin-top:1rem">${teilen('projekt/'+pr.slug, pr.t)}</div>
 </div></div>
@@ -1630,6 +1662,16 @@ VIEWS['projekt'] = (slug) => {
 </div></div></section>
 ${spendenBlock()}`;
 };
+
+/* ============ UNBEKANNTE ADRESSE ============ */
+VIEWS['fehlt'] = () => `
+<div class="kopf"><div class="wrap">
+  <h1 style="font-size:clamp(2.1rem,4.2vw,3.2rem);max-width:16ch">Diese Seite gibt es nicht</h1>
+  <p class="lede">Vielleicht ist der Link veraltet oder unvollständig.</p>
+</div></div>
+<section style="padding-top:1.4rem"><div class="wrap" style="display:flex;gap:1.6rem;flex-wrap:wrap">
+  <a class="pf" href="#/">Startseite</a><a class="pf" href="#/projekte">Projekte</a><a class="pf" href="#/aktuelles">Aktuelles</a>
+</div></section>`;
 
 /* ============ PRESSE ============ */
 VIEWS['presse'] = () => `
@@ -1843,20 +1885,27 @@ VIEWS['datenschutz'] = () => `
 (function(){
   const lb=document.getElementById('lb'), bild=lb.querySelector('img'),
         text=lb.querySelector('p'), nr=lb.querySelector('.nr');
-  let liste=[], i=0, x0=null;
+  let liste=[], i=0, x0=null, vorher=null;
   function zeige(k){
     i=(k+liste.length)%liste.length; const b=liste[i];
     bild.src=b.src; bild.alt=b.alt; text.textContent=b.text; nr.textContent=liste.length>1?(i+1)+' / '+liste.length:'';
     lb.querySelector('.vor').style.display=lb.querySelector('.zur').style.display=liste.length>1?'':'none';
   }
-  function zu(){ lb.classList.remove('auf'); document.body.style.overflow=''; }
+  function zu(){
+    if(!lb.classList.contains('auf')) return;
+    lb.classList.remove('auf'); document.body.style.overflow='';
+    if(vorher && vorher.isConnected) vorher.focus({preventScroll:true});
+  }
   document.getElementById('app').addEventListener('click',e=>{
     const t=e.target.closest('img.gross, .wg img'); if(!t) return;
     const alle=[...document.querySelectorAll('#app img.gross, #app .wg img')];
     liste=alle.map(im=>({src:im.currentSrc||im.src, alt:im.alt,
       text:(im.closest('figure')?.querySelector('figcaption')?.textContent)||''}));
-    lb.classList.add('auf'); document.body.style.overflow='hidden'; zeige(alle.indexOf(t));
+    vorher=t; lb.classList.add('auf'); document.body.style.overflow='hidden'; zeige(alle.indexOf(t));
     lb.querySelector('.zu').focus();
+  });
+  document.getElementById('app').addEventListener('keydown',e=>{
+    if((e.key==='Enter'||e.key===' ') && e.target.matches('img.gross, .wg img')){ e.preventDefault(); e.target.click(); }
   });
   lb.addEventListener('click',e=>{
     if(e.target.closest('.vor')) zeige(i+1);
@@ -2166,35 +2215,92 @@ function karteStarten(){
 
 /* ---------- Router ---------- */
 function waehle(el){
-  el.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
-  el.classList.add('on');
+  el.parentNode.querySelectorAll('button').forEach(b=>{
+    b.classList.toggle('on', b===el); b.setAttribute('aria-pressed', b===el);
+  });
+  const block = el.closest('section'), code = el.dataset.code;
+  block.querySelector('.konto figure img').src = 'assets/spendencodes/'+code+'.svg';
+  block.querySelector('.beleg').textContent = 'Betrag: ' + (code==='frei' ? 'frei wählbar' : code+' €')
+    + ' · Verwendungszweck: ' + (el.dataset.zweck || 'Spende');
 }
+function kopiereIban(b){
+  const iban = b.closest('.konto').querySelector('.iban b').textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(iban.replace(/\s/g,'')) : Promise.reject())
+    .then(()=>{ b.textContent='IBAN kopiert'; setTimeout(()=>b.textContent='IBAN kopieren',2000); })
+    .catch(()=>{ prompt('IBAN kopieren:', iban); });
+}
+function menue(auf){
+  const m = document.getElementById('menu'), k = document.querySelector('.burger');
+  const offen = m.classList.toggle('auf', auf);
+  k.setAttribute('aria-expanded', offen);
+  k.textContent = offen ? '✕' : '☰';
+}
+
+/* Leseposition je Verlaufseintrag: „Zurück“ führt an die alte Stelle, ein Link
+   nach oben. Der Browser kann das hier nicht selbst, weil render() den Inhalt
+   erst nach dem Seitenwechsel einsetzt. */
+history.scrollRestoration = 'manual';
+let stellen = {}, eintrag = null;
+try { stellen = JSON.parse(sessionStorage.getItem('stellen')) || {}; } catch {}
+window.addEventListener('scroll', ()=>{ if(eintrag) stellen[eintrag] = window.scrollY; }, {passive:true});
+window.addEventListener('pagehide', ()=>{ try { sessionStorage.setItem('stellen', JSON.stringify(stellen)); } catch {} });
+
+/* Abschnitte mit eigener Adresse */
+const ABSCHNITT = {'aktuelles/newsletter':'newsletter', 'spenden/konto':'konto',
+                   'spenden/patenschaft':'patenschaft', 'spenden/mitmachen':'mitmachen'};
+function hinscrollen(h){
+  const ziel = ABSCHNITT[h] && document.getElementById(ABSCHNITT[h]);
+  if(ziel) ziel.scrollIntoView(); else window.scrollTo(0,0);
+}
+const adresse = () => location.hash.replace(/^#\/?/,'').replace(/\/$/,'');
+
 function render(){
-  const h = location.hash.replace(/^#\/?/,'').replace(/\/$/,'');
+  const h = adresse();
   const teile = h.split('/');
   // Mitmachen ist keine eigene Ansicht mehr, sondern ein Abschnitt der
   // Spendenseite. Wer die alte Adresse geteilt oder als Lesezeichen hat,
   // landet weiterhin an der richtigen Stelle.
-  if(teile[0]==='mitmachen'){ location.replace('#/spenden'); return; }
+  if(teile[0]==='mitmachen'){ location.replace('#/spenden/mitmachen'); return; }
   let out;
-  const newsletter = h === 'aktuelles/newsletter';
-  if(newsletter) out = VIEWS['aktuelles']();
+  if(ABSCHNITT[h]) out = VIEWS[teile[0]]();
   else if(teile[0]==='aktuelles' && teile[1]) out = VIEWS['beitrag'](decodeURIComponent(teile[1]));
-  else if(teile[0]==='projekt' && teile[1]) out = VIEWS['projekt'](decodeURIComponent(teile[1]));
-  else if(teile[0]==='projekte' && teile[1]) { filter = decodeURIComponent(teile[1]); out = VIEWS['projekte'](); }
-  else { if(teile[0]==='projekte') filter='Alle'; out = (VIEWS[teile[0]] || VIEWS[''])(); }
-  document.getElementById('app').innerHTML = out;
+  else if(teile[0]==='projekt') out = VIEWS['projekt'](decodeURIComponent(teile[1] || ''));
+  else if(teile[0]==='projekte') {
+    filter = decodeURIComponent(teile[1] || 'Alle');
+    out = VIEWS[KATEGORIEN.includes(filter) ? 'projekte' : 'fehlt']();
+  }
+  else out = (VIEWS[teile[0]] || VIEWS['fehlt'])();
+  const app = document.getElementById('app');
+  app.innerHTML = out;
+  karteStarten();
+  app.querySelectorAll('img.gross, .wg img').forEach(b=>{ b.tabIndex = 0; b.setAttribute('role','button'); });
+  const titel = teile[0]==='spenden' ? 'Spenden & Mitgliedschaft' : app.querySelector('h1').textContent;
+  document.title = h ? titel + ' · Gemeinsam für Wapa' : 'Gemeinsam für Wapa';
   document.querySelectorAll('.menu a').forEach(a=>{
     const ziel = teile[0]==='projekt' ? 'projekte' : teile[0];
-    a.classList.toggle('on', a.getAttribute('href') === '#/'+ziel && ziel!=='');
+    const an = a.getAttribute('href') === '#/'+ziel && ziel!=='';
+    a.classList.toggle('on', an);
+    if(an) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
-  document.getElementById('menu').classList.remove('auf');
-  karteStarten();
-  if(newsletter) document.getElementById('newsletter').scrollIntoView({block:'center', behavior:'instant'});
-  else if(h === 'spenden/konto') document.querySelector('#app .iban').scrollIntoView({block:'center', behavior:'instant'});
-  else window.scrollTo(0,0);
+  menue(false);
+  const erster = eintrag === null;
+  const bekannt = history.state && history.state.id;
+  eintrag = bekannt || Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  if(!bekannt) history.replaceState({id:eintrag}, '');
+  if(bekannt && stellen[eintrag] !== undefined) window.scrollTo(0, stellen[eintrag]);
+  else hinscrollen(h);
+  if(!erster) app.focus({preventScroll:true});
   zaehle();
 }
+document.addEventListener('click', e=>{
+  const a = e.target.closest('a[href^="#"]'); if(!a) return;
+  if(a.classList.contains('sprung')){
+    e.preventDefault(); const app = document.getElementById('app'); app.focus({preventScroll:true}); app.scrollIntoView();
+  }
+  // Link auf die Seite, die schon offen ist: kein Seitenwechsel, aber hinscrollen
+  else if(a.getAttribute('href') === location.hash){ menue(false); hinscrollen(adresse()); }
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') menue(false); });
 
 /* ---------- Besucherstatistik (GoatCounter, ohne Cookies; siehe Datenschutz Nr. 3) ---------- */
 window.goatcounter = {no_onload: true};
