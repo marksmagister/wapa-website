@@ -111,7 +111,7 @@ def entfernung(a, b):
 # Koordinaten von Noah, 23.12.2026. `seite` = wo die Beschriftung steht.
 ORTE = [
     # Réo: Standort der Frauenschule
-    {"id": "reo", "label": "Réo · Frauenschule", "lat": 12.318975, "lon": -2.462366, "seite": "r"},
+    {"id": "frauenschule", "label": "Frauenschule", "lat": 12.318975, "lon": -2.462366, "seite": "r"},
     # Agrarschule: Schwerpunkt der Parzelle aus dem (vorläufigen) Lageplan
     {"id": "agrarschule", "label": "Agrarschule", "lat": 12.342645, "lon": -2.472828, "seite": "r"},
     {"id": "tukon", "label": "Tukon", "lat": 12.309301, "lon": -2.487854, "seite": "l"},
@@ -128,7 +128,7 @@ OUAGADOUGOU = (12.3714, -1.5197)
 # zu den Vermessungspunkten aus dem Lageplan.
 QUELLE = "Google Earth · © Airbus · 17.05.2025"
 LUFTBILDER = {
-    "reo": {"datei": "frauenschule-satellit.jpg", "groesse": [1200, 800],
+    "frauenschule": {"datei": "frauenschule-satellit.jpg", "groesse": [1200, 800],
             "ecken": [-2.462864, 12.318609, -2.461972, 12.319197],
             "umriss": [620, 170, 730, 170, 736, 626, 464, 620, 464, 254, 620, 244],
             "umgebung": {"datei": "frauenschule-umgebung.jpg", "ecken": [-2.465533, 12.316834, -2.459302, 12.321376]},
