@@ -45,6 +45,9 @@ wenn der Text auf der Website später gekürzt oder korrigiert wird.
     x:'Ein bis zwei Sätze Anriss für die Übersicht und die Link-Vorschau.',
     body:`<p>…</p><p>…</p>`},
    ```
+   Steht im Datum `d` kein Tag (`'November 2026'`) oder liegt es deutlich zurück,
+   zusätzlich `pub:'2026-12-24'` (Tag der Veröffentlichung) setzen. Danach richtet
+   sich `feed.xml`, aus dem der E-Mail-Dienst neue Beiträge erkennt.
    Bei Projekten den Eintrag in `REG` (Stand `s`, Text `u`) und ggf. `PTEXT` anpassen.
 4. **Bauen:** `python3 build.py --assets` (mit neuen Fotos) bzw. `python3 build.py`.
    Das erzeugt auch die Teilen-Seite `/aktuelles/<slug>/` mit Vorschaubild.
@@ -57,7 +60,7 @@ wenn der Text auf der Website später gekürzt oder korrigiert wird.
 
 ## Regeln
 
-- `index.html`, `assets/`, `aktuelles/`, `projekt/`, `404.html`, `sitemap.xml` sind
+- `index.html`, `assets/`, `aktuelles/`, `projekt/`, `404.html`, `sitemap.xml`, `feed.xml` sind
   **erzeugt** — nie von Hand ändern. `CNAME` nie löschen.
 - Arbeitsnotizen nur mit `rn('…')` — die sind öffentlich unsichtbar. Nie als normalen Text.
 - Personenfotos nur mit Einverständnis der Abgebildeten; Kinder nicht erkennbar zeigen,

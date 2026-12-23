@@ -25,7 +25,8 @@ Alle inhaltlichen Änderungen gehen in `src/website.html`.
 python3 build.py
 ```
 
-Das schreibt `index.html` neu, dazu die Teilen-Seiten unter `aktuelles/` und `projekt/` (Link-Vorschau für WhatsApp & Co.), `404.html` mit den Weiterleitungen der alten WordPress-Adressen und `sitemap.xml`. In `index.html`: Google Fonts raus, lokale Schriften rein,
+Das schreibt `index.html` neu, dazu die Teilen-Seiten unter `aktuelles/` und `projekt/` (Link-Vorschau für WhatsApp & Co.), `404.html` mit den Weiterleitungen der alten WordPress-Adressen, `sitemap.xml` und `feed.xml` (RSS der
+Beiträge, für die E-Mail-Benachrichtigung). In `index.html`: Google Fonts raus, lokale Schriften rein,
 Bildpfade auf `assets/`, `og:image` und `canonical` absolut auf `BASIS`.
 Arbeitsnotizen (`rn('…')`, `nurnotiz`, die Prüfliste) werden dabei aus `index.html`
 entfernt; sie stehen nur in `src/website.html`.
@@ -82,7 +83,7 @@ Das Repo bleibt erzeugbar, ohne dass jede Zwischenfassung eines Fotos mitwächst
 ## Was man wissen muss
 
 - **Veröffentlicht wird nur die gebaute Seite.** `.github/workflows/pages.yml`
-  kopiert bei jedem Push auf `main` `index.html`, `404.html`, `sitemap.xml`,
+  kopiert bei jedem Push auf `main` `index.html`, `404.html`, `sitemap.xml`, `feed.xml`,
   `robots.txt`, `favicon.svg`, `fonts.css`, `CNAME` sowie `assets/`,
   `aktuelles/` und `projekt/` nach GitHub Pages. `docs/`, `src/`, `werkzeug/`
   usw. sind unter gemeinsamfuerwapa.de nicht abrufbar. Kommt eine neue Datei im
