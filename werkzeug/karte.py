@@ -149,8 +149,9 @@ ORTE = [
     # abgelesene GPS-Werte, UTM 30N), von Noah am 23.12.2026 geschickt.
     {"name": "Agrarschule", "lat": 12.342645, "lon": -2.472828, "fest": True,
      "was": "Gelände rund 3 ha", "anker": "start", "dx": 28, "dy": -9},
-    {"name": "Tukon", "lat": 12.382, "lon": -2.542, "fest": False,
-     "was": "Wasserpumpe", "anker": "end", "dx": -14, "dy": -4},
+    # Tukon: Standort aus Noahs Google-Maps-Bild (dort "Toukon"), 23.12.2026.
+    {"name": "Tukon", "lat": 12.309301, "lon": -2.487854, "fest": True,
+     "was": "Wasserpumpe", "anker": "end", "dx": -14, "dy": 16},
     # Banakio: ungefähre Lage von Noah (23.12.2026), daher weiter fest=False.
     {"name": "Banakio", "lat": 12.329537, "lon": -2.452870, "fest": False,
      "was": "Solar-Wasseranlage", "anker": "start", "dx": 22, "dy": 8},
