@@ -537,6 +537,51 @@ footer a:hover{color:var(--gold)}
 @media(max-width:700px){.lk-paar{grid-template-columns:1fr}.lk-orte .pz{grid-template-columns:1fr;row-gap:2px}}
 .abo-status:not(:empty){border-left:3px solid var(--gold);padding:.5rem 1rem;color:#fff6ee;max-width:48ch}
 #abo-form button:disabled{opacity:.75;cursor:wait}
+
+/* Startseite */
+.auftakt{padding:clamp(28px,4vw,60px) 0 0}
+.meldung,.weitere,.leitbild{display:grid;align-items:center;gap:clamp(24px,4vw,64px)}
+.meldung{grid-template-columns: .92fr 1.18fr;text-decoration:none}
+.meldung h1{font-size:clamp(2.4rem,4.35vw,3.8rem);text-wrap:balance;line-height:1.04}
+.meldung p{font-size:clamp(1rem,1.42vw,1.16rem);max-width:42ch}
+.meldung img{width:100%;aspect-ratio:1.32;object-fit:cover}
+.meldung .kt:before{content:"";display:inline-block;width:2rem;height:3px;background:var(--gold);vertical-align:middle;margin-right:.8rem}
+.weitere{grid-template-columns:1.2fr 1fr auto;border-top:1px solid var(--linie);padding:1.5rem 0 2rem;margin-top:clamp(24px,3.4vw,46px)}
+.kurz{display:flex;align-items:center;gap:1rem;text-decoration:none}
+.kurz img{width:clamp(68px,7vw,98px);aspect-ratio:1.35;object-fit:cover}
+.kurz h2{font-size:1.16rem;line-height:1.2;margin:.2rem 0 0}
+.kurz:hover h2,.meldung:hover h1{color:var(--gruen-dark)}
+.verein{padding-bottom:0}
+.verein h2{max-width:16ch;text-wrap:balance}
+.zweck{padding-top:clamp(36px,5vw,72px)}
+.leitbild{grid-template-columns:1fr 1fr;border-top:1px solid var(--linie-stark);padding:2rem 0}
+.leitbild p,.leitbild h2{margin:0}
+.zweck .saeule+.saeule{padding-left:1.2rem}
+.hero-t{padding-right:clamp(24px,4vw,60px)}
+.hero-t h2{font-size:clamp(2.1rem,3.75vw,3.55rem);max-width:18ch;text-wrap:balance}
+.hero{min-height:0}
+@media(max-width:900px){
+ .weitere{gap:16px}
+ .kurz img{display:none}
+ .zweck .saeule:nth-child(odd){padding-left:0}
+}
+@media(max-width:760px){
+ .meldung,.leitbild,.verein .zwei,.weitere{grid-template-columns:1fr}
+ .meldung img{grid-row:1;aspect-ratio:1.55}
+ .meldung h1{font-size:clamp(2rem,8.7vw,2.85rem)}
+ .meldung .kt,.leitbild .kt{margin-bottom:.75rem}
+ .kurz img{display:block;width:72px;height:58px}
+ .weitere{justify-items:start;gap:1.15rem}
+ .weitere .pf{margin-top:.25rem}
+ .verein .zwei>img{aspect-ratio:1.5}
+ .leitbild{gap:12px}
+ .zweck .saeule+.saeule{padding-left:0}
+ .zweck .saeulen{grid-template-columns:1fr}
+ .zweck .saeule{display:grid;grid-template-columns:2rem 1fr;align-items:baseline;border-right:0;padding:1rem 0}
+ .zweck .saeule p{grid-column:2}
+ .hero-b{min-height:0}
+ .hero-b img{aspect-ratio:1.18}
+}
 </style>
 </head>
 <body class="clean">
@@ -1091,44 +1136,43 @@ document.addEventListener('submit', async event => {
 const VIEWS = {};
 
 VIEWS[''] = () => `
-<section>
+<section class="auftakt">
   <div class="wrap">
-    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:2rem">
+    <a class="meldung" href="#/aktuelles/${NEWS[0].slug}">
       <div>
-        <span class="kt gruen">Aktuelles</span>
-        <h1 style="font-size:clamp(2rem,4vw,3rem);margin:0">Was zuletzt passiert ist</h1>
-      </div>
-      <a class="pf" href="#/aktuelles">Alle Beiträge</a>
-    </div>
-    <a class="lead" href="#/aktuelles/${NEWS[0].slug}">
-      <img src="${NEWS[0].img}" alt="${NEWS[0].t}">
-      <div>
-        <div class="meta">${NEWS[0].d} · ${NEWS[0].k}</div>
-        <h2 style="margin-top:.4em;font-size:clamp(1.6rem,2.7vw,2.15rem)">${NEWS[0].t}</h2>
+        <span class="kt gruen">Aktuelles · ${NEWS[0].d}</span>
+        <h1>${NEWS[0].t}</h1>
         <p>${anriss(NEWS[0])}</p>
         <span class="pf">Weiterlesen</span>
       </div>
+      <img src="${NEWS[0].img}" alt="" fetchpriority="high">
     </a>
-    <div class="liste">${NEWS.slice(1,5).map(zl).join('')}</div>
+    <div class="weitere">
+      ${NEWS.slice(1,3).map(n=>`<a class="kurz" href="#/aktuelles/${n.slug}">
+        ${n.img ? `<img src="${n.img}" alt="">` : ''}
+        <div><span class="meta">${n.d}</span><h2>${n.t}</h2></div>
+      </a>`).join('')}
+      <a class="pf" href="#/aktuelles">Alle Beiträge</a>
+    </div>
   </div>
 </section>
 
-<section class="papier2"><div class="wrap zwei">
+<section class="papier2 verein"><div class="wrap zwei">
+  <img src="assets/beitraege/reise-november-2026/12.jpg" alt="Im Waldgarten der Agrarschule" loading="lazy">
   <div>
-    <img src="${LOGO}" alt="Gemeinsam für Wapa" style="width:180px;height:auto;aspect-ratio:auto;object-fit:contain;margin-bottom:1.5rem">
     <span class="kt gruen">Über uns</span>
     <h2>Von Sigmaringen nach Wapa</h2>
     <p class="lede">Wapa liegt in der Provinz Sanguié in Burkina Faso. Dort hat unsere Arbeit begonnen. Wir planen und verwirklichen die Projekte gemeinsam mit den Menschen vor Ort.</p>
     <a class="pf" href="#/ueber-uns">Wer wir sind und was uns motiviert</a>
   </div>
-  <img src="assets/beitraege/reise-november-2026/12.jpg" alt="Im Waldgarten der Agrarschule" style="width:100%;height:auto">
 </div></section>
 
-<section>
+<section class="papier2 zweck">
   <div class="wrap">
-    <span class="kt gruen">Vereinszweck</span>
-    <h2 style="max-width:20ch">Hilfe zur Selbsthilfe, an den Bedürfnissen vor Ort ausgerichtet</h2>
-    <p class="lede" style="margin-bottom:2.6rem">Wir orientieren uns an unserer <a href="#/satzung">Satzung</a>, unserem Manifest und den UN-Nachhaltigkeitszielen.</p>
+    <div class="leitbild">
+      <div><span class="kt gruen">Vereinszweck</span><h2>Hilfe zur Selbsthilfe</h2></div>
+      <p>Was vor Ort gebraucht wird, bestimmt unsere Arbeit. Wir orientieren uns an unserer <a href="#/satzung">Satzung</a>, unserem Manifest und den UN-Nachhaltigkeitszielen.</p>
+    </div>
     <div class="saeulen">
       <div class="saeule"><div class="n">01</div><h3>Grundversorgung</h3><p>Wasser, Nahrung und Medikamente sichern.</p></div>
       <div class="saeule"><div class="n">02</div><h3>Bildung</h3><p>Ausbildungszentrum, Nähschule, Alphabetisierung.</p></div>
