@@ -123,20 +123,26 @@ SIGMARINGEN = (48.087, 9.218)
 OUAGADOUGOU = (12.3714, -1.5197)
 
 # Luftbilder: `ecken` = West, Süd, Ost, Nord. `umriss` = Grundstück in Bildpunkten.
-# `boden` = mittlere Farbe am Bildrand, färbt beim Anflug die Umgebung.
+# `umgebung` = weiterer Ausschnitt aus derselben Aufnahme, an der Nahaufnahme ausgerichtet.
 # Die Parzelle der Agrarschule passt mit diesen Ecken auf ein bis zwei Bildpunkte
 # zu den Vermessungspunkten aus dem Lageplan.
 QUELLE = "Google Earth · © Airbus · 17.05.2025"
 LUFTBILDER = {
-    "reo": {"datei": "frauenschule-satellit.jpg", "boden": "#765050", "groesse": [1200, 800],
+    "reo": {"datei": "frauenschule-satellit.jpg", "groesse": [1200, 800],
             "ecken": [-2.462864, 12.318609, -2.461972, 12.319197],
             "umriss": [620, 170, 730, 170, 736, 626, 464, 620, 464, 254, 620, 244],
+            "umgebung": {"datei": "frauenschule-umgebung.jpg", "ecken": [-2.465533, 12.316834, -2.459302, 12.321376]},
             "quelle": QUELLE},
-    "agrarschule": {"datei": "agrarschule-satellit.jpg", "boden": "#B0A293", "groesse": [1530, 1020],
+    "agrarschule": {"datei": "agrarschule-satellit.jpg", "groesse": [1530, 1020],
                     "ecken": [-2.474344, 12.341503, -2.470932, 12.343735],
                     "umriss": [776, 723, 1349, 352, 685, 71, 334, 364, 215, 962, 372, 983],
+                    "umgebung": {"datei": "agrarschule-umgebung.jpg", "ecken": [-2.478983, 12.337222, -2.466286, 12.347399]},
                     "quelle": QUELLE},
 }
+
+# Satellitenbild der Gegend um Réo: Sentinel-2, 30.10.2025 (freie Copernicus-Daten,
+# Kachel S2B_30PWU_20251030_0_L2A, TCI), 10 m je Bildpunkt, etwas aufgehellt.
+LANDSCHAFT = {"datei": "reo-sentinel2.jpg", "ecken": [-2.556, 12.271, -2.381, 12.413], "quelle": "Copernicus Sentinel-2 · 30.10.2025"}
 
 # Die Länder der Region bekommen Fläche, alles andere nur einen Umriss.
 WESTAFRIKA = {
@@ -177,7 +183,7 @@ if __name__ == "__main__":
         "laender": LAENDER, "unterwegs": UNTERWEGS,
         "sigmaringen": [SIGMARINGEN[1], SIGMARINGEN[0]], "ouaga": [OUAGADOUGOU[1], OUAGADOUGOU[0]],
         "km": int(round(km / 10.0) * 10),
-        "orte": ORTE, "bilder": LUFTBILDER,
+        "orte": ORTE, "bilder": LUFTBILDER, "landschaft": LANDSCHAFT,
     }
     ziel = os.path.join(HIER, "..", "src", "karte-daten.js")
     text = json.dumps(daten, ensure_ascii=False, separators=(",", ":"))

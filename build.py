@@ -58,12 +58,14 @@ def karte_einsetzen(s, hier):
     daten = json.load(io.open(os.path.join(hier, "src", "karte-daten.js"), encoding="utf-8"))
     ziel = os.path.join(hier, "assets", "karte")
     shutil.rmtree(ziel, ignore_errors=True)
-    if LUFTBILDER:
-        os.makedirs(ziel)
-        for b in daten["bilder"].values():
-            shutil.copyfile(os.path.join(hier, "werkzeug", b["datei"]), os.path.join(ziel, b["datei"]))
-    else:
+    os.makedirs(ziel)
+    if not LUFTBILDER:
         daten["bilder"] = {}
+    dateien = [daten["landschaft"]["datei"]]
+    for b in daten["bilder"].values():
+        dateien += [b["datei"], b["umgebung"]["datei"]]
+    for f in dateien:
+        shutil.copyfile(os.path.join(hier, "werkzeug", f), os.path.join(ziel, f))
     return s.replace("{{karte:daten}}", json.dumps(daten, ensure_ascii=False, separators=(",", ":")))
 
 def html_bauen(quelle, hier):
