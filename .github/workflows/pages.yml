@@ -31,7 +31,7 @@ jobs:
       - name: Nur die Website zusammenstellen
         run: |
           mkdir _site
-          cp index.html 404.html sitemap.xml robots.txt favicon.svg fonts.css CNAME .nojekyll _site/
+          cp index.html 404.html sitemap.xml feed.xml robots.txt favicon.svg fonts.css CNAME .nojekyll _site/
           cp -r assets aktuelles projekt _site/
           # Arbeitsnotizen dürfen nicht ausgeliefert werden (build.py entfernt sie)
           if grep -q "rn('" _site/index.html; then echo "Arbeitsnotizen in index.html"; exit 1; fi
