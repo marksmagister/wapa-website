@@ -65,7 +65,7 @@ Was jetzt am meisten zählt, weil es öffentlich sichtbar ist:
 | B12 | **Projektregister** | ◐ | Stand und Zuordnung am 23.12.2026 aktualisiert. Datierung der ersten Pumpe in Wapa noch prüfen (2017 laut Präsentation, 2016 laut Website). |
 | B13 | **Agrarschule** | ◐ | Als größtes laufendes Vorhaben aufgenommen. Aktuelle Finanzierung noch zu bestätigen, keine Summe veröffentlicht. |
 | B14 | **Mitgliedsbeitrag** | ⬜ | 23.12.2026, ersetzt die bisherige Regelung im Entwurf. 25/50/100 € oder eigener Jahresbeitrag, ohne Mindestbetrag. Klären, ob die Mitgliederversammlung nach § 8 noch förmlich darüber beschließen muss. |
-| B16 | **Unterrichtsraum** | ⬜ | Preis wegen Inflation erneut prüfen. Bis dahin kein aktuelles Preisbeispiel. |
+| B16 | **Unterrichtsraum** | ⬜ | Prüfen, ob der veröffentlichte Preis von 3.600 € pro Unterrichtsraum wegen der Inflation angepasst werden muss. Bis dahin bleibt er sichtbar. |
 | B18 | **Beitrittserklärung** | ◐ | HTML-Vorlage am 23.12.2026 angepasst. Noah erzeugt das ausfüllbare PDF neu. |
 | B19 | **Vereinsregisternummer ins Impressum** | ⬜ | Registergericht und VR-Nummer fehlen im Impressum (Arbeitsnotiz dort seit 10.12.2026). Beim Vorstand erfragen. |
 | B17 | **Serverraum** | ✅ | Gebaut und heute Verkaufsraum der Frauenschule. |
