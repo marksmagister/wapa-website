@@ -7,3 +7,7 @@ build/
 # Herkunft und Bezugsquellen stehen im Kopf von karte.py; das erzeugte
 # karte.svg.txt ist das Ergebnis, auf das es ankommt. Holen: werkzeug/holen.sh
 werkzeug/*.json
+
+# Unveröffentlichte Eingänge
+src/eingang/*.md
+!src/eingang/_vorlage.md

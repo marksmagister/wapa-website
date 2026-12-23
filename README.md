@@ -28,8 +28,7 @@ python3 build.py
 Das schreibt `index.html` neu, dazu die Teilen-Seiten unter `aktuelles/` und `projekt/` (Link-Vorschau für WhatsApp & Co.), `404.html` mit den Weiterleitungen der alten WordPress-Adressen, `sitemap.xml` und `feed.xml` (RSS der
 Beiträge, für die E-Mail-Benachrichtigung). In `index.html`: Google Fonts raus, lokale Schriften rein,
 Bildpfade auf `assets/`, `og:image` und `canonical` absolut auf `BASIS`.
-Arbeitsnotizen (`rn('…')`, `nurnotiz`, die Prüfliste) werden dabei aus `index.html`
-entfernt; sie stehen nur in `src/website.html`.
+Interne Notizen gehören ausschließlich in die private Projektablage außerhalb von Git.
 
 Wenn sich **Bilder** geändert haben, zusätzlich `--assets`. Dann werden die
 Webfassungen aus `src/originals/` erzeugt (längste Kante 1500 px, JPEG 78) und
@@ -76,8 +75,6 @@ Das Repo bleibt erzeugbar, ohne dass jede Zwischenfassung eines Fotos mitwächst
 - **24 Projekte** im Register, **22 Beiträge** — darunter alle 19 Beiträge der
   alten Website, *So sieht der Waldgarten heute aus* (08/2026) und der Bericht
   von der Reise im November 2026.
-- **7 Projekte** stammen aus Unterlagen, die nicht auf der alten Website standen,
-  und tragen im Register sichtbar die Marke **neu**, bis der Vorstand sie bestätigt.
 - Besucherzahlen: GoatCounter, ohne Cookies (Datenschutzerklärung Nr. 3).
 
 ## Was man wissen muss
@@ -91,8 +88,3 @@ Das Repo bleibt erzeugbar, ohne dass jede Zwischenfassung eines Fotos mitwächst
 - **Das Repo selbst ist öffentlich** (GitHub Pages aus einem privaten Repo
   braucht ein bezahltes Konto). Auf github.com ist also weiter alles lesbar.
 - Die Seite ist für Suchmaschinen offen (kein `noindex`, `robots.txt` erlaubt alles).
-
-Offene Punkte für den Vorstand: `docs/Offene Entscheidungen.md` — eine Zeile je
-Entscheidung, dort und sonst nirgends.
-Quellenlage und Presseberichte: `docs/Quellen und neue Inhalte.md`.
-Weiterleitungen der alten Adressen: `docs/Weiterleitungskarte.md`.

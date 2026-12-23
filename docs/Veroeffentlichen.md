@@ -18,19 +18,14 @@ nach den Regeln unten an, baut, prüft und pusht.** Nach etwa einer Minute ist e
 ## Wo alles abgelegt wird
 
 ```
-src/eingang/2026-12-24-titel-kurz.md     ← das Gelieferte, unverändert + Freigabe (Vorlage: src/eingang/_vorlage.md)
 src/originals/beitraege/<slug>/           ← Original-Fotos des Beitrags
 assets/beitraege/<slug>/*.jpg             ← Webfassungen (erzeugt, nicht anfassen)
 src/website.html                          ← der Beitrag selbst (Eintrag in NEWS)
 ```
 
-`src/eingang/` ist das Archiv: Was geliefert wurde, bleibt nachvollziehbar, auch
-wenn der Text auf der Website später gekürzt oder korrigiert wird.
-
 ## Ablauf (für Claude)
 
-1. **Eingang sichern:** `src/eingang/<datum>-<slug>.md` aus der Vorlage anlegen,
-   Rohtext und Angaben unverändert hineinkopieren. Fotos nach
+1. **Eingang sichern.** Rohtexte und Freigaben privat außerhalb von Git ablegen. Nur freigegebene Fotos nach
    `src/originals/beitraege/<slug>/` kopieren (JPG/PNG; Dateinamen einfach halten,
    z. B. `01.jpg`). Slug: klein, Bindestriche, ohne Umlaute (`ue`, `ae`, `oe`, `ss`).
 2. **Text redigieren:** Kurz, konkret, nachrechenbare Zahlen statt Superlative.
@@ -62,18 +57,10 @@ wenn der Text auf der Website später gekürzt oder korrigiert wird.
 
 - `index.html`, `assets/`, `aktuelles/`, `projekt/`, `404.html`, `sitemap.xml`, `feed.xml` sind
   **erzeugt** — nie von Hand ändern. `CNAME` nie löschen.
-- Arbeitsnotizen nur mit `rn('…')` — die sind öffentlich unsichtbar. Nie als normalen Text.
+- Auch Kommentare, Pull Requests und Branches sind öffentlich. Keine internen Notizen einstellen.
 - Personenfotos nur mit Einverständnis der Abgebildeten; Kinder nicht erkennbar zeigen,
   wenn keine Einwilligung der Eltern vorliegt.
 - Keine Einbettungen von Drittanbietern (YouTube, Google Maps, Facebook-Plugins) —
   sonst muss die Datenschutzerklärung erweitert werden. Links sind in Ordnung.
 - Alte WordPress-Adressen: neue Einträge in `src/weiterleitungen.csv` werden beim
   Bauen automatisch in `404.html` übernommen.
-
-## Zugang
-
-- **GitHub:** Repo `marksmagister/wapa-website`, Account von Noah. Lokale Kopie
-  `~/Developer/wapa-website`.
-- **Domain/DNS:** Strato, Konto des Vereins (Zugangsdaten beim Vorstand, nicht hier).
-  Nur nötig, wenn sich am Hosting etwas ändert. DNS: A `185.199.108.153`,
-  AAAA `2606:50c0:8000::153` (GitHub Pages), MX (Mail) nicht anfassen.

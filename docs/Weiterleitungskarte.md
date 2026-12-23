@@ -28,32 +28,6 @@ HTML-Weichen für Hosts, die gar nichts davon können.
 Domain die Seite läuft — für den Umzug auf gemeinsamfuerwapa.de ist nichts
 anzupassen.
 
-## Ein Punkt, der vorher entschieden werden muss
-
-Die Ziele stehen zurzeit als **Hash-Adressen** (`/#/aktuelles/…`), weil der
-Entwurf eine einzelne Datei ist. Für den Dauerbetrieb sind **echte Pfade**
-(`/aktuelles/…/`) besser: Suchmaschinen behandeln sie als eigene Seiten,
-Hash-Adressen nicht.
-
-Das Skript kann beides:
-
-```bash
-python3 src/weiterleitungen_formate.py --pfade
-```
-
-Voraussetzung für echte Pfade ist der Generator, der je Beitrag eine eigene
-Datei erzeugt — der steht noch aus. **Die linke Spalte der Karte ändert sich
-dadurch nicht**, nur die rechte. Die Arbeit ist also nicht umsonst.
-
-## Warum das vor dem Umschalten stehen muss
-
-Zehn Jahre Links zeigen auf die alten Adressen: aus Zeitungsartikeln, aus
-Newslettern, aus Suchmaschinen, aus Betterplace. Ohne Karte werden daraus am
-Umschalttag lauter Fehlseiten — und zwar genau bei den Menschen, die schon
-einmal Interesse hatten.
-
----
-
 ## Seiten
 
 | alt | neu |

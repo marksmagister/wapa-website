@@ -1127,13 +1127,6 @@ VIEWS[''] = () => `
   </div>
 </div>
 
-<section class="nurnotiz">
-  <div class="wrap">
-        ${rn('<b>Zitat und Herkunftsgeschichte sind freigegeben.</b> Bertrand Bazie hat bestätigt, dass der Text von ihm stammt und dass der Verein die Geschichte so erzählen darf (Entscheidung B6, erteilt 21.08.2026). Bis dahin stand hier die Quelle statt seines Namens — bei einem Text über den Tod eines Menschen ist eine naheliegende Vermutung keine Zuschreibung.')}
-    ${rn('<b>Zum Bild:</b> Das Hero-Foto steht rechts statt hinter der Schrift. Damit muss kein Farbverlauf über das Motiv gelegt werden, um Text lesbar zu machen — der übliche Grund, warum Vereinsseiten alle gleich aussehen. Die Bildunterschrift kann so auch etwas sagen.')}
-  </div>
-</section>
-
 <hr class="hr">
 
 
@@ -1206,8 +1199,7 @@ VIEWS[''] = () => `
         </div>
       </div>
     </div>
-    ${rn('<b>Statt Kachelraster:</b> Die Projekte hängen inhaltlich zusammen — jedes ist aus dem vorigen entstanden. Vier gleich große Bildkacheln verstecken genau das. Diese Spur zeigt, dass Spenden hier nicht versickern, sondern aufeinander aufbauen. Der bisherige Entwurf brauchte dafür den Satz „100 % der Spenden in Projekte“, der laut Leitfaden (Entscheidung 4) rechtlich heikel ist.')}
-  </div>
+    </div>
 </section>
 
 
@@ -1291,8 +1283,7 @@ VIEWS['projekte'] = () => {
 <section style="padding-top:2.6rem"><div class="wrap">
   <div class="filter">${kats.map(k=>`<button class="${k===filter?'on':''}" onclick="setFilter('${k}')">${k}</button>`).join('')}</div>
   <div class="reg">${zeilen.map(zeile).join('')}</div>
-  ${rn('<b>Ein Fehler der alten Seite:</b> Die Projekte lagen in Avada-„portfolio-items“ mit Adressen wie <code>?portfolioCats=31,30</code>. „Garten Wasserturm“ erschien dadurch zweimal auf derselben Seite. In einem Register mit einer Zeile je Projekt kann das nicht passieren.')}
-</div></section>
+  </div></section>
 ${spendenBlock()}`;
 };
 function setFilter(k){ location.hash = k==='Alle' ? '#/projekte' : '#/projekte/'+encodeURIComponent(k); }
@@ -1314,8 +1305,7 @@ VIEWS['aktuelles'] = () => `
     </div>
   </a>
   <div class="liste">${NEWS.slice(1).map(zl).join('')}</div>
-  ${rn('<b>Zum Veröffentlichen:</b> Ein neuer Beitrag ist künftig eine neue Markdown-Datei im Repository. Titel, Datum, Vorschaubild und diese Liste entstehen beim Erzeugen der Seite — es gibt kein Redaktionssystem mehr zu pflegen und keine Plugins zu aktualisieren.')}
-</div></section>
+  </div></section>
 <section class="erde" id="newsletter"><div class="wrap">
   <span class="kt hell">Newsletter</span>
   <h2>E-Mail bei neuen Beiträgen</h2>
@@ -1342,7 +1332,7 @@ VIEWS['beitrag'] = (slug) => {
     : '';
   const text = n.body || `<p style="font-size:1.16rem">${anriss(n)}</p>`;
   const hinweis = n.slug==='waldgarten-august-2026'
-    ? rn('<b>Dieser Beitrag ist ein Vorschlag, kein beschlossener Text.</b> Die Fotos sind echt (12. August 2026), die Worte hat der Entwurf beigesteuert — sie gehören vom Verein geschrieben oder wenigstens abgenommen. Er steht hier, weil er zeigt, wie ein neuer Beitrag aussieht: eine Markdown-Datei mit Titel, Datum, Text und einem Ordner Bilder. Und weil der bislang neueste Beitrag vom Januar 2024 stammt — eine Lücke, die auf der Startseite stärker auffällt als jedes Gestaltungsdetail.')
+    ? ''
     : '';
   return `
 <div class="kopf"><div class="wrap" style="max-width:44rem;margin-inline:auto">
@@ -1393,8 +1383,7 @@ VIEWS['ueber-uns'] = () => `
     </div>
     <div>
       <img src="${B.bertrandSolar}" alt="Bertrand Bazie an der Solaranlage" style="width:100%;height:auto">
-      ${rn('<b>Wapa in Zahlen:</b> rund 1.000 Einwohner. Regenzeit Juni bis Oktober, Trockenzeit Oktober bis Mai. Ab Ende Februar fallen viele Brunnen trocken — dann fehlt Wasser für Menschen, Gärten und Vieh.')}
-    </div>
+      </div>
   </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
@@ -1533,40 +1522,6 @@ VIEWS['projekt'] = (slug) => {
 ${spendenBlock()}`;
 };
 
-/* ============ PRÜFLISTE — was neu ist ============
-   Erzeugt sich aus den Daten selbst. Wird `neu` bei einem Projekt entfernt,
-   verschwindet es hier automatisch. Kein zweites Dokument, das veralten kann. */
-const PRUEFLISTE = () => {
-  const offen = REG.filter(p=>p.neu);
-  const quellen = [...new Set(offen.map(p=>p.neu))];
-  return `
-<div class="kopf"><div class="wrap" style="max-width:44rem;margin-inline:auto">
-  <span class="kt gruen">Prüfliste</span>
-  <h1 style="font-size:clamp(2rem,3.8vw,2.9rem)">Was neu ist und noch bestätigt werden muss</h1>
-  <p class="lede">${offen.length} Einträge stammen aus Unterlagen, die nicht auf der bisherigen Website standen. Diese Liste ist zum Abhaken gedacht — Punkt für Punkt.</p>
-</div></div>
-<section style="padding-top:2rem"><div class="wrap"><div class="artikel">
-  <div class="hinweis">
-    <b>So ist das gemeint:</b> Jede dieser Angaben ist aus einer Quelle übernommen,
-    aber von niemandem im Verein gegengelesen. Wer sie bestätigt, sagt Bescheid —
-    dann entfällt der Eintrag in dieser Liste. Wer sie
-    für falsch hält, ebenso.
-  </div>
-  <h2>Quellen</h2>
-  <ul>${quellen.map(q=>{const n=offen.filter(p=>p.neu===q).length; return `<li><b>${q}</b> — ${n} ${n===1?'Eintrag':'Einträge'}</li>`}).join('')}</ul>
-  <h2>Zu prüfen</h2>
-</div></div>
-<div class="wrap"><div class="reg">${offen.sort((a,b)=>b.y-a.y).map(zeile).join('')}</div></div>
-<div class="wrap"><div class="artikel" style="margin-top:2rem">
-  <h2>Bekannte Unstimmigkeiten</h2>
-  <div class="preise" style="max-width:none">
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Pumpe in Wapa</div><div class="b2">Chronik sagt 2017, Website sagt 2016. Im Register steht 2016.</div></div>
-    <div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Brunnentiefe</div><div class="b2">81 m im Beitrag, 83 m auf der Projektseite. Im Register steht 81 m.</div></div>
-  </div>
-  <p style="margin-top:2rem"><a class="pf" href="#/projekte">Zum vollständigen Register</a></p>
-</div></div></section>`;
-};
-
 /* ============ PRESSE ============ */
 VIEWS['presse'] = () => `
 <div class="kopf"><div class="wrap" style="max-width:44rem;margin-inline:auto">
@@ -1576,8 +1531,7 @@ VIEWS['presse'] = () => `
 <section style="padding-top:2rem"><div class="wrap"><div class="artikel">
   <p>Berichte über unsere Arbeit, die neuesten zuerst. Wo ein Artikel beim Verlag nicht mehr abrufbar ist, verlinken wir die Fassung im Internet Archive.</p>
   <div class="presseliste">${PRESSE.map(presseZeile).join('')}</div>
-  ${rn('<b>Möglicherweise unvollständig:</b> Das sind die Berichte, die auf der bestehenden Website verlinkt sind. Die Schwäbische Zeitung hat außerdem zweimal eine Weihnachtsspendenaktion für den Verein gemacht (2019 rund 3.600 €, 2020 für die Schutzmauer) und den Tiefbrunnen 2021 mitfinanziert — ob es dazu weitere Artikel gab, ist der Website nicht zu entnehmen. Wer Ausschnitte hat, kann sie ergänzen.')}
-</div></div></section>`;
+  </div></div></section>`;
 
 /* ============ VORSTAND ============
    Grundsatz: Über eine Person steht hier nur, was der Verein selbst oder die
@@ -1624,8 +1578,6 @@ VIEWS['vorstand'] = () => `
     </article>`).join('')}
   </div>
   <div class="artikel" style="margin-top:1rem">
-  ${rn('<b>Warum hier so wenig steht — und was noch fehlt:</b> Über Menschen steht auf dieser Seite nur, was der Verein selbst oder die Presse über sie in ihrer Vereinsrolle veröffentlicht hat, oder was sie selbst beigesteuert haben. Lebensläufe aus dem Netz zusammenzusuchen wäre etwas anderes als eine Vorstellung — und niemand kann für eine andere Person einwilligen. <b>Jede und jeder schreibt den eigenen Absatz selbst</b> und gibt das eigene Bild frei; dann wird die Seite vollständig (→ B11).')}
-  ${rn('<b>Widerspruch im Impressum:</b> Dort steht Anne Schmitz als Kassenprüferin. Wenn Noah Bisinger das Amt innehat, ist das Impressum nicht aktuell — und ein Impressum ist die eine Seite, die stimmen muss.')}
   </div>
 </div></section>`;
 
@@ -1655,8 +1607,7 @@ VIEWS['burkina-faso'] = () => `
   <p>Burkina Faso zählt zu den ärmsten Ländern der Welt. Wiederkehrende Dürren erschweren die Landwirtschaft. Angebaut werden für den Eigenbedarf Hirse, Mais, Sorghum und Reis, im Süden auch Yams, Maniok und Zuckerrohr; für den Export Erdnüsse und Baumwolle.</p>
   <p>Agrarsubventionen in den USA und der EU, schwankende Weltmarktpreise und der fehlende freie Zugang afrikanischer Staaten zum Weltmarkt verhindern weitgehend den Verkauf burkinischer Baumwolle — trotz guter Qualität. Wichtigstes Exportgut ist Gold. Viele Menschen arbeiten im informellen Sektor.</p>
   <p class="quellen">Quellen: Auswärtiges Amt · Welthungerhilfe · Wikipedia · Ärzte ohne Grenzen · Länderdaten.info</p>
-  ${rn('<b>Zahlen mit Datum:</b> Die Werte stammen aus dem Bestand der alten Website und beziehen sich auf 2019. Sie gehören vor einer Veröffentlichung aktualisiert — und danach mit einer Jahresangabe versehen, damit man beim nächsten Mal sieht, wie alt sie sind.')}
-</div></div></section>`;
+  </div></div></section>`;
 
 /* ============ PARTNER ============ */
 VIEWS['partner'] = () => `
@@ -1731,8 +1682,7 @@ VIEWS['impressum'] = () => `
   <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte können wir keine Gewähr übernehmen; verantwortlich ist stets der jeweilige Anbieter. Bei Bekanntwerden von Rechtsverletzungen entfernen wir derartige Links umgehend.</p>
   <h2>Urheberrecht</h2>
   <p>Die durch den Verein erstellten Inhalte, Texte und Fotos unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des Vereins.</p>
-  ${rn('Kein Registereintrag (handelsregister.de, 23.12.2026), deshalb ohne „e. V.“. Namen und Vertretungsregelung mit der aktuellen Satzung abgleichen, Zuständigkeit nach MStV und Erklärung nach VSBG bestätigen.')}
-</div></div></section>`;
+  </div></div></section>`;
 
 /* ============ DATENSCHUTZ ============ */
 VIEWS['datenschutz'] = () => `
@@ -1746,9 +1696,6 @@ VIEWS['datenschutz'] = () => `
   <p>Gemeinsam für Wapa, vertreten durch den Vorstand<br>
      Römerweg 2, 72488 Sigmaringen<br>
      E-Mail: <a href="mailto:info@gemeinsamfuerwapa.de" style="text-decoration:underline">info@gemeinsamfuerwapa.de</a></p>
-  ${rn('Bestellpflicht für Datenschutzbeauftragte nach Art. 37 DSGVO und § 38 BDSG prüfen.')}
-
-
   <h2>2. Hosting und Server-Protokolle</h2>
   <p>Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf einer Seite übermittelt Ihr Browser technisch notwendige Daten an den Server von GitHub, insbesondere Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse, die zuvor besuchte Seite (Referrer) sowie Angaben zu Browser und Betriebssystem. GitHub verarbeitet diese Daten, um die Seite auszuliefern und die Sicherheit des Dienstes zu gewährleisten, und speichert sie in Server-Protokollen. Wir selbst haben auf diese Protokolle keinen Zugriff und werten sie nicht aus.</p>
   <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer sicheren und kostenlosen Bereitstellung der Website. Eine Übermittlung in die USA ist möglich. GitHub beschreibt seine Speicherfristen und die Grundlagen internationaler Übermittlungen in seiner <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" style="text-decoration:underline">Datenschutzerklärung</a>.</p>
@@ -1756,8 +1703,6 @@ VIEWS['datenschutz'] = () => `
   <h2>3. Besucherstatistik mit GoatCounter, keine Cookies</h2>
   <p>Um zu erfahren, wie viele Menschen unsere Website besuchen und welche Beiträge gelesen werden, nutzen wir GoatCounter, einen Dienst von Martin Tournoij, Irland (<a href="https://www.goatcounter.com/help/privacy" style="text-decoration:underline">Datenschutzhinweise von GoatCounter</a>). Beim Aufruf einer Seite lädt Ihr Browser ein kleines Skript von gc.zgo.at und meldet GoatCounter die aufgerufene Seite und die zuvor besuchte Seite (Referrer). Das Skript liest die Bildschirmbreite aus. GoatCounter ermittelt Browser, Betriebssystem, Sprache und das Land, aus dem der Aufruf kommt, und erstellt daraus Statistiken nach Stunde und Tag. Ihre IP-Adresse und die vollständige Browserkennung werden laut Anbieter nicht in der Statistikdatenbank gespeichert. Damit ein Besuch nicht mehrfach gezählt wird, hält GoatCounter sie höchstens acht Stunden im Arbeitsspeicher. Die Daten liegen auf Servern der Hetzner Online GmbH in Deutschland und Finnland. Wir sehen nur zusammengefasste Zahlen und können einzelne Besucher nicht erkennen.</p>
   <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt darin, zu verstehen, welche Inhalte unsere Mitglieder und Unterstützer erreichen. Sie können die Zählung technisch verhindern, indem Sie in Ihrem Browser JavaScript für gc.zgo.at sperren oder einen Inhaltsblocker verwenden; die Website funktioniert dann unverändert.</p>
-  ${rn('§ 25 TDDDG: Gerätezugriffe vor Veröffentlichung prüfen. Skript erst nach Einwilligung laden oder abschalten. Art. 6 Abs. 1 lit. f DSGVO ersetzt keine Einwilligung nach § 25.')}
-
   <h2>4. Links zu anderen Websites</h2>
   <p>Wir verlinken unter anderem auf Facebook, Instagram, LinkedIn und Presseartikel. Erst wenn Sie einen solchen Link anklicken, verlassen Sie unsere Website; für die Verarbeitung Ihrer Daten dort ist der jeweilige Anbieter verantwortlich.</p>
 
@@ -1772,7 +1717,6 @@ VIEWS['datenschutz'] = () => `
   <p>Die beteiligten Banken erhalten die nötigen Zahlungsdaten. Bei Rücksendung per E-Mail gilt auch Nr. 5. Wir löschen die Daten, wenn wir sie für Antrag, Mitgliedschaft und Zahlungsabwicklung nicht mehr benötigen. Gesetzliche Nachweis-, Aufbewahrungs- und Auskunftspflichten gegenüber Behörden bleiben bestehen (Art. 6 Abs. 1 lit. c DSGVO, insbesondere § 147 AO, je nach Unterlage sechs, acht oder zehn Jahre).</p>
 
   <h2>7. Newsletter</h2>
-  ${rn('Brevo-Vertrag, Auftragsverarbeitung, Drittlandtransfers und Löschfristen prüfen. Bestätigungsmail ohne Tracking versenden.')}
   <p>Für den Newsletterversand nutzen wir Brevo. Erst wenn Sie das Anmeldeformular absenden, werden Daten an Brevo übermittelt. Laut <a href="https://www.brevo.com/legal/privacypolicy/" style="text-decoration:underline">Datenschutzerklärung von Brevo</a> setzt Brevo Dienstleister innerhalb und außerhalb der EU ein.</p>
   <p>Beim Absenden gehen Ihre E-Mail-Adresse und technische Verbindungsdaten wie die IP-Adresse an Brevo (sibforms.com). Ohne Adresse und Bestätigung über den Link in der ersten E-Mail erhalten Sie keinen Newsletter (Double-Opt-in). Wir messen nicht, wer Nachrichten öffnet oder Links anklickt.</p>
   <p>Der Versand setzt Ihre Einwilligung voraus (Art. 6 Abs. 1 lit. a DSGVO, § 7 UWG). Sie können Ihre Einwilligung jederzeit per E-Mail an uns widerrufen, den Versand auch über den Abmeldelink. Die Rechtmäßigkeit der bisherigen Verarbeitung bleibt unberührt.</p>
