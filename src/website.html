@@ -530,68 +530,24 @@ footer a:hover{color:var(--gold)}
 /* Beschriftung vom Kartenbild freistellen, statt sie mit einem Kasten zu unterlegen */
 .halo{paint-order:stroke fill;stroke:var(--papier);stroke-width:3.5;stroke-linejoin:round}
 
-.lk-paar{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(24px,4vw,54px);align-items:center}
-.lk-mitte{max-width:34rem;margin:2.6rem auto 0}
-.lk-bild{max-width:44rem;margin:2.6rem auto 0}
-.lk-bild svg{display:block;width:100%;height:auto}
+.lk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lk-buehne{position:relative;height:min(68vh,560px);overflow:hidden;cursor:pointer}
+.lk-ebene{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;
+  transition:opacity .9s ease,transform 1.1s cubic-bezier(.6,0,.2,1),visibility 0s linear 1.1s}
+.lk-ebene>svg{display:block;width:100%;height:100%}
+.lk-ebene figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lk-ebene.davor{transform:scale(3.2)}
+.lk-ebene.danach{transform:scale(.4)}
+.lk-ebene.an{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.lk-schritte{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.lk-schritte button{font:inherit;font-size:.8rem;line-height:1.2;padding:8px 12px;border:1px solid var(--linie-stark);
+  border-radius:99px;background:none;color:var(--body);cursor:pointer}
+.lk-schritte button[aria-current="step"],.lk-schritte button[aria-pressed="true"]{background:var(--gruen);border-color:var(--gruen);color:#fff}
 .k-quelle{font-size:.76rem;color:var(--leise);margin:.8rem 0 0}
-.lk-orte{margin:2.2rem auto 0;max-width:44rem}
-.lk-orte .pz{grid-template-columns:8rem 1fr}
-@media(max-width:700px){.lk-paar{grid-template-columns:1fr}.lk-orte .pz{grid-template-columns:1fr;row-gap:2px}}
-.abo-status:not(:empty){border-left:3px solid var(--gold);padding:.5rem 1rem;color:#fff6ee;max-width:48ch}
-#abo-form button:disabled{opacity:.75;cursor:wait}
-
-/* Startseite */
-.auftakt{padding:clamp(28px,4vw,60px) 0 0}
-.meldung,.weitere,.leitbild{display:grid;align-items:center;gap:clamp(24px,4vw,64px)}
-.meldung{grid-template-columns: .92fr 1.18fr;text-decoration:none}
-.meldung h1{font-size:clamp(2.4rem,4.35vw,3.8rem);text-wrap:balance;line-height:1.04}
-.meldung p{font-size:clamp(1rem,1.42vw,1.16rem);max-width:42ch}
-.meldung img{width:100%;aspect-ratio:1.32;object-fit:cover}
-.meldung .kt:before{content:"";display:inline-block;width:2rem;height:3px;background:var(--gold);vertical-align:middle;margin-right:.8rem}
-.weitere{grid-template-columns:1.2fr 1fr auto;border-top:1px solid var(--linie);padding:1.5rem 0 2rem;margin-top:clamp(24px,3.4vw,46px)}
-.kurz{display:flex;align-items:center;gap:1rem;text-decoration:none}
-.kurz img{width:clamp(68px,7vw,98px);aspect-ratio:1.35;object-fit:cover}
-.kurz h2{font-size:1.16rem;line-height:1.2;margin:.2rem 0 0}
-.kurz:hover h2,.meldung:hover h1{color:var(--gruen-dark)}
-.verein{padding-bottom:0}
-.verein h2{max-width:16ch;text-wrap:balance}
-.zweck{padding-top:clamp(36px,5vw,72px)}
-.leitbild{grid-template-columns:1fr 1fr;border-top:1px solid var(--linie-stark);padding:2rem 0}
-.leitbild p,.leitbild h2{margin:0}
-.zweck .saeule+.saeule{padding-left:1.2rem}
-.hero-t{padding-right:clamp(24px,4vw,60px)}
-.hero-t h2{font-size:clamp(2.1rem,3.75vw,3.55rem);max-width:18ch;text-wrap:balance}
-.hero{min-height:0}
-@media(max-width:900px){
- .weitere{gap:16px}
- .kurz img{display:none}
- .zweck .saeule:nth-child(odd){padding-left:0}
-}
-@media(max-width:760px){
- .meldung,.leitbild,.verein .zwei,.weitere{grid-template-columns:1fr}
- .meldung img{grid-row:1;aspect-ratio:1.55}
- .meldung h1{font-size:clamp(2rem,8.7vw,2.85rem)}
- .meldung .kt,.leitbild .kt{margin-bottom:.75rem}
- .kurz img{display:block;width:72px;height:58px}
- .weitere{justify-items:start;gap:1.15rem}
- .weitere .pf{margin-top:.25rem}
- .verein .zwei>img{aspect-ratio:1.5}
- .leitbild{gap:12px}
- .zweck .saeule+.saeule{padding-left:0}
- .zweck .saeulen{grid-template-columns:1fr}
- .zweck .saeule{display:grid;grid-template-columns:2rem 1fr;align-items:baseline;border-right:0;padding:1rem 0}
- .zweck .saeule p{grid-column:2}
- .hero-b{min-height:0}
- .hero-b img{aspect-ratio:1.18}
-}
-.beitritt{padding:clamp(34px,5vw,68px) 0}
-.beitritt h1{font-size:clamp(2rem,4vw,3.35rem)}
-.beitritt .hinweis{font-size:.92rem;line-height:1.5}
-.beitritt p.hinweis{margin:.8rem 0 1.1rem;max-width:42ch}
-.beitritt .mandat{border-top:1px solid var(--linie-stark);margin-top:2rem;padding-top:1.2rem}
-.beitritt .mandat p{max-width:100ch;margin:0}
-.beitritt .pz{grid-template-columns:clamp(5rem,9vw,7.5rem) 1fr}
+.lk-orte{margin:1.4rem 0 0}
+.lk-orte .pz{grid-template-columns:7rem 1fr;padding-block:9px}
+.lk-orte .b2{font-size:.9rem}
+@media(max-width:800px){.lk{grid-template-columns:1fr}.lk-buehne{height:min(112vw,62vh,480px)}}
 </style>
 </head>
 <body class="clean">
@@ -1488,19 +1444,24 @@ VIEWS['ueber-uns'] = () => `
   </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
-  <div class="lk-paar">
-    <div>{{karte:fern}}</div>
+  <div class="lk">
+    <div>
+      <div class="lk-buehne" id="lk-buehne">
+        <figure class="lk-ebene an" data-name="Westafrika">{{karte:fern}}</figure>
+        <figure class="lk-ebene danach" data-name="Burkina Faso">{{karte:land}}</figure>
+        <figure class="lk-ebene danach" data-name="Sanguié">{{karte:nah}}</figure>
+        {{luftbilder}}
+      </div>
+      <div class="lk-schritte" id="lk-schritte" role="group" aria-label="Kartenausschnitt wählen"></div>
+    </div>
     <div>
       <span class="kt gruen">Wo wir arbeiten</span>
       <h2>Die Provinz Sanguié in Burkina Faso</h2>
       <p>Sigmaringen und Réo liegen mehr als 4.000 Kilometer Luftlinie auseinander. Sanguié liegt im Zentrum von Burkina Faso, westlich der Hauptstadt Ouagadougou.</p>
+  <div class="preise lk-orte"><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Réo</div><div class="b2">Frauenschule · Ausbildungszentrum · Sommerschule</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Wapa</div><div class="b2">Erster Brunnen · Tiefbrunnen mit Wasserturm · Waldgarten</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Agrarschule</div><div class="b2">Gelände rund 3&nbsp;ha, bei Réo</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Tukon</div><div class="b2">Wasserpumpe</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Banakio</div><div class="b2">Solar-Wasseranlage</div></div></div>
+    <p class="k-quelle">Ländergrenzen: Natural Earth (gemeinfrei). Provinzgrenze: geoBoundaries (CC&nbsp;BY&nbsp;4.0).</p>
     </div>
   </div>
-  <div class="lk-mitte">{{karte:land}}</div>
-  <div class="lk-mitte">{{karte:nah}}</div>
-  <div class="preise lk-orte"><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Réo</div><div class="b2">Frauenschule · Ausbildungszentrum · Sommerschule</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Wapa</div><div class="b2">Erster Brunnen · Tiefbrunnen mit Wasserturm · Waldgarten</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Agrarschule</div><div class="b2">Gelände rund 3&nbsp;ha, bei Réo</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Tukon</div><div class="b2">Wasserpumpe</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Banakio</div><div class="b2">Solar-Wasseranlage</div></div></div>
-  {{luftbilder}}
-  <p class="k-quelle" style="max-width:44rem;margin-inline:auto">Ländergrenzen: Natural Earth (gemeinfrei). Provinzgrenze: geoBoundaries (CC&nbsp;BY&nbsp;4.0).</p>
 </div></section>
 <section class="erde"><div class="wrap">
   <span class="kt hell">Newsletter</span>
@@ -1875,6 +1836,55 @@ function waehle(el){
   el.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
   el.classList.add('on');
 }
+/* ---------- Karte auf „Über uns“: ein Rahmen, der Schritt für Schritt heranzoomt ---------- */
+let karteUhr = null, karteBlick = null;
+function karteStarten(){
+  clearTimeout(karteUhr);
+  if(karteBlick) karteBlick.disconnect();
+  const buehne = document.getElementById('lk-buehne'); if(!buehne) return;
+  const ebenen = [...buehne.querySelectorAll('.lk-ebene')];
+  const leiste = document.getElementById('lk-schritte');
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let jetzt = 0, laeuft = false;
+  const knopf = (text, tun) => { const k = document.createElement('button'); k.type='button'; k.textContent=text; k.onclick=tun; leiste.appendChild(k); return k; };
+  const schritte = ebenen.map((e,i) => knopf(e.dataset.name, () => { halt(); zeige(i); }));
+  const spiel = knopf('▶', () => { if(laeuft) return halt(); if(jetzt === ebenen.length-1) zeige(0); start(); });
+
+  // Zoomziel: der Suchrahmen bzw. auf der Provinzkarte der Punkt von Réo
+  function ziel(i){
+    const z = ebenen[i].querySelector(i < 2 ? '.k-rahmen' : '.k-pkt');
+    if(!z) return '50% 50%';
+    const r = z.getBoundingClientRect(), b = buehne.getBoundingClientRect();
+    return (r.left + r.width/2 - b.left) + 'px ' + (r.top + r.height/2 - b.top) + 'px';
+  }
+  function zeige(i){
+    if(i !== jetzt){
+      const von = ebenen[Math.min(i,jetzt)];
+      const punkt = ziel(Math.min(i,jetzt));
+      if(Math.abs(i-jetzt) === 1){ von.style.transformOrigin = punkt; ebenen[Math.max(i,jetzt)].style.transformOrigin = punkt; }
+    }
+    jetzt = i;
+    ebenen.forEach((e,n) => { e.classList.toggle('an', n===i); e.classList.toggle('davor', n<i); e.classList.toggle('danach', n>i);
+      e.setAttribute('aria-hidden', n!==i); });
+    schritte.forEach((k,n) => n===i ? k.setAttribute('aria-current','step') : k.removeAttribute('aria-current'));
+  }
+  function marke(){ spiel.textContent = laeuft ? '❚❚' : '▶'; spiel.setAttribute('aria-label', laeuft ? 'Animation anhalten' : 'Animation abspielen'); }
+  function weiter(){
+    zeige(jetzt+1);
+    if(jetzt === ebenen.length-1) return halt();
+    karteUhr = setTimeout(weiter, 2800);
+  }
+  function start(){ laeuft = true; marke(); clearTimeout(karteUhr); karteUhr = setTimeout(weiter, 1800); }
+  function halt(){ laeuft = false; marke(); clearTimeout(karteUhr); if(karteBlick) karteBlick.disconnect(); }
+  buehne.onclick = () => { halt(); zeige((jetzt+1) % ebenen.length); };
+  zeige(0); marke();
+  // Einmal von selbst abspielen, sobald die Karte im Bild ist
+  if(!ruhig && 'IntersectionObserver' in window){
+    karteBlick = new IntersectionObserver(es => { if(es[0].isIntersecting){ karteBlick.disconnect(); start(); } }, {threshold:.7});
+    karteBlick.observe(buehne);
+  }
+}
+
 function render(){
   const h = location.hash.replace(/^#\/?/,'').replace(/\/$/,'');
   const teile = h.split('/');
@@ -1895,6 +1905,7 @@ function render(){
     a.classList.toggle('on', a.getAttribute('href') === '#/'+ziel && ziel!=='');
   });
   document.getElementById('menu').classList.remove('auf');
+  karteStarten();
   if(newsletter) document.getElementById('newsletter').scrollIntoView({block:'center', behavior:'instant'});
   else if(h === 'spenden/konto') document.querySelector('#app .iban').scrollIntoView({block:'center', behavior:'instant'});
   else window.scrollTo(0,0);
