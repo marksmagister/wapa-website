@@ -269,6 +269,9 @@ def teilbild(hier, quelle, ziel):
             break
 
 def seiten_bauen(hier):
+    os.makedirs(os.path.join(hier, TEILEN), exist_ok=True)
+    vorschau = "wapa-vorschau.jpg"
+    shutil.copyfile(os.path.join(hier, "src", vorschau), os.path.join(hier, TEILEN, vorschau))
     try:
         roh = subprocess.run(["node", os.path.join(hier, "werkzeug", "daten.mjs"),
                               os.path.join(hier, "index.html")],
@@ -281,7 +284,7 @@ def seiten_bauen(hier):
 
     for ordner in ("aktuelles", "projekt"):
         shutil.rmtree(os.path.join(hier, ordner), ignore_errors=True)
-    genutzt = {"start.jpg"}; urls = [BASIS + "/"]
+    genutzt = {"start.jpg", vorschau}; urls = [BASIS + "/"]
     for art, ordner, liste in (("beitrag", "aktuelles", daten["beitraege"]),
                                ("projekt", "projekt", daten["projekte"])):
         for e in liste:
@@ -289,7 +292,7 @@ def seiten_bauen(hier):
                 name = "%s-%s.jpg" % (art, e["slug"])
                 teilbild(hier, e["bild"], TEILEN + "/" + name); genutzt.add(name)
             else:
-                name = "start.jpg"
+                name = vorschau
             url = "%s/%s/%s/" % (BASIS, ordner, e["slug"])
             werte = {k: _html.escape(v or "", quote=True) for k, v in e.items()}
             werte.update(url=url, ziel="%s/%s" % (ordner, e["slug"]),

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gemeinsam für Wapa</title>
-<meta name="description" content="Gemeinsam für Wapa: Aus einem Brunnen in Burkina Faso sind eine Schule, ein Wasserturm und ein Waldgarten geworden.">
+<meta name="description" content="Gemeinsam für Wapa: In Wapa fing alles mit einem Brunnen an. Heute bauen wir gemeinsam mit den Menschen vor Ort Schulen und sichern die Wasserversorgung in Burkina Faso.">
 <meta name="author" content="Gemeinsam für Wapa">
 <!-- Vorschau beim Teilen in Messengern und E-Mail -->
 <link rel="canonical" href="https://gemeinsamfuerwapa.de/">
@@ -12,15 +12,18 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Gemeinsam für Wapa">
-<meta property="og:description" content="Aus einem Brunnen in Burkina Faso sind eine Schule, ein Wasserturm und ein Waldgarten geworden.">
+<meta property="og:description" content="In Wapa fing alles mit einem Brunnen an. Heute bauen wir gemeinsam mit den Menschen vor Ort Schulen und sichern die Wasserversorgung in Burkina Faso.">
 <meta property="og:site_name" content="Gemeinsam für Wapa">
-<meta property="og:image" content="https://gemeinsamfuerwapa.de/assets/teilen/start.jpg">
+<meta property="og:image" content="https://gemeinsamfuerwapa.de/assets/teilen/wapa-vorschau.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png?v=2">
 <link rel="alternate" type="application/rss+xml" title="Gemeinsam für Wapa – Aktuelles" href="https://gemeinsamfuerwapa.de/feed.xml">
-<meta property="og:image:alt" content="Der Gärtner blickt über den Waldgarten am Wasserturm in Wapa">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Gemeinsam für Wapa – Vereinszeichen über einer Landschaft in Grün, Rot und Gold">
+<meta name="twitter:image" content="https://gemeinsamfuerwapa.de/assets/teilen/wapa-vorschau.jpg">
+<meta name="twitter:image:alt" content="Gemeinsam für Wapa – Vereinszeichen über einer Landschaft in Grün, Rot und Gold">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7E3A20">
 <link rel="stylesheet" href="fonts.css">
@@ -1096,6 +1099,8 @@ function spendenBlock(){ return `
   </div>
 </section>`;}
 
+const VIEWS = {};
+
 document.addEventListener('submit', async event => {
   const form = event.target;
   if (form.id !== 'abo-form') return;
@@ -1130,7 +1135,6 @@ document.addEventListener('submit', async event => {
   }
 });
 
-const VIEWS = {};
 
 VIEWS[''] = () => `
 <section class="auftakt">
