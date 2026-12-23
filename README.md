@@ -46,7 +46,7 @@ Braucht Pillow: `python3 -m pip install Pillow`
 
 | | |
 |---|---|
-| `werkzeug/karte.py` | Übersichtskarten als statisches SVG → `werkzeug/karte.svg.txt`. Geodaten vorher mit `werkzeug/holen.sh` holen (bewusst nicht eingecheckt). **Noch nicht in der Seite eingebaut.** |
+| `werkzeug/karte.py` | Übersichtskarten als statisches SVG → `werkzeug/karte.svg.txt`. Geodaten vorher mit `werkzeug/holen.sh` holen (bewusst nicht eingecheckt). `build.py` setzt sie auf „Über uns“ ein; Luftbilder abschaltbar über `LUFTBILDER` in `build.py`. |
 | `werkzeug/beitrittserklaerung.html` | Quelle der Beitrittserklärung. Rendern mit `node werkzeug/pdf.mjs` → `assets/dokumente/`; die ausfüllbaren Felder setzt danach `werkzeug/pdf_felder.py` (braucht PyMuPDF). Felder sind im HTML mit `data-feld`/`data-wahl` markiert. |
 | `werkzeug/visitenkarte.html` | Visitenkarte. Rendern mit `node werkzeug/karte-pdf.mjs` → `druck/` |
 | `src/weiterleitungen.csv` | Weiterleitungen der alten WordPress-Adressen. Formate erzeugen mit `python3 src/weiterleitungen_formate.py` |
