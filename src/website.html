@@ -493,6 +493,46 @@ footer a:hover{color:var(--gold)}
 #lb .vor{right:.2rem;top:50%;transform:translateY(-50%)}
 #lb .zur{left:.2rem;top:50%;transform:translateY(-50%)}
 #lb .nr{position:absolute;top:1rem;left:1rem;color:#AFA697;font-size:.8rem}
+/* Übersichtskarte (Über uns) */
+.karte{width:100%;height:auto;display:block}
+.k-land{fill:var(--papier2);stroke:var(--linie);stroke-width:.8}
+.k-de{fill:var(--linie);stroke:var(--linie-stark);stroke-width:.8}
+.k-bf{fill:var(--gruen-soft);stroke:var(--gruen);stroke-width:1.4}
+/* Landkarte: das Land als ruhige Fläche, die Provinz als Akzent darin */
+.k-bf-voll{fill:var(--papier);stroke:var(--gruen);stroke-width:1.5}
+.k-prov-klein{fill:var(--gruen);stroke:var(--gruen-dark);stroke-width:.8;opacity:.9}
+.k-rahmen{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-dasharray:4 3}
+.k-pkt-neben{fill:var(--leise)}
+/* Die Länder zwischen hier und dort: nur Umriss, keine Fläche. Sichtbar,
+   aber ohne Gewicht — der Blick soll unten bleiben. */
+.k-durch{fill:none;stroke:var(--linie);stroke-width:.8}
+.k-fern{font-family:var(--t);font-size:9.5px;fill:var(--linie-stark);letter-spacing:.02em}
+.k-neben{font-family:var(--t);font-size:10.5px;fill:var(--leise)}
+.k-massstab{stroke:var(--leise);stroke-width:1.2}
+.k-prov{fill:var(--gruen-soft);stroke:var(--gruen);stroke-width:1.6}
+.k-bogen{fill:none;stroke:var(--erde-hell);stroke-width:1.4;stroke-dasharray:5 4;opacity:.9}
+.k-fuehr{stroke:var(--linie-stark);stroke-width:.9}
+.k-pkt{fill:var(--gruen)}
+.k-pkt-de{fill:var(--erde)}
+.k-pkt-frei{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-dasharray:3 2.6}
+.k-pkt-kern{fill:var(--gold-text)}
+.k-ort{font-family:var(--d);font-size:14px;fill:var(--ink);font-weight:500}
+.k-land-be{font-family:var(--t);font-size:10px;fill:var(--gruen);
+  letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.k-mass{font-family:var(--t);font-size:11px;fill:var(--erde);letter-spacing:.03em}
+.k-titel{font-family:var(--t);font-size:11px;fill:var(--leise);
+  letter-spacing:.19em;text-transform:uppercase;font-weight:700}
+/* Beschriftung vom Kartenbild freistellen, statt sie mit einem Kasten zu unterlegen */
+.halo{paint-order:stroke fill;stroke:var(--papier);stroke-width:3.5;stroke-linejoin:round}
+
+.lk-paar{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(24px,4vw,54px);align-items:center}
+.lk-mitte{max-width:34rem;margin:2.6rem auto 0}
+.lk-bild{max-width:44rem;margin:2.6rem auto 0}
+.lk-bild svg{display:block;width:100%;height:auto}
+.k-quelle{font-size:.76rem;color:var(--leise);margin:.8rem 0 0}
+.lk-orte{margin:2.2rem auto 0;max-width:44rem}
+.lk-orte .pz{grid-template-columns:8rem 1fr}
+@media(max-width:700px){.lk-paar{grid-template-columns:1fr}.lk-orte .pz{grid-template-columns:1fr;row-gap:2px}}
 </style>
 </head>
 <body class="clean">
@@ -1354,6 +1394,21 @@ VIEWS['ueber-uns'] = () => `
       ${rn('<b>Wapa in Zahlen:</b> rund 1.000 Einwohner. Regenzeit Juni bis Oktober, Trockenzeit Oktober bis Mai. Ab Ende Februar fallen viele Brunnen trocken — dann fehlt Wasser für Menschen, Gärten und Vieh.')}
     </div>
   </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="lk-paar">
+    <div>{{karte:fern}}</div>
+    <div>
+      <span class="kt gruen">Wo wir arbeiten</span>
+      <h2>Die Provinz Sanguié in Burkina Faso</h2>
+      <p>Sigmaringen und Réo liegen mehr als 4.000 Kilometer Luftlinie auseinander. Sanguié liegt im Zentrum von Burkina Faso, westlich der Hauptstadt Ouagadougou.</p>
+    </div>
+  </div>
+  <div class="lk-mitte">{{karte:land}}</div>
+  <div class="lk-mitte">{{karte:nah}}</div>
+  <div class="preise lk-orte"><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Réo</div><div class="b2">Frauenschule · Ausbildungszentrum · Sommerschule</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Wapa</div><div class="b2">Erster Brunnen · Tiefbrunnen mit Wasserturm · Waldgarten</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Agrarschule</div><div class="b2">Gelände rund 3&nbsp;ha, bei Réo</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Tukon</div><div class="b2">Wasserpumpe</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Banakio</div><div class="b2">Solar-Wasseranlage</div></div></div>
+  {{luftbilder}}
+  <p class="k-quelle" style="max-width:44rem;margin-inline:auto">Ländergrenzen: Natural Earth (gemeinfrei). Provinzgrenze: geoBoundaries (CC&nbsp;BY&nbsp;4.0).</p>
 </div></section>
 <section class="erde"><div class="wrap">
   <span class="kt hell">Newsletter</span>

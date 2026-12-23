@@ -25,6 +25,10 @@ BASIS = "https://gemeinsamfuerwapa.de"
 BREITE   = 1500   # längste Kante der Webfassung
 QUALITAET = 78
 
+# Luftbilder (Google Earth) auf der Karte unter „Über uns“. False nimmt sie
+# samt Bilddateien aus der ausgelieferten Seite.
+LUFTBILDER = True
+
 def slug(t):
     for a, b in (("%20",""),("%28",""),("%29",""),(" ",""),("(",""),(")",""),(".","-")):
         t = t.replace(a, b)
@@ -48,8 +52,27 @@ def notizen_entfernen(s):
     print("  %d Arbeitsnotizen entfernt." % vorher)
     return s
 
+def karte_einsetzen(s, hier):
+    """Übersichtskarte (werkzeug/karte.svg.txt) und Luftbilder einfügen."""
+    svgs = io.open(os.path.join(hier, "werkzeug", "karte.svg.txt"), encoding="utf-8").read().split("\n\n")
+    texte = {"fern": "Karte: Westafrika mit der Strecke von Sigmaringen nach Burkina Faso",
+             "land": "Karte: Burkina Faso mit der Provinz Sanguié",
+             "nah":  "Karte: Provinz Sanguié mit den Projektorten"}
+    for (name, text), svg in zip(texte.items(), svgs):
+        s = s.replace("{{karte:%s}}" % name, svg.replace('aria-label="Karte"', 'aria-label="%s"' % text))
+    ziel = os.path.join(hier, "assets", "karte")
+    shutil.rmtree(ziel, ignore_errors=True)
+    block = ""
+    if LUFTBILDER:
+        block = io.open(os.path.join(hier, "src", "karte-luftbilder.html"), encoding="utf-8").read()
+        os.makedirs(ziel)
+        for f in re.findall(r'href="assets/karte/([^"]+)"', block):
+            shutil.copyfile(os.path.join(hier, "werkzeug", f), os.path.join(ziel, f))
+    return s.replace("{{luftbilder}}", block)
+
 def html_bauen(quelle, hier):
     s = io.open(quelle, encoding="utf-8").read()
+    s = karte_einsetzen(s, hier)
 
     s = re.sub(r'<link rel="preconnect"[^>]*>\s*', "", s)
     s = re.sub(r'<link href="https://fonts\.googleapis\.com[^"]*" rel="stylesheet">',
