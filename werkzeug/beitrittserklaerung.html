@@ -47,7 +47,6 @@ h2{font-family:var(--t);font-size:2.5mm;font-weight:700;letter-spacing:.18em;
 
 .wahl{display:flex;justify-content:space-between;align-items:flex-start;margin:3mm 0 1mm}
 .opt{display:flex;align-items:flex-start;gap:1.5mm;font-family:var(--d);font-size:3.5mm;line-height:5mm;white-space:nowrap;color:var(--ink)}
-.opt small{display:block;font-size:2.8mm;line-height:3.5mm}
 .kasten{width:4.4mm;height:4.4mm;border:.35mm solid var(--ink);flex:none}
 .opt .betrag-linie{display:inline-block;width:22mm;margin-right:-1mm;height:5mm;border-bottom:.3mm solid var(--ink)}
 .klein{font-size:2.5mm;color:var(--leise)}
@@ -90,11 +89,12 @@ h2{font-family:var(--t);font-size:2.5mm;font-weight:700;letter-spacing:.18em;
 
   <h2>Mitgliedsbeitrag <span class="klein">(kein Mindestbetrag)</span></h2>
   <div class="wahl">
-    <div class="opt"><span class="kasten" data-wahl="3"></span><span>3 € im Monat<small>36 € im Jahr</small></span></div>
-    <div class="opt"><span class="kasten" data-wahl="10"></span><span>10 € im Monat<small>120 € im Jahr</small></span></div>
-    <div class="opt"><span class="kasten" data-wahl="25"></span><span>25 € im Monat<small>300 € im Jahr</small></span></div>
+    <div class="opt"><span class="kasten" data-wahl="3"></span><span>3 € im Monat</span></div>
+    <div class="opt"><span class="kasten" data-wahl="10"></span><span>10 € im Monat</span></div>
+    <div class="opt"><span class="kasten" data-wahl="25"></span><span>25 € im Monat</span></div>
     <div class="opt"><span class="kasten" data-wahl="eigener"></span><span class="betrag-linie" data-feld="eigener_betrag"></span>€ im Monat</div>
   </div>
+  <div class="klein">Wir ziehen den Beitrag für das ganze Jahr (12 × Monatsbeitrag) einmal im März ein.</div>
 
   <h2>SEPA-Basislastschriftmandat · Wiederkehrende Zahlungen</h2>
   <div>Gläubiger: Mudawane Wapa Yila Sigmaringen, Römerweg 2, 72488 Sigmaringen, Deutschland</div>
