@@ -540,6 +540,12 @@ footer a:hover{color:var(--gold)}
 .ka-seite{display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:560px;
   border-bottom:1px solid var(--linie)}
 .ka-tafel{overflow-y:auto;overscroll-behavior:contain;padding:clamp(22px,3vh,40px) 28px 28px clamp(20px,4vw,44px)}
+.ka-tafel{display:flex;flex-direction:column}
+.ka-tafel>*{flex:none}
+.ka-tafel .ka-fuss{position:sticky;bottom:-28px;margin:auto 0 -28px;padding:12px 0;display:flex;gap:1.4rem;background:var(--papier);font-size:.84rem;max-width:none}
+.ka-fuss a{color:var(--body);text-decoration:none;padding:5px 0}
+.ka-fuss a:hover{color:var(--gruen);text-decoration:underline}
+.kartenseite footer{display:none}   /* die Karte füllt das Fenster; Pflichtlinks stehen unter der Tafel */
 .ka-tafel h1{font-size:clamp(2rem,3vw,2.6rem);margin-bottom:.35em}
 .ka-tafel h2{font-size:1.9rem;margin:0 0 .1em;outline:none}
 .ka-tafel p{font-size:.98rem}
@@ -595,6 +601,7 @@ footer a:hover{color:var(--gold)}
 @media(max-width:860px){
   .ka-seite{display:flex;flex-direction:column-reverse;height:auto;min-height:0}
   .ka-seite .ka-buehne{height:min(56svh,460px);min-height:320px;scroll-margin-top:66px}
+  .ka-tafel .ka-fuss{position:static;margin:1.6rem 0 0}
   .ka-tafel{overflow:visible;padding:22px clamp(20px,4vw,44px) 30px}
   .ka-klein{grid-template-columns:minmax(0,1fr)}
   .ka-stufen{left:8px;top:8px;padding:0 2px}.ka-stufen button,.ka-stufen span{padding:0 7px;font-size:.8rem}
@@ -2023,6 +2030,7 @@ VIEWS['wo-wir-arbeiten'] = () => `
       <p class="k-quelle">Ländergrenzen: Natural Earth (gemeinfrei). Provinzgrenze: geoBoundaries (CC&nbsp;BY&nbsp;4.0). Satellitenbild: enthält veränderte Copernicus-Sentinel-Daten 2025.${Object.keys(KARTE.bilder).length?' Luftbilder: Google Earth, ©&nbsp;Airbus, 17.05.2025.':''}</p>
     </div>
     <div id="ka-ort" hidden></div>
+    <p class="ka-fuss"><a href="#/impressum">Impressum</a><a href="#/datenschutz">Datenschutz</a><a href="mailto:info@gemeinsamfuerwapa.de">Kontakt</a></p>
   </div>
   <div class="ka-buehne" id="ka-buehne">
     <canvas role="img" aria-label="Karte: von Sigmaringen über Burkina Faso und die Provinz Sanguié bis zu den Projektorten rund um Réo"></canvas>
@@ -2252,7 +2260,7 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
   const start=adresse().split('/')[1];
   const ueber=document.getElementById('ka-ueber'), alle=document.getElementById('ka-alle');
   let anflug=still||ruhig||anflugGesehen||ort[start] ? null : [{id:'bf',dauer:2.4,warten:.2},{id:'orte',dauer:2.7,warten:.4}];
-  let wo=still||anflug?'fern':ort[start]?start:'orte', flug=null, sichtbar=false, raf=0, zuletzt=0;
+  let wo=still||anflug?'fern':ort[start]?start:'orte', flug=null, rad=0, radX=0, radY=0, sichtbar=false, raf=0, zuletzt=0;
   // Tafel neben der Karte: Liste aller Orte oder der gewählte Ort; die Adresse geht mit
   function markiere(id, leise){
     if(id===aktiv && !leise) return;
@@ -2284,7 +2292,7 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     return STUFEN.find(n => stopp[n].w<w/1.15) || (KARTE.bilder.frauenschule ? 'frauenschule' : null);
   }
   function knoepfe(){ if(still) return; rein.disabled=!stufe(1); raus.disabled=!stufe(-1); }
-  function uebernehmen(){ bogen=1; flug=null; if(anflug){ anflug=null; anflugGesehen=true; ueber.hidden=true; } }
+  function uebernehmen(){ bogen=1; flug=null; rad=0; if(anflug){ anflug=null; anflugGesehen=true; ueber.hidden=true; } }
   function ueberspringen(){ uebernehmen(); wo='orte'; kam={...stopp.orte}; zeichne(); knoepfe(); }
   function gehe(id){
     if(!id) return;
@@ -2309,9 +2317,13 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     const e=flug ? flug.t*flug.t*(3-2*flug.t) : 1;
     if(flug) kam=e<1 ? flug.b.bei(e) : {...stopp[wo]};
     if(e>=1) flug=null;
+    if(rad){
+      const n=Math.abs(rad)<.004 ? rad : rad*(1-Math.exp(-dt*10)); rad-=n;
+      zoomen(Math.exp(n),radX,radY); if(zuWeit()) gesperrt=true; else knoepfe();
+    }
     zeichne(); weiter();
   }
-  function weiter(){ if(!raf && sichtbar && (flug || anflug || bogen<1)) raf=requestAnimationFrame(schritt); }
+  function weiter(){ if(!raf && sichtbar && (flug || anflug || rad || bogen<1)) raf=requestAnimationFrame(schritt); }
   function los(){ if(!raf){ zuletzt=performance.now(); weiter(); } }
   if(alle) alle.onclick = () => gehe('orte');
   if(!still){ rein.onclick = () => gehe(stufe(1)); raus.onclick = () => gehe(stufe(-1)); }
@@ -2351,7 +2363,7 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     });
   };
 
-  /* --- Von Hand: ziehen (Maus), zwei Finger (Handy), Strg/Trackpad-Zoom. Ein Finger und das Mausrad scrollen die Seite. --- */
+  /* --- Von Hand: ziehen (Maus), zwei Finger (Handy), Mausrad oder Trackpad. Ein Finger scrollt am Handy die Seite. --- */
   function vonHand(){ uebernehmen(); wo=null; }
   function schieben(dx,dy){ const q=W/kam.w; kam.x=klemme(kam.x-dx/q/Math.cos(kam.y*RAD),-20,22); kam.y=klemme(kam.y+dy/q,2,54); }
   function zoomen(f,mx,my){
@@ -2384,10 +2396,18 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     e.preventDefault(); const n=finger(e); vonHand(); schieben(n.x-griff.x,n.y-griff.y); zoomen(griff.d/n.d,n.x,n.y); griff=zuWeit() ? null : n; stand();
   }, {passive:false});
   cv.addEventListener('touchend', () => { griff=null; });
-  cv.addEventListener('wheel', e => {
-    if(!e.ctrlKey && !e.metaKey) return;
-    e.preventDefault(); if(flug && wo==='orte' && !anflug) return;   // Schwung nach dem Zurückspringen
-    const r=cv.getBoundingClientRect(); vonHand(); zoomen(Math.exp(klemme(e.deltaY,-60,60)*.012),e.clientX-r.left,e.clientY-r.top); zuWeit(); stand();
+  // Scrollen über der Karte zoomt, sanft und nachlaufend. Nach dem Rücksprung zu allen Orten
+  // zählt der restliche Schwung derselben Geste nicht mehr.
+  let gesperrt=false, letztesRad=0;
+  if(!still) cv.addEventListener('wheel', e => {
+    e.preventDefault();
+    const pause=e.timeStamp-letztesRad>180; letztesRad=e.timeStamp;
+    if(pause) gesperrt=false;
+    if(gesperrt || flug || anflug) return;
+    const r=cv.getBoundingClientRect(), d=e.deltaY*(e.deltaMode===1?33:1);
+    rad=klemme(rad+(e.ctrlKey ? klemme(d,-60,60)*.012 : klemme(d,-120,120)*.0018),-1.2,1.2);
+    radX=e.clientX-r.left; radY=e.clientY-r.top;
+    if(wo){ const x=rad; vonHand(); rad=x; } los();
   }, {passive:false});
 
   function groesse(){
@@ -2489,6 +2509,7 @@ function render(){
   else out = (VIEWS[teile[0]] || VIEWS['fehlt'])();
   const app = document.getElementById('app'), hoehe = window.scrollY;
   app.innerHTML = out;
+  document.body.classList.toggle('kartenseite', !!document.getElementById('ka-tafel'));
   karteStarten();
   app.querySelectorAll('img.gross, .wg img').forEach(b=>{ b.tabIndex = 0; b.setAttribute('role','button'); });
   const titel = app.querySelector('h1').textContent;
