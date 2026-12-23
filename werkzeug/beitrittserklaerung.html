@@ -20,7 +20,7 @@
 html,body{margin:0;padding:0}
 body{font-family:var(--t);color:var(--body);background:#fff;font-size:3.1mm;line-height:1.45;
   -webkit-font-smoothing:antialiased}
-.blatt{width:210mm;height:297mm;position:relative;padding:14mm 20mm 0}
+.blatt{width:210mm;height:297mm;position:relative;padding:10mm 20mm 0}
 
 .kopf{display:flex;justify-content:space-between;align-items:baseline;
   border-bottom:.3mm solid var(--linie);padding-bottom:4mm}
@@ -30,19 +30,19 @@ body{font-family:var(--t);color:var(--body);background:#fff;font-size:3.1mm;line
 .adresse{font-size:2.5mm;color:var(--leise);text-align:right}
 
 h1{font-family:var(--d);font-weight:500;font-size:11mm;line-height:1;color:var(--ink);
-  letter-spacing:-.02em;margin:9mm 0 3mm}
+  letter-spacing:-.02em;margin:5mm 0 3mm}
 .lede{margin:0 0 2mm;max-width:150mm}
 
 h2{font-family:var(--t);font-size:2.5mm;font-weight:700;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--gruen);margin:12mm 0 1.5mm}
+  text-transform:uppercase;color:var(--gruen);margin:5mm 0 1.5mm}
 
 .reihe{display:flex;gap:6mm;margin-bottom:1.5mm}
 .feld{flex:1}
 .feld.s{flex:0 0 32mm}
 .feld.m{flex:0 0 52mm}
-.linie{height:8mm;border-bottom:.3mm solid var(--ink)}
-.lab{font-size:2.4mm;color:var(--leise);margin-top:1mm;margin-bottom:2.4mm}
-.fest{height:8mm;border-bottom:.3mm solid var(--linie);display:flex;align-items:flex-end;
+.linie{height:7mm;border-bottom:.3mm solid var(--ink)}
+.lab{font-size:2.4mm;color:var(--leise);margin-top:1mm;margin-bottom:1mm}
+.fest{height:7mm;border-bottom:.3mm solid var(--linie);display:flex;align-items:flex-end;
   padding-bottom:1mm;color:var(--ink)}
 
 .wahl{display:flex;justify-content:space-between;align-items:flex-start;margin:3mm 0 1mm}
@@ -96,14 +96,23 @@ h2{font-family:var(--t);font-size:2.5mm;font-weight:700;letter-spacing:.18em;
     <div class="opt"><span class="kasten" data-wahl="eigener"></span><span class="betrag-linie" data-feld="eigener_betrag"></span>€ im Monat</div>
   </div>
 
-  <h2>SEPA-Lastschriftmandat</h2>
+  <h2>SEPA-Basislastschriftmandat · Wiederkehrende Zahlungen</h2>
+  <div>Gläubiger: Mudawane Wapa Yila Sigmaringen, Römerweg 2, 72488 Sigmaringen, Deutschland</div>
   <div class="reihe">
     <div class="feld"><div class="fest">DE42ZZZ00002068902</div><div class="lab">Gläubiger-Identifikationsnummer</div></div>
     <div class="feld"><div class="fest" style="color:var(--leise)">wird separat mitgeteilt</div><div class="lab">Mandatsreferenz</div></div>
   </div>
   <div class="reihe">
     <div class="feld"><div class="linie" data-feld="iban"></div><div class="lab">IBAN</div></div>
-    <div class="feld m"><div class="linie" data-feld="kontoinhaber"></div><div class="lab">Kontoinhaber/in, falls abweichend</div></div>
+  </div>
+  <div class="klein">Kontoinhaber/in: Name und Anschrift wie oben, sonst bitte hier eintragen. Wohnsitzland bitte immer angeben.</div>
+  <div class="reihe">
+    <div class="feld"><div class="linie" data-feld="kontoinhaber"></div><div class="lab">Vor- und Nachname</div></div>
+    <div class="feld"><div class="linie" data-feld="konto_strasse"></div><div class="lab">Straße und Hausnummer</div></div>
+  </div>
+  <div class="reihe">
+    <div class="feld"><div class="linie" data-feld="konto_ort"></div><div class="lab">PLZ und Ort</div></div>
+    <div class="feld"><div class="linie" data-feld="konto_land"></div><div class="lab">Land</div></div>
   </div>
   <div class="mandat">
     Ich ermächtige Mudawane Wapa Yila Sigmaringen, den Jahresbeitrag (12 × Monatsbeitrag)
@@ -111,24 +120,22 @@ h2{font-family:var(--t);font-size:2.5mm;font-weight:700;letter-spacing:.18em;
     Kreditinstitut an, die von Mudawane Wapa Yila Sigmaringen auf mein Konto gezogenen
     Lastschriften einzulösen. Hinweis: Ich kann innerhalb von acht Wochen, beginnend mit dem
     Belastungsdatum, die Erstattung des belasteten Betrages verlangen. Es gelten dabei die mit
-    meinem Kreditinstitut vereinbarten Bedingungen.
+    meinem Kreditinstitut vereinbarten Bedingungen. Der Verein teilt mir die Mandatsreferenz vor dem ersten Einzug mit und kündigt Betrag und Fälligkeit mindestens 14 Kalendertage vor dem jeweiligen Einzug an.
   </div>
 
-  <div class="reihe" style="margin-top:14mm">
+  <div class="reihe" style="margin-top:8mm">
     <div class="feld m"><div class="linie" data-feld="unterschrift_ort_datum"></div><div class="lab">Ort, Datum</div></div>
-    <div class="feld"><div class="linie"></div><div class="lab">Unterschrift (bei Minderjährigen: gesetzliche Vertretung)</div></div>
+    <div class="feld"><div class="linie"></div><div class="lab">Unterschrift Mitglied bzw. gesetzl. Vertretung</div></div>
+    <div class="feld"><div class="linie"></div><div class="lab">Unterschrift Kontoinhaber/in (SEPA)</div></div>
   </div>
 
   <div class="datenschutz">
-    Datenschutz: Wir verarbeiten diese Angaben nur zur Mitgliederverwaltung und zum Beitragseinzug
-    (Art. 6 Abs. 1 lit. b DSGVO) und geben sie nicht weiter, außer an unsere Bank für die Lastschrift.
-    Nach Ende der Mitgliedschaft löschen wir sie, sobald keine Aufbewahrungsfristen mehr entgegenstehen.
-    Auskunft, Berichtigung und Löschung jederzeit unter info@gemeinsamfuerwapa.de.
+    Verantwortlich ist Gemeinsam für Wapa e. V. (Anschrift oben, info@gemeinsamfuerwapa.de). Für Antrag und Mitgliedschaft benötigen wir Name und Anschrift, für den Einzug Beitrag und Kontodaten (Art. 6 Abs. 1 lit. b DSGVO). Bei fremdem Konto ist unser berechtigtes Interesse der vereinbarte Einzug (lit. f). Telefon freiwillig für Rückfragen. Daten gehen an beteiligte Banken, bei gesetzlicher Pflicht an Behörden. E-Mails samt Anlagen gehen über Strato auch an private Postfächer von Vorstand und Helfenden sowie an Gmail (USA-Übermittlung möglich). Löschung bei Zweckfortfall, für Belege nach gesetzlichen Fristen (lit. c, § 147 AO). Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Beschwerde beim LfDI BW. <b>Widerspruch bei lit. f aus besonderer Situation möglich.</b> Bitte vor dem Ausfüllen lesen: https://gemeinsamfuerwapa.de/#/datenschutz (Nr. 5, 6 und 8).
   </div>
 
   <div class="band">
-    <b>Ausgefüllt und unterschrieben an info@gemeinsamfuerwapa.de</b>
-    Ein Foto oder Scan genügt. Per Post: Gemeinsam für Wapa e. V., Römerweg 2, 72488 Sigmaringen.
+    <b>Bitte unterschrieben per Post an Gemeinsam für Wapa e. V.</b>
+    Römerweg 2, 72488 Sigmaringen · Alternativ Foto oder Scan per E-Mail (Weiterleitung siehe oben).
   </div>
 
 </div>
