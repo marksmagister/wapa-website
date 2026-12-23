@@ -2156,27 +2156,12 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
   }
 
   /* --- Ablauf ---
-     Solange niemand die Karte anfasst, zoomt sie mit dem normalen Scrollen der Seite: runter = näher,
-     rauf = weiter weg, ohne zusätzliche Strecke. Nach dem ersten Klick, Ziehen oder Zoomen gehört sie
-     dem Besucher; erst wenn sie ganz aus dem Bild war, folgt sie wieder dem Scrollen. */
+     Die Karte steht still, bis sie ganz zu sehen ist. Dann zeichnet sie einmal die Strecke und geht
+     langsam bis Burkina Faso, unabhängig vom Scrollen. Alles Weitere bestimmt der Besucher; wer vorher
+     klickt, zieht oder zoomt, übernimmt sofort. */
   const STUFEN=['fern','bf','prov','orte'];
-  let strecke=null, p=0, pRoh=0, frei=ruhig, flug=null, wo=ruhig?'orte':null, sichtbar=false, raf=0, zuletzt=0;
-  function streckeBauen(){
-    const legs=[0,1,2].map(i=>bahn(stopp[STUFEN[i]],stopp[STUFEN[i+1]])), teil=legs.map((l,i)=>l.S*[1.7,1,1][i]), S=teil[0]+teil[1]+teil[2];
-    // Der Weg von Westafrika nach Burkina Faso bekommt mehr Raum: dort orientiert man sich erst
-    let x=0; const marken=[0,...teil.map(l=>x+=l/S)]; marken[3]=1; strecke={legs,marken};
-  }
-  function aufStrecke(q){
-    const m=strecke.marken; let i=0; while(i<2 && q>m[i+1]) i++;
-    const t=klemme((q-m[i])/(m[i+1]-m[i]),0,1);
-    return strecke.legs[i].bei(.45*t+.55*t*t*(3-2*t));   // an jeder Stufe etwas langsamer
-  }
-  // Fortschritt 0–1: beginnt, wenn gut die Hälfte der Karte zu sehen ist, und ist fertig, wenn sie oben unter der Kopfzeile anliegt
-  function messen(){
-    const vh=innerHeight, oben=buehne.getBoundingClientRect().top, start=vh-H*.6, ende=Math.min(80,start-150);
-    return klemme((start-oben)/(start-ende),0,1);
-  }
-  function gescrollt(){ if(W && !frei){ pRoh=messen(); los(); } }
+  let wo=ruhig?'bf':'fern', begonnen=ruhig, uhr=0, flug=null, sichtbar=false, raf=0, zuletzt=0;
+  function anfahrt(){ begonnen=true; flug={b:bahn(kam,stopp.bf),t:0,dauer:3.2,warten:1.7}; wo='bf'; knoepfe(); los(); }
   function markiere(id){ aktiv=id; zeilen.forEach(z => z.setAttribute('aria-pressed', z.dataset.ort===id)); }
   // Nächste Stufe über bzw. unter dem jetzigen Ausschnitt; bei den Schulen erst Umgebung, dann Nahaufnahme
   const ohnePlus = id => id && id.replace('+','');
@@ -2190,9 +2175,10 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     return STUFEN.find(n => stopp[n].w<w/1.15) || (KARTE.bilder.reo ? 'reo' : null);
   }
   function knoepfe(){ rein.disabled=!stufe(1); raus.disabled=!stufe(-1); }
+  function uebernehmen(){ clearTimeout(uhr); begonnen=true; bogen=1; flug=null; }
   function gehe(id){
     if(!id) return;
-    frei=true; wo=id; bogen=1; markiere(ort[ohnePlus(id)]?ohnePlus(id):null);
+    uebernehmen(); wo=id; markiere(ort[ohnePlus(id)]?ohnePlus(id):null);
     if(ruhig){ kam={...stopp[id]}; zeichne(); }
     else { const b=bahn(kam,stopp[id]); flug={b,t:0,dauer:klemme(.35+b.S*.18,.45,1.1)}; los(); }
     knoepfe();
@@ -2200,20 +2186,15 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
   function schritt(jetzt){
     raf=0;
     const dt=Math.min(.1,Math.max(0,(jetzt-zuletzt)/1000)); zuletzt=jetzt;
-    if(bogen<1) bogen=Math.min(1,bogen+dt/1.1);
-    if(flug) flug.t=Math.min(1,flug.t+dt/flug.dauer);
+    if(begonnen && bogen<1) bogen=Math.min(1,bogen+dt/1.1);
+    if(flug && flug.warten>0) flug.warten-=dt;
+    else if(flug) flug.t=Math.min(1,flug.t+dt/flug.dauer);
     const e=flug ? flug.t*flug.t*(3-2*flug.t) : 1;
-    if(frei){ if(flug) kam=e<1 ? flug.b.bei(e) : {...stopp[wo]}; }
-    else {
-      const weg=(pRoh-p)*(1-Math.exp(-dt*11)), hoechst=dt*.45;   // glättet das Mausrad; auch bei schnellem Scrollen nie gehetzt
-      p+=klemme(weg,-hoechst*2,hoechst); if(Math.abs(pRoh-p)<.0004) p=pRoh;
-      kam=aufStrecke(p);
-      knoepfe();
-    }
+    if(flug) kam=e<1 ? flug.b.bei(e) : {...stopp[wo]};
     if(e>=1) flug=null;
     zeichne(); weiter();
   }
-  function weiter(){ if(!raf && sichtbar && (flug || bogen<1 || (!frei && p!==pRoh))) raf=requestAnimationFrame(schritt); }
+  function weiter(){ if(!raf && sichtbar && (flug || (begonnen && bogen<1))) raf=requestAnimationFrame(schritt); }
   function los(){ if(!raf){ zuletzt=performance.now(); weiter(); } }
   rein.onclick = () => gehe(stufe(1));
   raus.onclick = () => gehe(stufe(-1));
@@ -2229,8 +2210,19 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     return KARTE.orte.find(o => { const v=o.seite==='l'?-1:1, q=(x-X(o.lon))*v; return q>-18 && q<150 && Math.abs(y-Y(o.lat))<18; });
   };
 
+  // Ein Klick in den gestrichelten Rahmen führt eine Stufe näher
+  const imRahmen = e => {
+    const r=cv.getBoundingClientRect();
+    return STUFEN.slice(1).find(n => {
+      const z=stopp[n], q=W/kam.w, b=z.w*q, luft=Math.max(0,22-b/2);
+      if(b<20 || b>W*.8) return false;
+      const mx=(z.x-kam.x)*Math.cos(kam.y*RAD)*q, my=(kam.y-z.y)*q;
+      return Math.abs(e.clientX-r.left-W/2-mx)<b/2+luft && Math.abs(e.clientY-r.top-H/2-my)<b*H/W/2+luft;
+    });
+  };
+
   /* --- Von Hand: ziehen (Maus), zwei Finger (Handy), Strg/Trackpad-Zoom. Ein Finger und das Mausrad scrollen die Seite. --- */
-  function vonHand(){ frei=true; flug=null; wo=null; bogen=1; markiere(null); }
+  function vonHand(){ uebernehmen(); wo=null; markiere(null); }
   function schieben(dx,dy){ const q=W/kam.w; kam.x=klemme(kam.x-dx/q/Math.cos(kam.y*RAD),-20,22); kam.y=klemme(kam.y+dy/q,2,54); }
   function zoomen(f,mx,my){
     const nahAmBild=Object.values(KARTE.bilder).some(b => Math.abs(kam.x-(b.ecken[0]+b.ecken[2])/2)<.006 && Math.abs(kam.y-(b.ecken[1]+b.ecken[3])/2)<.006);
@@ -2241,7 +2233,7 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
   let zug=null, gezogen=false;
   cv.onpointerdown = e => { gezogen=false; if(e.pointerType==='mouse' && e.button===0) zug={x:e.clientX,y:e.clientY}; };
   cv.onpointermove = e => {
-    if(!zug){ cv.style.cursor = treffer(e) ? 'pointer' : ''; return; }
+    if(!zug){ cv.style.cursor = treffer(e) || imRahmen(e) ? 'pointer' : ''; return; }
     const dx=e.clientX-zug.x, dy=e.clientY-zug.y;
     if(!gezogen){ if(Math.hypot(dx,dy)<5) return; gezogen=true; cv.setPointerCapture(e.pointerId); cv.style.cursor='grabbing'; vonHand(); }
     zug={x:e.clientX,y:e.clientY}; schieben(dx,dy); stand();
@@ -2249,8 +2241,8 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
   cv.onpointerup = cv.onpointercancel = () => { zug=null; cv.style.cursor=''; };
   cv.onclick = e => {
     if(gezogen){ gezogen=false; return; }
-    if(frei && flug){ flug=null; kam={...stopp[wo]}; zeichne(); return; }   // Klick während des Flugs: gleich ans Ziel
-    const o=treffer(e); if(o) gehe(o.id);
+    if(flug){ uebernehmen(); kam={...stopp[wo]}; zeichne(); return; }   // Klick während des Flugs: gleich ans Ziel
+    const o=treffer(e); gehe(o ? o.id : imRahmen(e));
   };
   let griff=null;
   const finger = e => { const r=cv.getBoundingClientRect(), [a,b]=e.touches; return {d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1, x:(a.clientX+b.clientX)/2-r.left, y:(a.clientY+b.clientY)/2-r.top}; };
@@ -2269,14 +2261,13 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     const w=cv.clientWidth, h=cv.clientHeight; if(!w || (w===W && h===H)) return;
     W=w; H=h;
     const dpr=Math.min(2,devicePixelRatio||1); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
-    ausschnitte(); streckeBauen(); flug=null;
-    if(frei){ if(wo) kam={...stopp[wo]}; } else { p=pRoh=messen(); kam=aufStrecke(p); }
+    ausschnitte(); flug=null;
+    if(wo) kam={...stopp[wo]};
     zeichne(); knoepfe();
   }
   if(ruhig) bogen=1;
   const ro=new ResizeObserver(groesse); ro.observe(cv);
   groesse();
-  addEventListener('scroll',gescrollt,{passive:true});
   Promise.all(['500 16px Fraunces','400 13px "Atkinson Hyperlegible"'].map(f => document.fonts.load(f))).then(zeichne);
   // Die Bildränder laufen weich aus, damit die Ausschnitte ineinander übergehen
   function laden(datei){
@@ -2294,11 +2285,13 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
 [KARTE.landschaft, ...Object.values(KARTE.bilder).flatMap(b => [b.umgebung,b])].forEach(b => laden(b.datei)); } }, {rootMargin:'600px'});
   nah.observe(buehne);
   // Außerhalb des Bildes ruht die Karte
-  const io=new IntersectionObserver(es => { const q=es[es.length-1].intersectionRatio; sichtbar=q>.1;
-    if(q===0 && !ruhig){ frei=false; flug=null; wo=null; markiere(null); p=pRoh=messen(); kam=aufStrecke(p); knoepfe(); }
-    gescrollt(); los(); }, {threshold:[0,.1,.3]});
+  const io=new IntersectionObserver(es => {
+    const e=es[es.length-1]; sichtbar=e.intersectionRatio>.1; los();
+    clearTimeout(uhr);
+    if(!begonnen && e.intersectionRect.height>=Math.min(H,innerHeight-70)*.97) uhr=setTimeout(anfahrt,350);
+  }, {threshold:[0,.1,.3,.5,.6,.7,.75,.8,.85,.9,.94,.98,1]});
   io.observe(buehne);
-  karteEnde=() => { cancelAnimationFrame(raf); raf=1; sichtbar=false; removeEventListener('scroll',gescrollt); ro.disconnect(); io.disconnect(); nah.disconnect(); };
+  karteEnde=() => { cancelAnimationFrame(raf); raf=1; sichtbar=false; clearTimeout(uhr); ro.disconnect(); io.disconnect(); nah.disconnect(); };
 }
 
 /* ---------- Router ---------- */
