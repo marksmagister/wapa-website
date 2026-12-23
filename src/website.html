@@ -498,46 +498,41 @@ footer a:hover{color:var(--gold)}
 #lb .vor{right:.2rem;top:50%;transform:translateY(-50%)}
 #lb .zur{left:.2rem;top:50%;transform:translateY(-50%)}
 #lb .nr{position:absolute;top:1rem;left:1rem;color:#AFA697;font-size:.8rem}
-/* Übersichtskarte (Über uns) */
-.karte{width:100%;height:auto;display:block}
-.k-land{fill:var(--papier2);stroke:var(--linie);stroke-width:.8}
-.k-de{fill:var(--linie);stroke:var(--linie-stark);stroke-width:.8}
-.k-bf{fill:var(--gruen-soft);stroke:var(--gruen);stroke-width:1.4}
-/* Landkarte: das Land als ruhige Fläche, die Provinz als Akzent darin */
-.k-bf-voll{fill:var(--papier);stroke:var(--gruen);stroke-width:1.5}
-.k-prov-klein{fill:var(--gruen);stroke:var(--gruen-dark);stroke-width:.8;opacity:.9}
-.k-rahmen{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-dasharray:4 3}
-.k-pkt-neben{fill:var(--leise)}
-/* Die Länder zwischen hier und dort: nur Umriss, keine Fläche. Sichtbar,
-   aber ohne Gewicht — der Blick soll unten bleiben. */
-.k-durch{fill:none;stroke:var(--linie);stroke-width:.8}
-.k-fern{font-family:var(--t);font-size:9.5px;fill:var(--linie-stark);letter-spacing:.02em}
-.k-neben{font-family:var(--t);font-size:10.5px;fill:var(--leise)}
-.k-massstab{stroke:var(--leise);stroke-width:1.2}
-.k-prov{fill:var(--gruen-soft);stroke:var(--gruen);stroke-width:1.6}
-.k-bogen{fill:none;stroke:var(--erde-hell);stroke-width:1.4;stroke-dasharray:5 4;opacity:.9}
-.k-fuehr{stroke:var(--linie-stark);stroke-width:.9}
-.k-pkt{fill:var(--gruen)}
-.k-pkt-de{fill:var(--erde)}
-.k-pkt-frei{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-dasharray:3 2.6}
-.k-pkt-kern{fill:var(--gold-text)}
-.k-ort{font-family:var(--d);font-size:14px;fill:var(--ink);font-weight:500}
-.k-land-be{font-family:var(--t);font-size:10px;fill:var(--gruen);
-  letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.k-mass{font-family:var(--t);font-size:11px;fill:var(--erde);letter-spacing:.03em}
-.k-titel{font-family:var(--t);font-size:11px;fill:var(--leise);
-  letter-spacing:.19em;text-transform:uppercase;font-weight:700}
-/* Beschriftung vom Kartenbild freistellen, statt sie mit einem Kasten zu unterlegen */
-.halo{paint-order:stroke fill;stroke:var(--papier);stroke-width:3.5;stroke-linejoin:round}
-
-.lk-paar{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(24px,4vw,54px);align-items:center}
-.lk-mitte{max-width:34rem;margin:2.6rem auto 0}
-.lk-bild{max-width:44rem;margin:2.6rem auto 0}
-.lk-bild svg{display:block;width:100%;height:auto}
-.k-quelle{font-size:.76rem;color:var(--leise);margin:.8rem 0 0}
-.lk-orte{margin:2.2rem auto 0;max-width:44rem}
-.lk-orte .pz{grid-template-columns:8rem 1fr}
-@media(max-width:700px){.lk-paar{grid-template-columns:1fr}.lk-orte .pz{grid-template-columns:1fr;row-gap:2px}}
+/* Karte (Über uns): ein Bild, eine Kamera. Gezeichnet wird im Skript, Abschnitt „Karte“ */
+.ka{display:grid;grid-template-columns:minmax(0,23rem) minmax(0,1fr);grid-template-rows:auto 1fr;
+  grid-template-areas:"kopf buehne" "orte buehne";column-gap:clamp(28px,4vw,56px)}
+.ka-kopf{grid-area:kopf}
+.ka-kopf h2{font-size:clamp(1.75rem,2.7vw,2.2rem)}
+.ka-buehne{grid-area:buehne;position:relative;height:clamp(460px,calc(100vh - 150px),640px);
+  border:1px solid var(--linie);overflow:hidden;scroll-margin:84px 0 16px}
+.ka-buehne canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ka-chip{position:absolute;background:var(--papier);color:var(--ink);font-size:.84rem;line-height:1.2;padding:9px 13px}
+.ka-titel{left:12px;top:12px;font-family:var(--d);font-size:1.06rem;font-weight:500}
+.ka-quelle{right:12px;bottom:12px;font-size:.72rem;padding:5px 9px;color:var(--body);transition:opacity .3s}
+.ka-knoepfe{position:absolute;right:12px;top:12px;display:flex;gap:6px}
+.ka-knoepfe button{position:static;font-family:var(--t);font-weight:700;border:0;cursor:pointer;
+  min-height:38px;display:flex;align-items:center;gap:.5em}
+.ka-knoepfe button:hover{background:var(--ink);color:var(--papier)}
+.ka-knoepfe [hidden],.ka-quelle[hidden]{display:none}
+.ka-orte{grid-area:orte;list-style:none;margin:1.1rem 0 0;padding:0;border-top:1.5px solid var(--ink);align-self:start}
+.ka-orte button{width:100%;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:baseline;text-align:left;
+  background:none;border:0;border-bottom:1px solid var(--linie);padding:10px 0 11px;font:inherit;font-size:.92rem;line-height:1.4;
+  color:var(--body);cursor:pointer;position:relative}
+.ka-orte b{color:var(--ink)}
+.ka-orte span{grid-column:1/-1}
+.ka-orte i{font-style:normal;font-size:.78rem;color:var(--gruen)}
+.ka-orte button:hover b{color:var(--gruen)}
+.ka-orte button::before{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.ka-orte button[aria-pressed="true"]::before{transform:none}
+.k-quelle{font-size:.76rem;color:var(--leise);margin:.8rem 0 0;max-width:none}
+@media(max-width:860px){
+  .ka{grid-template-columns:minmax(0,1fr);grid-template-areas:"kopf" "buehne" "orte"}
+  .ka-buehne{height:clamp(300px,88vw,460px);margin-inline:calc(-1*clamp(20px,4vw,44px));border-inline:0}
+  .ka-orte{border-top:0;margin-top:.3rem}
+  .ka-knoepfe #ka-alle:not([hidden])+#ka-flug{display:none}
+  .ka-titel{font-size:.95rem;max-width:calc(100% - 130px)}
+}
 .abo-status:not(:empty){border-left:3px solid var(--gold);padding:.5rem 1rem;color:#fff6ee;max-width:48ch}
 #abo-form button:disabled{opacity:.75;cursor:wait}
 
@@ -1488,19 +1483,27 @@ VIEWS['ueber-uns'] = () => `
   </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
-  <div class="lk-paar">
-    <div>{{karte:fern}}</div>
-    <div>
+  <div class="ka">
+    <div class="ka-kopf">
       <span class="kt gruen">Wo wir arbeiten</span>
-      <h2>Die Provinz Sanguié in Burkina Faso</h2>
+      <h2>Die Provinz Sanguié in Burkina&nbsp;Faso</h2>
       <p>Sigmaringen und Réo liegen mehr als 4.000 Kilometer Luftlinie auseinander. Sanguié liegt im Zentrum von Burkina Faso, westlich der Hauptstadt Ouagadougou.</p>
     </div>
+    <div class="ka-buehne" id="ka-buehne">
+      <canvas role="img" aria-label="Karte: von Sigmaringen über Burkina Faso und die Provinz Sanguié bis zu den Projektorten rund um Réo"></canvas>
+      <div class="ka-chip ka-titel"></div>
+      <div class="ka-chip ka-quelle" hidden></div>
+      <div class="ka-knoepfe"><button type="button" class="ka-chip" id="ka-alle" hidden>Alle Orte</button><button type="button" class="ka-chip" id="ka-flug"></button></div>
+    </div>
+    <ul class="ka-orte" id="ka-orte">
+      <li><button type="button" data-ort="reo" aria-pressed="false"><b>Réo</b>${KARTE.bilder.reo?'<i>Luftbild</i>':''}<span>Frauenschule · Ausbildungszentrum · Sommerschule</span></button></li>
+      <li><button type="button" data-ort="wapa" aria-pressed="false"><b>Wapa</b><span>Erster Brunnen · Tiefbrunnen mit Wasserturm · Waldgarten</span></button></li>
+      <li><button type="button" data-ort="agrarschule" aria-pressed="false"><b>Agrarschule</b>${KARTE.bilder.agrarschule?'<i>Luftbild</i>':''}<span>Gelände rund 3&nbsp;ha, bei Réo</span></button></li>
+      <li><button type="button" data-ort="tukon" aria-pressed="false"><b>Tukon</b><span>Wasserpumpe</span></button></li>
+      <li><button type="button" data-ort="banakio" aria-pressed="false"><b>Banakio</b><span>Solar-Wasseranlage</span></button></li>
+    </ul>
   </div>
-  <div class="lk-mitte">{{karte:land}}</div>
-  <div class="lk-mitte">{{karte:nah}}</div>
-  <div class="preise lk-orte"><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Réo</div><div class="b2">Frauenschule · Ausbildungszentrum · Sommerschule</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Wapa</div><div class="b2">Erster Brunnen · Tiefbrunnen mit Wasserturm · Waldgarten</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Agrarschule</div><div class="b2">Gelände rund 3&nbsp;ha, bei Réo</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Tukon</div><div class="b2">Wasserpumpe</div></div><div class="pz pz-def"><div class="b2" style="font-weight:700;color:var(--ink)">Banakio</div><div class="b2">Solar-Wasseranlage</div></div></div>
-  {{luftbilder}}
-  <p class="k-quelle" style="max-width:44rem;margin-inline:auto">Ländergrenzen: Natural Earth (gemeinfrei). Provinzgrenze: geoBoundaries (CC&nbsp;BY&nbsp;4.0).</p>
+  <p class="k-quelle">Ländergrenzen: Natural Earth (gemeinfrei). Provinzgrenze: geoBoundaries (CC&nbsp;BY&nbsp;4.0).${Object.keys(KARTE.bilder).length?' Luftbilder: Google Earth, ©&nbsp;Airbus, 17.05.2025.':''}</p>
 </div></section>
 <section class="erde"><div class="wrap">
   <span class="kt hell">Newsletter</span>
@@ -1870,6 +1873,297 @@ VIEWS['datenschutz'] = () => `
   window.addEventListener('hashchange',zu);
 })();
 
+/* ---------- Karte auf „Über uns“ ----------
+   Eine durchgehende Karte in echten Koordinaten. Die Kamera (Mitte lon/lat, w = sichtbare
+   Breite in Breitengraden) fliegt von Sigmaringen bis auf die Schuldächer; Umrisse, Orte und
+   Luftbilder liegen dabei immer an ihrer wirklichen Stelle. Daten: werkzeug/karte.py */
+const KARTE = {{karte:daten}};
+let karteEnde = null;
+function karteStarten(){
+  if(karteEnde){ karteEnde(); karteEnde = null; }
+  const buehne = document.getElementById('ka-buehne'); if(!buehne) return;
+  const cv = buehne.querySelector('canvas'), c = cv.getContext('2d');
+  const titel = buehne.querySelector('.ka-titel'), quelle = buehne.querySelector('.ka-quelle');
+  const flugKnopf = document.getElementById('ka-flug'), alleKnopf = document.getElementById('ka-alle');
+  const zeilen = [...document.querySelectorAll('#ka-orte button')];
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(document.documentElement);
+  const F = n => css.getPropertyValue('--'+n).trim();
+  const farbe = {papier:F('papier'),land:F('papier2'),linie:F('linie'),stark:F('linie-stark'),gruen:F('gruen'),
+    soft:F('gruen-soft'),dunkel:F('gruen-dark'),gold:F('gold'),erde:F('erde-hell'),ink:F('ink'),leise:F('leise'),prov:'#CFE0C9'};
+  const RAD = Math.PI/180, K0 = .95;
+  const ort = Object.fromEntries(KARTE.orte.map(o => [o.id,o]));
+  const bild = {};
+  let W = 0, H = 0, kam = null, stopp = {}, aktiv = null, bogen = 0;
+
+  /* --- Ausschnitte, passend zum Seitenverhältnis der Bühne --- */
+  function grenzen(ringe){
+    let a=1e9,b=1e9,d=-1e9,e=-1e9;
+    ringe.forEach(r => { for(let i=0;i<r.length;i+=2){ a=Math.min(a,r[i]); d=Math.max(d,r[i]); b=Math.min(b,r[i+1]); e=Math.max(e,r[i+1]); } });
+    return [a,b,d,e];
+  }
+  function passend([x0,y0,x1,y1], luft){
+    const y = (y0+y1)/2;
+    return {x:(x0+x1)/2, y, w:Math.max((x1-x0)*Math.cos(y*RAD), (y1-y0)*W/H)*luft};
+  }
+  const gBF = grenzen(KARTE.bf), gProv = grenzen(KARTE.sanguie), gOrte = grenzen([KARTE.orte.flatMap(o => [o.lon,o.lat])]);
+  function ausschnitte(){
+    stopp = {fern:passend([-17,3.5,17,W<560?63:55.5],1.02), bf:passend(gBF,1.22), prov:passend(gProv,1.16)};
+    // Rechts von den Punkten braucht die Beschriftung Platz, links etwas weniger
+    const o = passend(gOrte,1), k = Math.cos(o.y*RAD);
+    o.w = Math.max((gOrte[3]-gOrte[1])*1.55*W/H, (gOrte[2]-gOrte[0])*k*W/(W-240));
+    o.x += 36*o.w/W/k; o.y += 20*o.w/W; stopp.orte = o;   // oben liegt der Titel
+    KARTE.orte.forEach(p => {
+      const b = KARTE.bilder[p.id];
+      if(!b){ stopp[p.id] = {x:o.x+(p.lon-o.x)*.45, y:o.y+(p.lat-o.y)*.45, w:o.w*.72}; return; }
+      const [w,s,e,n] = b.ecken, y=(s+n)/2, kb=Math.cos(y*RAD);
+      let u0=1e9,u1=0; for(let i=0;i<b.umriss.length;i+=2){ u0=Math.min(u0,b.umriss[i]); u1=Math.max(u1,b.umriss[i]); }
+      const grad = (e-w)/b.groesse[0];
+      // Bild füllt die Bühne; nur wenn das Grundstück sonst angeschnitten wäre, etwas weiter weg
+      const fuellend = Math.min((e-w)*kb, (n-s)*W/H)*.995, noetig = (u1-u0)*grad*kb*1.02;
+      const breite = Math.max(fuellend, noetig), rand = Math.max(0,((e-w)*kb-breite)/2/kb);
+      const mitte = (w+e)/2, wunsch = w+(u0+u1)/2*grad;
+      stopp[p.id] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:breite};
+    });
+  }
+
+  /* --- Flugbahn nach van Wijk & Nuij: Zoomen und Schwenken in einer Bewegung --- */
+  function bahn(a,b){
+    const R=1.3, R2=R*R, dx=(b.x-a.x)*K0, dy=b.y-a.y, d=Math.hypot(dx,dy);
+    if(d < 1e-9){
+      const S=Math.abs(Math.log(b.w/a.w))/R;
+      return {S, bei:t => ({x:b.x,y:b.y,w:a.w*Math.pow(b.w/a.w,t)})};
+    }
+    const r0=-Math.asinh((b.w*b.w-a.w*a.w+R2*R2*d*d)/(2*a.w*R2*d)), r1=-Math.asinh((b.w*b.w-a.w*a.w-R2*R2*d*d)/(2*b.w*R2*d));
+    const S=(r1-r0)/R;
+    return {S, bei:t => {
+      if(t>=1) return {...b};
+      const q=R*t*S+r0, u=a.w/(R2*d)*(Math.cosh(r0)*Math.tanh(q)-Math.sinh(r0));
+      return {x:a.x+u*(b.x-a.x), y:a.y+u*(b.y-a.y), w:a.w*Math.cosh(r0)/Math.cosh(q)};
+    }};
+  }
+
+  /* --- Zeichnen --- */
+  const klemme = (v,a,b) => Math.min(b,Math.max(a,v));
+  const weich = (v,a,b) => { const t=klemme((v-a)/(b-a),0,1); return t*t*(3-2*t); };
+  // Sichtbarkeit nach Maßstab: voll zwischen b und c, davor/danach ausgeblendet
+  const sicht = (w,a,b,z,d) => weich(Math.log(w),Math.log(a),Math.log(b)) * (1-weich(Math.log(w),Math.log(z),Math.log(d)));
+  let k, s;
+  const X = lon => (lon-kam.x)*k*s+W/2, Y = lat => (kam.y-lat)*s+H/2;
+  function flaechen(ringe, fuell, strich, dicke){
+    c.beginPath();
+    for(const r of ringe){
+      for(let i=0;i<r.length;i+=2) i ? c.lineTo(X(r[i]),Y(r[i+1])) : c.moveTo(X(r[0]),Y(r[1]));
+      c.closePath();
+    }
+    if(fuell){ c.fillStyle=fuell; c.fill('evenodd'); }
+    if(strich){ c.strokeStyle=strich; c.lineWidth=dicke; c.stroke(); }
+  }
+  function schrift(text,x,y,{f=farbe.ink,g=16,serif=true,a=1,an='left',hof=false}={}){
+    if(a<.01) return;
+    c.save(); c.globalAlpha*=a; c.font=serif ? `500 ${g}px Fraunces,Georgia,serif` : `400 ${g}px "Atkinson Hyperlegible",sans-serif`;
+    c.textAlign=an; c.textBaseline='middle'; c.lineJoin='round';
+    c.strokeStyle=kam.w<2.5&&!hof ? farbe.prov : farbe.papier; c.lineWidth=4; c.strokeText(text,x,y); c.fillStyle=f; c.fillText(text,x,y); c.restore();
+  }
+  function punkt(x,y,r,f){ c.beginPath(); c.arc(x,y,r,0,7); c.fillStyle=f; c.fill(); }
+  function mit(a,tun){ if(a<.01) return; c.save(); c.globalAlpha=a; tun(); c.restore(); }
+  // Goldener Suchrahmen: genau der nächste Ausschnitt. Er wächst beim Flug auf Bühnengröße.
+  function rahmen(z, eltern){
+    const p = z.w*s; if(p > W*1.02) return 0;
+    const a = weich(p,26,48)*(1-weich(p,W*.8,W))*(1-weich(kam.w,eltern.w*1.05,eltern.w*1.6));
+    mit(a, () => { c.strokeStyle=farbe.gold; c.lineWidth=2; c.setLineDash([6,4]); c.strokeRect(X(z.x)-p/2, Y(z.y)-p*H/W/2, p, p*H/W); });
+    return a;
+  }
+  // Quadratischer Bogen Sigmaringen → Réo
+  const A=KARTE.sigmaringen, Z=[ort.reo.lon,ort.reo.lat], M=[(A[0]+Z[0])/2-6,(A[1]+Z[1])/2];
+  const aufBogen = t => [0,1].map(i => (1-t)*(1-t)*A[i]+2*(1-t)*t*M[i]+t*t*Z[i]);
+
+  function zeichne(){
+    if(!W) return;
+    const w=kam.w, dpr=cv.width/W, mobil=W<560;
+    k=Math.cos(kam.y*RAD); s=W/w;
+    c.setTransform(dpr,0,0,dpr,0,0); c.globalAlpha=1;
+    c.fillStyle = w<.006 ? farbe.prov : farbe.papier; c.fillRect(0,0,W,H);
+    if(w>=.006){
+      if(w>.5){
+        mit(sicht(w,6,20,1e3,2e3), () => flaechen(KARTE.durch,null,farbe.linie,1));
+        flaechen(KARTE.region,farbe.land,farbe.linie,1);
+        flaechen(KARTE.de,farbe.linie,farbe.stark,1);
+      }
+      flaechen(KARTE.bf,farbe.soft,farbe.gruen,1.5);
+      mit(1-weich(w,14,40), () => flaechen(KARTE.sanguie,farbe.prov,farbe.gruen,1.5));
+    }
+
+    // Luftbilder an ihrer wirklichen Stelle
+    let imBild = null;
+    KARTE.orte.forEach(o => {
+      const b=KARTE.bilder[o.id], im=bild[o.id]; if(!b) return;
+      const [x0,y0,x1,y1]=[X(b.ecken[0]),Y(b.ecken[3]),X(b.ecken[2]),Y(b.ecken[1])], p=x1-x0;
+      if(p<30 || x1<0 || x0>W || y1<0 || y0>H) return;
+      if(p>W*.35) imBild=o.id;
+      if(!im || !im.complete || !im.naturalWidth) return;
+      // Beim Anflug nimmt die Umgebung die Bodenfarbe des Bildes an
+      mit(weich(p,W*.1,W*.75), () => { c.fillStyle=b.boden; c.fillRect(0,0,W,H); });
+      mit(weich(p,30,60), () => {
+        c.imageSmoothingQuality='high'; c.drawImage(im,x0,y0,p,y1-y0);
+        const f=p/b.groesse[0], da=weich(kam.w/stopp[o.id].w,2.6,1.15);
+        const weg=() => { for(let i=0;i<b.umriss.length;i+=2) c[i?'lineTo':'moveTo'](x0+b.umriss[i]*f,y0+b.umriss[i+1]*f); c.closePath(); };
+        c.beginPath(); c.rect(x0,y0,p,y1-y0); weg(); c.fillStyle='rgba(35,29,24,'+.34*da+')'; c.fill('evenodd');
+        // Der Umriss zieht sich beim Ankommen einmal ums Grundstück
+        let lang=0; for(let i=0,n=b.umriss.length;i<n;i+=2) lang+=Math.hypot(b.umriss[(i+2)%n]-b.umriss[i],b.umriss[(i+3)%n]-b.umriss[i+1]);
+        if(da>0){ c.beginPath(); weg(); c.setLineDash([lang*f*da,lang*f*1.1]); c.lineJoin='round'; c.lineWidth=3; c.strokeStyle=farbe.gold; c.stroke(); }
+        c.globalAlpha*=1-weich(p,W*.7,W); c.setLineDash([6,4]); c.lineWidth=2; c.strokeStyle=farbe.gold; c.strokeRect(x0,y0,p,y1-y0);
+      });
+    });
+
+    // Strecke
+    mit(sicht(w,1.6,4,1e3,2e3), () => {
+      c.beginPath(); const n=Math.round(80*bogen);
+      for(let i=0;i<=n;i++){ const q=aufBogen(i/80); i ? c.lineTo(X(q[0]),Y(q[1])) : c.moveTo(X(q[0]),Y(q[1])); }
+      c.setLineDash([6,5]); c.strokeStyle=farbe.erde; c.lineWidth=1.8; c.stroke();
+      if(bogen>0 && bogen<1){ const q=aufBogen(bogen); punkt(X(q[0]),Y(q[1]),4,farbe.erde); }
+      punkt(X(A[0]),Y(A[1]),4,farbe.erde);
+    });
+    const fern=sicht(w,22,36,1e3,2e3);
+    KARTE.laender.forEach(l => schrift(l[0],X(l[1]),Y(l[2]),{f:farbe.leise,g:mobil?10.5:12.5,serif:false,a:sicht(w,4,8,1e3,2e3)*(/Benin|Ghana|Guinea|Elfen/.test(l[0])?1-weich(w,24,34):1),an:'center'}));
+    KARTE.unterwegs.forEach(l => schrift(l[0],X(l[1]),Y(l[2]),{f:farbe.stark,g:mobil?10.5:12.5,serif:false,a:fern,an:'center'}));
+    schrift('Sigmaringen',X(A[0])+10,Y(A[1]),{a:fern,g:mobil?14:16});
+    const m=aufBogen(.45);
+    schrift(KARTE.km.toLocaleString('de-DE')+' km Luftlinie',X(m[0])-12,Y(m[1]),{f:farbe.erde,g:mobil?13:15,serif:false,an:'right',a:fern*weich(bogen,.45,.7)});
+    schrift('Burkina Faso',X(gBF[0])-10,Y(12.2),{a:fern,an:'right',g:mobil?14:16});
+
+    // Suchrahmen
+    rahmen(stopp.bf,stopp.fern); rahmen(stopp.prov,stopp.bf);
+    const ro=rahmen(stopp.orte,stopp.prov);
+    schrift('Unsere Projektorte',X(stopp.orte.x)-stopp.orte.w*s/2-10,Y(stopp.orte.y),{a:ro*(1-weich(stopp.orte.w*s,W*.2,W*.35)),an:'right',g:mobil?14:16});
+    const land=sicht(w,2.2,4,11,17);
+    schrift('Provinz Sanguié',X(stopp.prov.x)-stopp.prov.w*s/2-10,Y(gProv[1]*.5+gProv[3]*.5),{a:land,an:'right',g:mobil?14:17});
+    mit(sicht(w,1.2,3,14,24), () => punkt(X(KARTE.ouaga[0]),Y(KARTE.ouaga[1]),3.5,farbe.leise));
+    schrift('Ouagadougou',X(KARTE.ouaga[0])+9,Y(KARTE.ouaga[1]),{f:farbe.leise,g:13.5,serif:false,a:sicht(w,1.2,3,14,24)});
+
+    // Projektorte
+    const da=1-weich(w,1.8,4), namen=1-weich(w,stopp.orte.w*1.3,stopp.orte.w*2.6);
+    KARTE.orte.forEach(o => {
+      const b=KARTE.bilder[o.id], p=b?(b.ecken[2]-b.ecken[0])*k*s:0, a=da*(b?1-weich(p,36,64):1)*(aktiv&&aktiv!==o.id&&w>.02?.45:1);
+      const x=X(o.lon), y=Y(o.lat), an=aktiv===o.id, r=3+4*namen+(an?2:0);
+      mit(a, () => { if(an){ c.beginPath(); c.arc(x,y,r+5,0,7); c.strokeStyle=farbe.gold; c.lineWidth=2.5; c.stroke(); } punkt(x,y,r,farbe.gruen); });
+      const an2=da*(b?1-weich(p,W*.12,W*.25):1)*(aktiv&&aktiv!==o.id&&w>.02?.45:1);
+      const v=o.seite==='l'?-1:1;
+      schrift(o.label,x+v*(Math.max(r,p/2)+(an?12:8)),y,{a:an2*namen,an:v<0?'right':'left',g:mobil?15:18});
+    });
+
+    // Maßstab: zählt beim Flug von 1.000 km bis 20 m herunter
+    const proKm=s/111.32, ziel=(mobil?90:130)/proKm, zehn=Math.pow(10,Math.floor(Math.log10(ziel)));
+    const lang=[5,2,1].map(v=>v*zehn).find(v=>v<=ziel), px=lang*proKm;
+    if(imBild){ c.fillStyle=farbe.papier; c.fillRect(8,H-32,px+(mobil?58:62),24); }
+    c.save(); c.beginPath(); c.moveTo(16,H-22); c.lineTo(16,H-16); c.lineTo(16+px,H-16); c.lineTo(16+px,H-22); c.lineJoin='round';
+    c.strokeStyle=farbe.papier; c.lineWidth=5; c.stroke(); c.strokeStyle=farbe.ink; c.lineWidth=1.5; c.stroke(); c.restore();
+    schrift(lang>=1 ? lang.toLocaleString('de-DE')+' km' : Math.round(lang*1000)+' m',24+px,H-19,{g:12.5,serif:false,hof:!!imBild});
+
+    // Titel und Bildnachweis
+    const t = imBild ? (imBild==='reo'?'Frauenschule in Réo':'Agrarschule bei Réo')
+      : w>stopp.bf.w*1.9 ? 'Sigmaringen – Burkina Faso' : w>stopp.prov.w*1.9 ? 'Burkina Faso'
+      : w>stopp.orte.w*2.6 ? 'Provinz Sanguié' : 'Unsere Projektorte';
+    if(titel.textContent!==t) titel.textContent=t;
+    quelle.hidden=!imBild; if(imBild) quelle.textContent=KARTE.bilder[imBild].quelle;
+  }
+
+  /* --- Ablauf --- */
+  const TOUR = [['bf',.32,0],['prov',.32,0],['orte',0,1],...KARTE.orte.filter(o=>KARTE.bilder[o.id]).map(o=>[o.id,0,2.3]),['orte',0,0]];
+  let flug=null, tour=-1, warte=0, spielt=false, sichtbar=false, raf=0, zuletzt=0, wo='fern', schub=0;
+  function markiere(id){ aktiv=id; zeilen.forEach(z => z.setAttribute('aria-pressed', z.dataset.ort===id)); }
+  function knoepfe(){
+    flugKnopf.innerHTML = spielt ? '<svg width="11" height="12" aria-hidden="true"><path d="M1 0h3v12H1zM7 0h3v12H7z" fill="currentColor"/></svg>Pause'
+      : '<svg width="11" height="12" aria-hidden="true"><path d="M1 0l10 6-10 6z" fill="currentColor"/></svg>' + (tour>=0 ? 'Weiter' : 'Flug ansehen');
+    alleKnopf.hidden = spielt || tour>=0 || wo==='orte';
+  }
+  // c1 = Geschwindigkeit, mit der die Kamera am Ziel weitergleitet (0 = hält an)
+  function fliege(id,c1=0){
+    const b=bahn(kam,stopp[id]), dauer=.8+b.S*.75, m0=Math.min(3,schub*dauer/(b.S||1)), m1=Math.min(3,c1*dauer/(b.S||1));
+    wo=id; schub=c1; flug={b,dauer,t:0,m0,m1};
+    markiere(ort[id]?id:null);
+  }
+  function schritt(jetzt){
+    raf=0;
+    const dt=Math.min(.05,(jetzt-zuletzt)/1000||0); zuletzt=jetzt;
+    if(bogen<1 && (spielt || flug)) bogen=Math.min(1,bogen+dt/1.5);
+    if(flug){
+      flug.t=Math.min(1,flug.t+dt/flug.dauer);
+      const t=flug.t, t2=t*t, t3=t2*t, e=(t3-2*t2+t)*flug.m0+(3*t2-2*t3)+(t3-t2)*flug.m1;
+      kam = t>=1 ? {...stopp[wo]} : flug.b.bei(klemme(e,0,1));
+      if(t>=1){ flug=null; if(spielt) warte=TOUR[tour][2]; }
+    } else if(spielt){
+      warte-=dt;
+    }
+    if(spielt && !flug && warte<=0){
+      if(++tour<TOUR.length) fliege(TOUR[tour][0],TOUR[tour][1]);
+      else { spielt=false; tour=-1; }
+      knoepfe();
+    }
+    zeichne(); weiter();
+  }
+  function weiter(){ if(!raf && sichtbar && (flug || spielt)) raf=requestAnimationFrame(schritt); }
+  function los(){ zuletzt=performance.now(); weiter(); }
+  function abspielen(){
+    if(tour<0){ flug=null; schub=0; kam={...stopp.fern}; wo='fern'; bogen=0; warte=1.7; markiere(null); }
+    else if(!flug && wo!==TOUR[tour][0]) { tour=-1; return abspielen(); }
+    spielt=true; knoepfe(); los();
+  }
+  function gehe(id){
+    spielt=false; tour=-1; schub=0; bogen=1; pausiert=null;
+    if(ruhig){ flug=null; kam={...stopp[id]}; wo=id; markiere(ort[id]?id:null); zeichne(); }
+    else { fliege(id); los(); }
+    knoepfe();
+  }
+  let pausiert=null;
+  flugKnopf.onclick = () => {
+    if(spielt){ spielt=false; pausiert=flug; flug=null; knoepfe(); zeichne(); return; }
+    if(tour>=0 && pausiert) flug=pausiert;
+    pausiert=null; abspielen();
+  };
+  alleKnopf.onclick = () => gehe('orte');
+  zeilen.forEach(z => z.onclick = () => {
+    gehe(z.dataset.ort===aktiv && !spielt ? 'orte' : z.dataset.ort);
+    buehne.scrollIntoView({block:'nearest', behavior:ruhig?'instant':'smooth'});
+  });
+  // Punkte auf der Karte selbst sind auch anklickbar
+  const treffer = e => {
+    if(kam.w>stopp.orte.w*2.6 || kam.w<.02) return null;
+    const r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top; k=Math.cos(kam.y*RAD); s=W/kam.w;
+    return KARTE.orte.find(o => { const v=o.seite==='l'?-1:1, q=(x-X(o.lon))*v; return q>-18 && q<150 && Math.abs(y-Y(o.lat))<18; });
+  };
+  cv.onclick = e => { const o=treffer(e); if(o) gehe(o.id); };
+  cv.onpointermove = e => { cv.style.cursor = treffer(e) ? 'pointer' : ''; };
+
+  function groesse(){
+    const w=cv.clientWidth, h=cv.clientHeight; if(!w || (w===W && h===H)) return;
+    const erste=!W; W=w; H=h;
+    const dpr=Math.min(2,devicePixelRatio||1); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    ausschnitte();
+    if(erste){ wo=ruhig?'orte':'fern'; bogen=ruhig?1:0; kam={...stopp[wo]}; }
+    else if(flug) flug.b=bahn(kam,stopp[wo]), flug.t=0, flug.m0=0;
+    else if(!pausiert) kam={...stopp[wo]};
+    zeichne();
+  }
+  const ro=new ResizeObserver(groesse); ro.observe(cv);
+  groesse(); knoepfe();
+  if(ruhig) flugKnopf.hidden=true;
+  Promise.all(['500 16px Fraunces','400 13px "Atkinson Hyperlegible"'].map(f => document.fonts.load(f))).then(zeichne);
+  // Bilder erst laden, wenn die Karte in die Nähe kommt
+  const nah=new IntersectionObserver(es => { if(es.some(e=>e.isIntersecting)){ nah.disconnect();
+    Object.entries(KARTE.bilder).forEach(([id,b]) => { const im=bild[id]=new Image(); im.onload=zeichne; im.src='assets/karte/'+b.datei; }); } }, {rootMargin:'600px'});
+  nah.observe(buehne);
+  // Einmal von selbst losfliegen, sobald die Karte gut im Bild ist; außerhalb des Bildes ruht sie
+  let gestartet=ruhig;
+  const io=new IntersectionObserver(es => {
+    const q=es[es.length-1].intersectionRatio; sichtbar=q>.15;
+    if(!gestartet && q>.6){ gestartet=true; if(wo==='fern') abspielen(); }
+    los();
+  }, {threshold:[0,.15,.3,.6,.8]});
+  io.observe(buehne);
+  karteEnde=() => { cancelAnimationFrame(raf); raf=1; sichtbar=false; ro.disconnect(); io.disconnect(); nah.disconnect(); };
+}
+
 /* ---------- Router ---------- */
 function waehle(el){
   el.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
@@ -1895,6 +2189,7 @@ function render(){
     a.classList.toggle('on', a.getAttribute('href') === '#/'+ziel && ziel!=='');
   });
   document.getElementById('menu').classList.remove('auf');
+  karteStarten();
   if(newsletter) document.getElementById('newsletter').scrollIntoView({block:'center', behavior:'instant'});
   else if(h === 'spenden/konto') document.querySelector('#app .iban').scrollIntoView({block:'center', behavior:'instant'});
   else window.scrollTo(0,0);

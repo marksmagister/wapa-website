@@ -15,7 +15,7 @@ JPEG 78) und entfernt anschließend alles, was `index.html` nicht referenziert.
 Ohne den Schalter bleibt `assets/` unangetastet; das ist der Normalfall, weil
 Bilder sich selten ändern. Braucht Pillow.
 """
-import io, re, sys, os, shutil
+import io, json, re, sys, os, shutil
 
 # Adresse, unter der die Seite ausgeliefert wird. Beim Umzug auf die eigene
 # Domain hier ändern — og:image muss absolut sein, sonst zeigen WhatsApp, Mail
@@ -53,22 +53,18 @@ def notizen_entfernen(s):
     return s
 
 def karte_einsetzen(s, hier):
-    """Übersichtskarte (werkzeug/karte.svg.txt) und Luftbilder einfügen."""
-    svgs = io.open(os.path.join(hier, "werkzeug", "karte.svg.txt"), encoding="utf-8").read().split("\n\n")
-    texte = {"fern": "Karte: Westafrika mit der Strecke von Sigmaringen nach Burkina Faso",
-             "land": "Karte: Burkina Faso mit der Provinz Sanguié",
-             "nah":  "Karte: Provinz Sanguié mit den Projektorten"}
-    for (name, text), svg in zip(texte.items(), svgs):
-        s = s.replace("{{karte:%s}}" % name, svg.replace('aria-label="Karte"', 'aria-label="%s"' % text))
+    """Geodaten der Karte (src/karte-daten.js, erzeugt von werkzeug/karte.py)
+    einsetzen und die Luftbilder nach assets/karte/ kopieren."""
+    daten = json.load(io.open(os.path.join(hier, "src", "karte-daten.js"), encoding="utf-8"))
     ziel = os.path.join(hier, "assets", "karte")
     shutil.rmtree(ziel, ignore_errors=True)
-    block = ""
     if LUFTBILDER:
-        block = io.open(os.path.join(hier, "src", "karte-luftbilder.html"), encoding="utf-8").read()
         os.makedirs(ziel)
-        for f in re.findall(r'href="assets/karte/([^"]+)"', block):
-            shutil.copyfile(os.path.join(hier, "werkzeug", f), os.path.join(ziel, f))
-    return s.replace("{{luftbilder}}", block)
+        for b in daten["bilder"].values():
+            shutil.copyfile(os.path.join(hier, "werkzeug", b["datei"]), os.path.join(ziel, b["datei"]))
+    else:
+        daten["bilder"] = {}
+    return s.replace("{{karte:daten}}", json.dumps(daten, ensure_ascii=False, separators=(",", ":")))
 
 def html_bauen(quelle, hier):
     s = io.open(quelle, encoding="utf-8").read()
@@ -219,7 +215,7 @@ def aufraeumen(hier, schonen=False):
 # richtigen Stelle weiterleitet. Der „Link teilen"-Knopf verwendet diese Adressen.
 # Alles hier ist abgeleitet und wird bei jedem Lauf neu geschrieben.
 # ---------------------------------------------------------------------------
-import json, subprocess, csv, datetime, html as _html
+import subprocess, csv, datetime, html as _html
 from email.utils import format_datetime
 
 MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
