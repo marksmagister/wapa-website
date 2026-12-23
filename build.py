@@ -266,6 +266,22 @@ def teilbild(hier, quelle, ziel):
         if os.path.getsize(dst) < 200_000:
             break
 
+def listenbilder(hier, bilder):
+    """320×240 für die Projekt- und Beitragslisten (Pfad wie klein() in website.html)."""
+    from PIL import Image, ImageOps
+    d = os.path.join(hier, "assets", "klein"); os.makedirs(d, exist_ok=True)
+    namen = {b.replace("assets/", "", 1).replace("/", "-"): b for b in bilder}
+    for name, quelle in namen.items():
+        src = os.path.join(hier, quelle); dst = os.path.join(d, name)
+        if os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src):
+            continue
+        im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+        ImageOps.fit(im, (320, 240), Image.LANCZOS, centering=(0.5, 0.45)).save(
+            dst, "JPEG", quality=76, optimize=True, progressive=True)
+    for f in os.listdir(d):
+        if f not in namen:
+            os.remove(os.path.join(d, f))
+
 def seiten_bauen(hier):
     os.makedirs(os.path.join(hier, TEILEN), exist_ok=True)
     vorschau = "wapa-vorschau.jpg"
@@ -279,6 +295,11 @@ def seiten_bauen(hier):
         return
     daten = json.loads(roh)
     teilbild(hier, "assets/fotos/20-32-45.jpg", TEILEN + "/start.jpg")
+
+    listenbilder(hier, {e["bild"] for e in daten["beitraege"] + daten["projekte"] if e["bild"]})
+    codes = os.path.join(hier, "assets", "spendencodes")
+    shutil.rmtree(codes, ignore_errors=True)
+    shutil.copytree(os.path.join(hier, "src", "spendencodes"), codes)
 
     for ordner in ("aktuelles", "projekt"):
         shutil.rmtree(os.path.join(hier, ordner), ignore_errors=True)
