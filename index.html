@@ -649,10 +649,10 @@ footer a:hover{color:var(--gold)}
 .beitritt p.hinweis{margin:.8rem 0 1.1rem;max-width:42ch}
 .beitritt .mandat{border-top:1px solid var(--linie-stark);margin-top:2rem;padding-top:1.2rem}
 .beitritt .mandat p{max-width:100ch;margin:0}
-.beitritt .pz{grid-template-columns:1fr auto}
+.beitritt .pz{grid-template-columns:1fr}
 .beitritt .pz .b1{font-size:1.75rem}
+.beitritt .pz .b1 small:only-child{margin-left:0}
 .beitritt .pz .b1 small{font-family:var(--t);font-size:1.05rem;font-weight:700;font-variation-settings:normal;margin-left:.2em}
-.beitritt .pz .b2{font-family:var(--d);font-variant-numeric:lining-nums;font-variation-settings:'SOFT' 0,'opsz' 14;font-size:1.1rem;color:var(--body)}
 .beitritt .zwei{align-items:start}
 /* Spendenkonto auf hellem Grund */
 .beitritt .iban{color:var(--ink);border-color:var(--linie-stark);background:var(--papier)}
@@ -1614,13 +1614,14 @@ const REITER = {
     <div class="zwei">
       <div>
         <h1>Mitglied werden</h1>
-        <p class="lede">Sie bestimmen Ihren Monatsbeitrag selbst. Es gibt keinen Mindestbetrag. Wir ziehen den Jahresbeitrag einmal im März ein.</p>
+        <p class="lede">Sie bestimmen Ihren Monatsbeitrag selbst. Es gibt keinen Mindestbetrag.</p>
         <a class="b gold" href="assets/dokumente/Wapa-Beitrittserklaerung-2026.pdf">Beitrittserklärung (PDF)</a>
         <p class="hinweis">Am Bildschirm ausfüllen, ausdrucken und unterschrieben per Post an uns schicken.</p>
       </div>
       <div class="preise">
-        ${[3,10,25].map(m=>`<div class="pz"><div class="b1">${m} € <small>im Monat</small></div><div class="b2">${m*12} € im Jahr</div></div>`).join('')}
-        <div class="pz"><div class="b1">Frei <small>wählbar</small></div><div class="b2">Eigener Betrag</div></div>
+        ${[3,10,25].map(m=>`<div class="pz"><div class="b1">${m} € <small>im Monat</small></div></div>`).join('')}
+        <div class="pz"><div class="b1"><small>oder ein eigener Betrag</small></div></div>
+        <p style="font-size:.98rem;margin:1rem 0 0">Wir ziehen den Beitrag für das ganze Jahr einmal im März ein.</p>
       </div>
     </div>
     <div class="hinweis mandat"><p>Mit dem SEPA-Mandat erlauben Sie uns, den Jahresbeitrag wiederkehrend einzuziehen. Bitte unterschreiben Sie den Antrag und lassen Sie das Mandat vom Kontoinhaber unterschreiben. Wegen der Bankdaten empfehlen wir den Postweg. E-Mails an info@gemeinsamfuerwapa.de gehen samt Anlagen auch an private Postfächer und an Gmail. <a href="#/datenschutz" style="text-decoration:underline">Datenschutz bei Beitritt und Einzug (Nr. 5 und 6)</a></p>
