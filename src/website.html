@@ -2260,7 +2260,7 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
   const start=adresse().split('/')[1];
   const ueber=document.getElementById('ka-ueber'), alle=document.getElementById('ka-alle');
   let anflug=still||ruhig||anflugGesehen||ort[start] ? null : [{id:'bf',dauer:2.4,warten:.2},{id:'orte',dauer:2.7,warten:.4}];
-  let wo=still||anflug?'fern':ort[start]?start:'orte', flug=null, rad=0, radX=0, radY=0, sichtbar=false, raf=0, zuletzt=0;
+  let wo=still||anflug?'fern':ort[start]?start:'orte', flug=null, sichtbar=false, raf=0, zuletzt=0;
   // Tafel neben der Karte: Liste aller Orte oder der gewählte Ort; die Adresse geht mit
   function markiere(id, leise){
     if(id===aktiv && !leise) return;
@@ -2282,17 +2282,20 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
   }
   // Nächste Stufe über bzw. unter dem jetzigen Ausschnitt; bei den Schulen erst Umgebung, dann Nahaufnahme
   const ohnePlus = id => id && id.replace('+','');
-  function stufe(r){
-    if(wo && ort[ohnePlus(wo)]){
-      if(r<0) return wo.endsWith('+') ? ohnePlus(wo) : 'orte';
-      return !wo.endsWith('+') && stopp[wo+'+'] ? wo+'+' : null;
+  // Zwischen den Stufen gibt es keinen Halt. Näher an die Projektorte heran geht es zu dem, der x/y am nächsten liegt.
+  function stufe(r, x=W/2, y=H/2){
+    const da = anflug ? null : wo || (aktiv && (kam.w<stopp[aktiv].w*.8 ? aktiv+'+' : aktiv));
+    if(da && ort[ohnePlus(da)]){
+      if(r<0) return da.endsWith('+') ? ohnePlus(da) : 'orte';
+      return !da.endsWith('+') && stopp[da+'+'] ? da+'+' : null;
     }
-    const w=wo && !anflug ? stopp[wo].w : kam.w;
+    const w=da ? stopp[da].w : kam.w;
     if(r<0) return [...STUFEN].reverse().find(n => stopp[n].w>w*1.15);
-    return STUFEN.find(n => stopp[n].w<w/1.15) || (KARTE.bilder.frauenschule ? 'frauenschule' : null);
+    const q=W/kam.w, k=Math.cos(kam.y*RAD), weit=o => Math.hypot((o.lon-kam.x)*k*q-(x-W/2), (kam.y-o.lat)*q-(y-H/2));
+    return STUFEN.find(n => stopp[n].w<w/1.15) || [...KARTE.orte].sort((a,b) => weit(a)-weit(b))[0].id;
   }
   function knoepfe(){ if(still) return; rein.disabled=!stufe(1); raus.disabled=!stufe(-1); }
-  function uebernehmen(){ bogen=1; flug=null; rad=0; if(anflug){ anflug=null; anflugGesehen=true; ueber.hidden=true; } }
+  function uebernehmen(){ bogen=1; flug=null; if(anflug){ anflug=null; anflugGesehen=true; ueber.hidden=true; } }
   function ueberspringen(){ uebernehmen(); wo='orte'; kam={...stopp.orte}; zeichne(); knoepfe(); }
   function gehe(id){
     if(!id) return;
@@ -2317,13 +2320,9 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     const e=flug ? flug.t*flug.t*(3-2*flug.t) : 1;
     if(flug) kam=e<1 ? flug.b.bei(e) : {...stopp[wo]};
     if(e>=1) flug=null;
-    if(rad){
-      const n=Math.abs(rad)<.004 ? rad : rad*(1-Math.exp(-dt*10)); rad-=n;
-      zoomen(Math.exp(n),radX,radY); if(zuWeit()) gesperrt=true; else knoepfe();
-    }
     zeichne(); weiter();
   }
-  function weiter(){ if(!raf && sichtbar && (flug || anflug || rad || bogen<1)) raf=requestAnimationFrame(schritt); }
+  function weiter(){ if(!raf && sichtbar && (flug || anflug || bogen<1)) raf=requestAnimationFrame(schritt); }
   function los(){ if(!raf){ zuletzt=performance.now(); weiter(); } }
   if(alle) alle.onclick = () => gehe('orte');
   if(!still){ rein.onclick = () => gehe(stufe(1)); raus.onclick = () => gehe(stufe(-1)); }
@@ -2350,8 +2349,6 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     for(let i=0,j=u.length-2;i<u.length;j=i,i+=2) if((u[i+1]>py)!==(u[j+1]>py) && px<(u[j]-u[i])*(py-u[i+1])/(u[j+1]-u[i+1])+u[i]) drin=!drin;
     return drin;
   };
-  // Ein Stück herausgezoomt: ebenfalls zurück zu allen Orten
-  const zuWeit = () => { if(!aktiv || kam.w<stopp[aktiv].w*1.2) return false; gehe('orte'); return true; };
   // Ein Klick in den gestrichelten Rahmen führt eine Stufe näher
   const imRahmen = e => {
     const r=cv.getBoundingClientRect();
@@ -2388,26 +2385,38 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     const o=treffer(e);
     if(o) gehe(o.id); else if(aktiv){ if(!amOrt(e)) gehe('orte'); } else gehe(imRahmen(e));   // neben den Ort geklickt: zurück zu allen
   };
-  let griff=null;
+  // Die Karte folgt den zwei Fingern und rastet beim Loslassen auf der nächsten Stufe ein
+  let griff=null, kneifen=null;
   const finger = e => { const r=cv.getBoundingClientRect(), [a,b]=e.touches; return {d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1, x:(a.clientX+b.clientX)/2-r.left, y:(a.clientY+b.clientY)/2-r.top}; };
-  cv.addEventListener('touchstart', e => { griff=e.touches.length===2 ? finger(e) : null; if(griff) e.preventDefault(); }, {passive:false});
+  cv.addEventListener('touchstart', e => {
+    if(e.touches.length!==2) return;
+    e.preventDefault(); if(anflug) ueberspringen(); else if(flug){ flug=null; kam={...stopp[wo]}; }
+    griff=finger(e); kneifen={w:kam.w, zurueck:wo, raus:stufe(-1), rein:stufe(1,griff.x,griff.y)};
+  }, {passive:false});
   cv.addEventListener('touchmove', e => {
     if(!griff || e.touches.length!==2) return;
-    e.preventDefault(); const n=finger(e); vonHand(); schieben(n.x-griff.x,n.y-griff.y); zoomen(griff.d/n.d,n.x,n.y); griff=zuWeit() ? null : n; stand();
+    e.preventDefault(); const n=finger(e); vonHand(); schieben(n.x-griff.x,n.y-griff.y); zoomen(griff.d/n.d,n.x,n.y); griff=n; stand();
   }, {passive:false});
-  cv.addEventListener('touchend', () => { griff=null; });
-  // Scrollen über der Karte zoomt, sanft und nachlaufend. Nach dem Rücksprung zu allen Orten
-  // zählt der restliche Schwung derselben Geste nicht mehr.
-  let gesperrt=false, letztesRad=0;
+  const loslassen = () => {
+    if(!kneifen) return;
+    const f=kam.w/kneifen.w, z=kneifen; griff=kneifen=null;
+    const ziel=f>1.08 ? z.raus : f<.93 ? z.rein : null;
+    if(ziel || Math.abs(f-1)>.01) gehe(ziel || z.zurueck || aktiv || [...STUFEN].reverse().find(n => stopp[n].w>=z.w*.9) || 'fern');
+  };
+  cv.addEventListener('touchend', loslassen); cv.addEventListener('touchcancel', loslassen);
+  // Scrollen über der Karte: eine Bewegung = eine Stufe. Der Schwung derselben Bewegung zählt nicht
+  // weiter; eine neue erkennt man an einer Pause oder daran, dass das Rad wieder schneller wird.
+  let summe=0, gesperrt=false, letztesRad=0, letztesD=0;
   if(!still) cv.addEventListener('wheel', e => {
     e.preventDefault();
-    const pause=e.timeStamp-letztesRad>180; letztesRad=e.timeStamp;
-    if(pause) gesperrt=false;
-    if(gesperrt || flug || anflug) return;
-    const r=cv.getBoundingClientRect(), d=e.deltaY*(e.deltaMode===1?33:1);
-    rad=klemme(rad+(e.ctrlKey ? klemme(d,-60,60)*.012 : klemme(d,-120,120)*.0018),-1.2,1.2);
-    radX=e.clientX-r.left; radY=e.clientY-r.top;
-    if(wo){ const x=rad; vonHand(); rad=x; } los();
+    const d=e.deltaY*(e.deltaMode===1?33:1)*(e.ctrlKey?4:1), neu=e.timeStamp-letztesRad>180 || Math.abs(d)>Math.abs(letztesD)*1.5+12;
+    if(e.timeStamp-letztesRad>180) summe=0;
+    letztesRad=e.timeStamp; letztesD=d;
+    if(flug || anflug){ gesperrt=true; return; }
+    if(gesperrt){ if(!neu) return; gesperrt=false; summe=0; }
+    summe+=d; if(Math.abs(summe)<30) return;
+    const r=cv.getBoundingClientRect(), z=stufe(summe>0?-1:1, e.clientX-r.left, e.clientY-r.top);
+    summe=0; gesperrt=true; gehe(z);
   }, {passive:false});
 
   function groesse(){
