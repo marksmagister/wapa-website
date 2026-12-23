@@ -17,8 +17,8 @@
 <meta property="og:image" content="https://gemeinsamfuerwapa.de/assets/teilen/start.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v=2">
 <link rel="alternate" type="application/rss+xml" title="Gemeinsam für Wapa – Aktuelles" href="https://gemeinsamfuerwapa.de/feed.xml">
 <meta property="og:image:alt" content="Der Gärtner blickt über den Waldgarten am Wasserturm in Wapa">
 <meta name="twitter:card" content="summary_large_image">
@@ -535,6 +535,8 @@ footer a:hover{color:var(--gold)}
 .lk-orte{margin:2.2rem auto 0;max-width:44rem}
 .lk-orte .pz{grid-template-columns:8rem 1fr}
 @media(max-width:700px){.lk-paar{grid-template-columns:1fr}.lk-orte .pz{grid-template-columns:1fr;row-gap:2px}}
+.abo-status:not(:empty){border-left:3px solid var(--gold);padding:.5rem 1rem;color:#fff6ee;max-width:48ch}
+#abo-form button:disabled{opacity:.75;cursor:wait}
 </style>
 </head>
 <body class="clean">
@@ -1049,6 +1051,40 @@ function spendenBlock(){ return `
   </div>
 </section>`;}
 
+document.addEventListener('submit', async event => {
+  const form = event.target;
+  if (form.id !== 'abo-form') return;
+  event.preventDefault();
+  const button = form.querySelector('button');
+  if (button.disabled) return;
+  const email = form.elements.EMAIL;
+  const status = form.querySelector('[role=status]');
+  button.disabled = true;
+  email.readOnly = true;
+  status.textContent = 'Anmeldung wird gesendet …';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST', credentials: 'omit', signal: controller.signal,
+      headers: {Accept: 'application/json'}, body: new URLSearchParams(new FormData(form))
+    });
+    const data = await response.json();
+    if (response.ok && data.success === true) {
+      form.reset();
+      status.textContent = 'Vielen Dank! Bitte prüfen Sie Ihr Postfach und bestätigen Sie die Anmeldung über den Link in der E-Mail. Schauen Sie auch im Spam-Ordner nach.';
+    } else {
+      status.textContent = 'Die Anmeldung hat nicht geklappt. Bitte prüfen Sie Ihre E-Mail-Adresse und versuchen Sie es erneut.';
+    }
+  } catch {
+    status.textContent = 'Wir konnten die Anmeldung nicht bestätigen. Bitte prüfen Sie Ihr Postfach und versuchen Sie es bei Bedarf später erneut.';
+  } finally {
+    clearTimeout(timer);
+    button.disabled = false;
+    email.readOnly = false;
+  }
+});
+
 const VIEWS = {};
 
 VIEWS[''] = () => `
@@ -1306,7 +1342,7 @@ VIEWS['aktuelles'] = () => `
 <section class="erde" id="newsletter"><div class="wrap">
   <span class="kt hell">Newsletter</span>
   <h2>E-Mail bei neuen Beiträgen</h2>
-  <form method="POST" action="https://46c3791c.sibforms.com/serve/MUIFADgoRMRC0N8ox1SCFs-0vRGix8U1Uuz1H9P-8NRkPKuh6gdI3qPOstOnWxejq5H0YxKUfGZ8OLkNsseg93rxs51wF52lsqCAUrx3zL2vaTJ9YjfaJgEMOnLjJ4aHc6zIKGggs9hoLH13Tz2qmNlOD7OdXygUak_ZoxplvyeukqvknvR9-JuqF37kxfH89k8x4N4NTWvdomO_OQ==">
+  <form id="abo-form" method="POST" action="https://46c3791c.sibforms.com/serve/MUIFADgoRMRC0N8ox1SCFs-0vRGix8U1Uuz1H9P-8NRkPKuh6gdI3qPOstOnWxejq5H0YxKUfGZ8OLkNsseg93rxs51wF52lsqCAUrx3zL2vaTJ9YjfaJgEMOnLjJ4aHc6zIKGggs9hoLH13Tz2qmNlOD7OdXygUak_ZoxplvyeukqvknvR9-JuqF37kxfH89k8x4N4NTWvdomO_OQ==">
     <p style="font-size:.95rem;max-width:40rem">Mit „Newsletter abonnieren“ willige ich ein, dass Gemeinsam für Wapa mir über Brevo neue Beiträge per E-Mail schickt. Erst nach Klick auf den Bestätigungslink beginnt der Versand. Die Einwilligung kann ich jederzeit für die Zukunft per E-Mail an den Verein widerrufen. Den Newsletter kann ich auch über den Abmeldelink abbestellen. <a href="#/datenschutz" style="text-decoration:underline">Datenschutzerklärung</a></p>
     <label for="newsletter-email">E-Mail-Adresse</label>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin:.4rem 0 .8rem">
@@ -1316,6 +1352,7 @@ VIEWS['aktuelles'] = () => `
       <input type="hidden" name="locale" value="de">
       <button class="b gold" type="submit">Newsletter abonnieren</button>
     </div>
+    <p role="status" aria-live="polite" aria-atomic="true" class="abo-status"></p>
   </form>
 </div></section>`;
 
