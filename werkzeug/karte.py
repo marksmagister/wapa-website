@@ -143,8 +143,7 @@ ORTE = [
      "anker": "start", "dx": 16, "dy": 24},
     # Agrarschule: Schwerpunkt der Parzelle aus dem Lageplan (vorläufig, von Hand
     # abgelesene GPS-Werte, UTM 30N), von Noah am 23.12.2026 geschickt.
-    # Dass dies Ekulpung ist, vermutet Noah nur; das Register nennt als Ort Réo.
-    {"name": "Ekulpung", "label": "Ekulpung · Agrarschule", "lat": 12.342645, "lon": -2.472828, "fest": True,
+    {"name": "Agrarschule", "lat": 12.342645, "lon": -2.472828, "fest": True,
      "was": "Gelände rund 3 ha", "anker": "start", "dx": 28, "dy": -9},
     # Tukon: Standort aus Noahs Google-Maps-Bild (dort "Toukon"), 23.12.2026.
     {"name": "Tukon", "lat": 12.309301, "lon": -2.487854, "fest": True,
