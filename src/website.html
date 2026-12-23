@@ -534,6 +534,9 @@ footer a:hover{color:var(--gold)}
 /* Karte: eigene Seite „Wo wir arbeiten“, dazu ein stilles Bild auf „Über uns“. Gezeichnet wird im Skript, Abschnitt „Karte“ */
 .ka-buehne{position:relative;overflow:hidden;background:var(--papier2)}
 .ka-buehne canvas{touch-action:pan-y;cursor:grab;position:absolute;inset:0;width:100%;height:100%;display:block}
+#ka-ueber{right:12px;bottom:46px;background:var(--ink);color:var(--papier);border:0;font:inherit;font-size:.92rem;font-weight:700;min-height:44px;padding:0 20px;cursor:pointer}
+#ka-ueber:hover{background:var(--gruen-dark)}
+#ka-ueber[hidden]{display:none}
 .ka-seite{display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:560px;
   border-bottom:1px solid var(--linie)}
 .ka-tafel{overflow-y:auto;overscroll-behavior:contain;padding:clamp(22px,3vh,40px) 28px 28px clamp(20px,4vw,44px)}
@@ -2023,6 +2026,7 @@ VIEWS['wo-wir-arbeiten'] = () => `
     <canvas role="img" aria-label="Karte: von Sigmaringen über Burkina Faso und die Provinz Sanguié bis zu den Projektorten rund um Réo"></canvas>
     <div class="ka-chip ka-stufen" role="group" aria-label="Kartenausschnitt"><button type="button" data-stufe="fern">Übersicht</button><button type="button" data-stufe="bf">Burkina Faso</button><button type="button" data-stufe="prov">Sanguié</button><button type="button" data-stufe="orte">Projektorte</button></div>
     <div class="ka-chip ka-quelle" hidden></div>
+    <button type="button" class="ka-chip" id="ka-ueber" hidden>Überspringen</button>
     <div class="ka-knoepfe"><div class="ka-zoom"><button type="button" class="ka-chip" id="ka-rein" aria-label="Karte vergrößern">+</button><button type="button" class="ka-chip" id="ka-raus" aria-label="Karte verkleinern">−</button></div></div>
   </div>
 </div>`;
@@ -2040,7 +2044,7 @@ function ortsTafel(id){
    Breite in Breitengraden) fliegt von Sigmaringen bis auf die Schuldächer; Umrisse, Orte und
    Luftbilder liegen dabei immer an ihrer wirklichen Stelle. Daten: werkzeug/karte.py */
 const KARTE = {{karte:daten}};
-let karteEnde = null;
+let karteEnde = null, anflugGesehen = false;
 function karteStarten(){
   if(karteEnde){ karteEnde(); karteEnde = null; }
   const buehne = document.getElementById('ka-buehne'); if(!buehne) return;
@@ -2238,10 +2242,14 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
   }
 
   /* --- Ablauf ---
-     Die Karte beginnt bei den Projektorten und bewegt sich nur, wenn der Besucher es will. */
+     Beim ersten Öffnen zeichnet sich die Strecke von Sigmaringen, dann fliegt die Karte einmal über
+     Burkina Faso zu den Projektorten. Jeder Klick beendet den Anflug; danach bewegt sie sich nur noch,
+     wenn der Besucher es will. Wer direkt einen Ort öffnet oder zurückkommt, landet ohne Anflug. */
   const STUFEN=['fern','bf','prov','orte'];
   const start=adresse().split('/')[1];
-  let wo=still?'fern':ort[start]?start:'orte', flug=null, sichtbar=false, raf=0, zuletzt=0;
+  const ueber=document.getElementById('ka-ueber');
+  let anflug=still||ruhig||anflugGesehen||ort[start] ? null : [{id:'bf',dauer:2.4,warten:.2},{id:'orte',dauer:2.7,warten:.4}];
+  let wo=still||anflug?'fern':ort[start]?start:'orte', flug=null, sichtbar=false, raf=0, zuletzt=0;
   // Tafel neben der Karte: Liste aller Orte oder der gewählte Ort; die Adresse geht mit
   function markiere(id, leise){
     if(id===aktiv && !leise) return;
@@ -2262,12 +2270,13 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
       if(r<0) return wo.endsWith('+') ? ohnePlus(wo) : 'orte';
       return !wo.endsWith('+') && stopp[wo+'+'] ? wo+'+' : null;
     }
-    const w=wo ? stopp[wo].w : kam.w;
+    const w=wo && !anflug ? stopp[wo].w : kam.w;
     if(r<0) return [...STUFEN].reverse().find(n => stopp[n].w>w*1.15);
     return STUFEN.find(n => stopp[n].w<w/1.15) || (KARTE.bilder.frauenschule ? 'frauenschule' : null);
   }
   function knoepfe(){ if(still) return; rein.disabled=!stufe(1); raus.disabled=!stufe(-1); }
-  function uebernehmen(){ bogen=1; flug=null; }
+  function uebernehmen(){ bogen=1; flug=null; if(anflug){ anflug=null; anflugGesehen=true; ueber.hidden=true; } }
+  function ueberspringen(){ uebernehmen(); wo='orte'; kam={...stopp.orte}; zeichne(); knoepfe(); }
   function gehe(id){
     if(!id) return;
     uebernehmen(); wo=id;
@@ -2281,13 +2290,19 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     raf=0;
     const dt=Math.min(.1,Math.max(0,(jetzt-zuletzt)/1000)); zuletzt=jetzt;
     if(!flug && bogen<1) bogen=Math.min(1,bogen+dt/1.1);
-    if(flug) flug.t=Math.min(1,flug.t+dt/flug.dauer);
+    if(anflug && !flug && bogen>=1){
+      const n=anflug.shift();
+      if(n){ flug={b:bahn(kam,stopp[n.id]),t:0,dauer:n.dauer,warten:n.warten}; wo=n.id; } else uebernehmen();
+      knoepfe();
+    }
+    if(flug && flug.warten>0) flug.warten-=dt;
+    else if(flug) flug.t=Math.min(1,flug.t+dt/flug.dauer);
     const e=flug ? flug.t*flug.t*(3-2*flug.t) : 1;
     if(flug) kam=e<1 ? flug.b.bei(e) : {...stopp[wo]};
     if(e>=1) flug=null;
     zeichne(); weiter();
   }
-  function weiter(){ if(!raf && sichtbar && (flug || bogen<1)) raf=requestAnimationFrame(schritt); }
+  function weiter(){ if(!raf && sichtbar && (flug || anflug || bogen<1)) raf=requestAnimationFrame(schritt); }
   function los(){ if(!raf){ zuletzt=performance.now(); weiter(); } }
   if(!still){ rein.onclick = () => gehe(stufe(1)); raus.onclick = () => gehe(stufe(-1)); }
   stufenKnoepfe.forEach(b => b.onclick = () => gehe(b.dataset.stufe));
@@ -2334,6 +2349,7 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
   cv.onpointerup = cv.onpointercancel = () => { zug=null; cv.style.cursor=''; };
   cv.onclick = e => {
     if(gezogen){ gezogen=false; return; }
+    if(anflug){ ueberspringen(); return; }
     if(flug){ uebernehmen(); kam={...stopp[wo]}; zeichne(); return; }   // Klick während des Flugs: gleich ans Ziel
     const o=treffer(e); gehe(o ? o.id : imRahmen(e));
   };
@@ -2354,11 +2370,13 @@ stopp[p.id+'+'] = {x:Math.min(mitte+rand,Math.max(mitte-rand,wunsch)), y, w:brei
     const w=cv.clientWidth, h=cv.clientHeight; if(!w || (w===W && h===H)) return;
     W=w; H=h;
     const dpr=Math.min(2,devicePixelRatio||1); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
-    ausschnitte(); flug=null;
+    ausschnitte(); if(anflug && kam){ uebernehmen(); wo='orte'; } flug=null;
     if(wo) kam={...stopp[wo]};
     zeichne(); knoepfe();
   }
-  bogen=1; if(!still) markiere(ort[wo]?wo:null, true);
+  bogen=anflug ? -.45 : 1;
+  if(ueber){ ueber.hidden=!anflug; ueber.onclick=ueberspringen; }
+  if(!still) markiere(ort[wo]?wo:null, true);
   const ro=new ResizeObserver(groesse); ro.observe(cv);
   groesse();
   Promise.all(['500 16px Fraunces','400 13px "Atkinson Hyperlegible"'].map(f => document.fonts.load(f))).then(zeichne);
