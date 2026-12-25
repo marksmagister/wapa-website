@@ -47,7 +47,6 @@ Braucht Pillow: `python3 -m pip install Pillow`
 |---|---|
 | `werkzeug/karte.py` | Geodaten für die Karte auf „Wo wir arbeiten“ → `src/karte-daten.js`. Umrisse vorher mit `werkzeug/holen.sh` holen (bewusst nicht eingecheckt). `build.py` setzt die Daten ein, gezeichnet wird in `src/website.html` (Abschnitt „Karte“); Luftbilder abschaltbar über `LUFTBILDER` in `build.py`. |
 | `werkzeug/beitrittserklaerung.html` | Quelle der Beitrittserklärung. Rendern mit `node werkzeug/pdf.mjs` → `assets/dokumente/`; die ausfüllbaren Felder setzt danach `werkzeug/pdf_felder.py` (braucht PyMuPDF). Felder sind im HTML mit `data-feld`/`data-wahl` markiert. |
-| `werkzeug/visitenkarte.html` | Visitenkarte. Rendern mit `node werkzeug/karte-pdf.mjs` → `druck/` |
 | `src/weiterleitungen.csv` | Weiterleitungen der alten WordPress-Adressen. Formate erzeugen mit `python3 src/weiterleitungen_formate.py` |
 
 Die PDF-Skripte brauchen einen laufenden lokalen Server
