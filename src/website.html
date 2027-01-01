@@ -323,6 +323,15 @@ section{padding:clamp(56px,7vw,104px) 0}
   .wg .gr{grid-column:span 2;grid-row:span 2}
   .wg figcaption{opacity:1}
 }
+/* Ohne Maus gibt es kein Überfahren: Bildunterschriften immer zeigen. */
+@media(hover:none){ .wg figcaption{opacity:1} }
+/* Handy: eine Spalte, Unterschrift unter dem Bild, damit nichts abgeschnitten wird. */
+@media(max-width:480px){
+  .wg{grid-template-columns:1fr;grid-auto-rows:auto}
+  .wg .gr{grid-column:auto;grid-row:auto}
+  .wg img{height:220px}
+  .wg figcaption{position:static;background:none;color:inherit;padding:6px 2px 4px;font-size:.8rem}
+}
 
 
 /* =====================  ROLLEN (Mitmachen)  =====================
